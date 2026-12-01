@@ -1,4 +1,8 @@
-import { ProductItem, ProductVariantOption } from '../types/platform';
+import {
+  CustomWorkshopEntry,
+  ProductItem,
+  ProductVariantOption,
+} from '../types/platform';
 
 export interface CraftSubcategorySpec {
   id: string;
@@ -618,21 +622,147 @@ export const WORKSHOP_TAXONOMY: WorkshopStyleSpec[] = [
   },
 ];
 
-export function getWorkshopStyleByName(name?: string): WorkshopStyleSpec | undefined {
-  if (!name) return undefined;
-  return WORKSHOP_TAXONOMY.find((w) => w.name === name || w.id === name);
+export function getMergedWorkshops(
+  customWorkshops?: CustomWorkshopEntry[],
+  products?: ProductItem[]
+): WorkshopStyleSpec[] {
+  const map = new Map<string, WorkshopStyleSpec>();
+
+  for (const w of WORKSHOP_TAXONOMY) {
+    map.set(w.name, {
+      ...w,
+      subcategories: w.subcategories.map((s) => ({
+        ...s,
+        itemTypes: [...s.itemTypes],
+      })),
+    });
+  }
+
+  const mergeEntry = (wsName?: string, subName?: string, itemName?: string) => {
+    const wTrim = wsName?.trim();
+    if (!wTrim) return;
+    let ws = map.get(wTrim);
+    if (!ws) {
+      ws = {
+        id: `custom-ws-${wTrim}`,
+        name: wTrim,
+        tagline: 'ورشة مخصصة من إعداد الفنان',
+        subcategories: [],
+      };
+      map.set(wTrim, ws);
+    }
+
+    const sTrim = subName?.trim();
+    if (!sTrim) return;
+    let sub = ws.subcategories.find((s) => s.name === sTrim || s.id === sTrim);
+    if (!sub) {
+      sub = {
+        id: `custom-sub-${sTrim}`,
+        name: sTrim,
+        itemTypes: [],
+      };
+      ws.subcategories.push(sub);
+    }
+
+    const iTrim = itemName?.trim();
+    if (iTrim && !sub.itemTypes.includes(iTrim)) {
+      sub.itemTypes.push(iTrim);
+    }
+  };
+
+  for (const cw of customWorkshops || []) {
+    mergeEntry(cw.name);
+    for (const cs of cw.subcategories || []) {
+      mergeEntry(cw.name, cs.name);
+      for (const it of cs.itemTypes || []) {
+        mergeEntry(cw.name, cs.name, it);
+      }
+    }
+  }
+
+  for (const prod of products || []) {
+    mergeEntry(prod.workshopStyle, prod.craftSubcategory, prod.itemType || prod.category);
+  }
+
+  return Array.from(map.values());
 }
 
-export function getSubcategoriesForWorkshop(workshopName?: string): CraftSubcategorySpec[] {
-  const found = getWorkshopStyleByName(workshopName);
+export function upsertCustomTaxonomyEntry(
+  current: CustomWorkshopEntry[] | undefined,
+  workshopName: string,
+  subcategoryName?: string,
+  itemTypeName?: string
+): CustomWorkshopEntry[] {
+  const wTrim = workshopName.trim();
+  if (!wTrim) return current ? [...current] : [];
+
+  const list: CustomWorkshopEntry[] = (current || []).map((w) => ({
+    ...w,
+    subcategories: (w.subcategories || []).map((s) => ({
+      ...s,
+      itemTypes: [...s.itemTypes],
+    })),
+  }));
+
+  let ws = list.find((w) => w.name === wTrim);
+  if (!ws) {
+    ws = {
+      id: `cw-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      name: wTrim,
+      subcategories: [],
+    };
+    list.push(ws);
+  }
+
+  const sTrim = subcategoryName?.trim();
+  if (sTrim) {
+    let sub = ws.subcategories.find((s) => s.name === sTrim);
+    if (!sub) {
+      sub = {
+        id: `csub-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name: sTrim,
+        itemTypes: [],
+      };
+      ws.subcategories.push(sub);
+    }
+    const iTrim = itemTypeName?.trim();
+    if (iTrim && !sub.itemTypes.includes(iTrim)) {
+      sub.itemTypes.push(iTrim);
+    }
+  }
+
+  return list;
+}
+
+export function getWorkshopStyleByName(
+  name?: string,
+  customWorkshops?: CustomWorkshopEntry[],
+  products?: ProductItem[]
+): WorkshopStyleSpec | undefined {
+  if (!name) return undefined;
+  const merged =
+    customWorkshops || products
+      ? getMergedWorkshops(customWorkshops, products)
+      : WORKSHOP_TAXONOMY;
+  return merged.find((w) => w.name === name || w.id === name);
+}
+
+export function getSubcategoriesForWorkshop(
+  workshopName?: string,
+  customWorkshops?: CustomWorkshopEntry[],
+  products?: ProductItem[]
+): CraftSubcategorySpec[] {
+  const found = getWorkshopStyleByName(workshopName, customWorkshops, products);
   return found ? found.subcategories : [];
 }
 
 export function getItemTypesForSubcategory(
   workshopName?: string,
-  subcatName?: string
+  subcatName?: string,
+  customWorkshops?: CustomWorkshopEntry[],
+  products?: ProductItem[]
 ): string[] {
-  const subs = getSubcategoriesForWorkshop(workshopName);
+  const subs = getSubcategoriesForWorkshop(workshopName, customWorkshops, products);
   const sub = subs.find((s) => s.name === subcatName || s.id === subcatName);
   return sub ? sub.itemTypes : [];
 }

@@ -37,7 +37,7 @@ export function parseInteractiveMedia(rawUrl?: string): ParsedMediaInfo {
   const ytShortsMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{6,})/);
   if (ytShortsMatch) {
     const id = ytShortsMatch[1];
-    const base = `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&loop=1&playlist=${id}`;
+    const base = `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&playsinline=1`;
     return {
       kind: 'youtube-shorts',
       platformLabel: 'YouTube Shorts',
@@ -58,7 +58,7 @@ export function parseInteractiveMedia(rawUrl?: string): ParsedMediaInfo {
     url.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{6,})/);
   if (ytWatchMatch) {
     const id = ytWatchMatch[1];
-    const base = `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&loop=1&playlist=${id}`;
+    const base = `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&playsinline=1`;
     return {
       kind: 'youtube',
       platformLabel: 'YouTube',

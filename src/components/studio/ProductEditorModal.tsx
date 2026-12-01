@@ -11,6 +11,7 @@ import {
   Share2,
 } from 'lucide-react';
 import {
+  CustomWorkshopEntry,
   ProductBadge,
   ProductItem,
   ProductVariantOption,
@@ -18,14 +19,17 @@ import {
 import { parseInteractiveMedia } from '../../utils/mediaParser';
 import { GENERATED_ASSETS } from '../../data/themes';
 import {
-  WORKSHOP_TAXONOMY,
   getItemTypesForSubcategory,
+  getMergedWorkshops,
   getSubcategoriesForWorkshop,
 } from '../../data/craftTaxonomy';
 
 interface ProductEditorModalProps {
   product: ProductItem | null;
   isNew?: boolean;
+  customWorkshops?: CustomWorkshopEntry[];
+  allProducts?: ProductItem[];
+  onAddCustomTaxonomy?: (workshop: string, subcategory?: string, itemType?: string) => void;
   onClose: () => void;
   onSave: (product: ProductItem) => void;
   onDelete?: (productId: string) => void;
@@ -35,6 +39,9 @@ interface ProductEditorModalProps {
 export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
   product,
   isNew = false,
+  customWorkshops,
+  allProducts,
+  onAddCustomTaxonomy,
   onClose,
   onSave,
   onDelete,
@@ -43,7 +50,14 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
   const [form, setForm] = useState<ProductItem | null>(product);
   const [newImageUrl, setNewImageUrl] = useState('');
   const [variantRows, setVariantRows] = useState<ProductVariantOption[]>([]);
+  const [customWorkshopMode, setCustomWorkshopMode] = useState(false);
+  const [customSubcategoryMode, setCustomSubcategoryMode] = useState(false);
   const [customItemTypeMode, setCustomItemTypeMode] = useState(false);
+
+  const mergedWorkshops = useMemo(
+    () => getMergedWorkshops(customWorkshops, allProducts),
+    [customWorkshops, allProducts]
+  );
 
   useEffect(() => {
     if (!product) {
@@ -52,10 +66,15 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
       return;
     }
 
-    const defaultWorkshop = product.workshopStyle || WORKSHOP_TAXONOMY[0].name;
-    const subs = getSubcategoriesForWorkshop(defaultWorkshop);
+    const defaultWorkshop = product.workshopStyle || mergedWorkshops[0]?.name || '';
+    const subs = getSubcategoriesForWorkshop(defaultWorkshop, customWorkshops, allProducts);
     const defaultSub = product.craftSubcategory || subs[0]?.name || '';
-    const types = getItemTypesForSubcategory(defaultWorkshop, defaultSub);
+    const types = getItemTypesForSubcategory(
+      defaultWorkshop,
+      defaultSub,
+      customWorkshops,
+      allProducts
+    );
     const defaultItem = product.itemType || product.category || types[0] || '';
 
     setForm({
@@ -88,19 +107,31 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
         },
       ]);
     }
+    setCustomWorkshopMode(
+      Boolean(defaultWorkshop && !mergedWorkshops.some((w) => w.name === defaultWorkshop))
+    );
+    setCustomSubcategoryMode(
+      Boolean(defaultSub && subs.length > 0 && !subs.some((s) => s.name === defaultSub))
+    );
     setCustomItemTypeMode(
       Boolean(defaultItem && types.length > 0 && !types.includes(defaultItem))
     );
-  }, [product]);
+  }, [product, mergedWorkshops, customWorkshops, allProducts]);
 
   const subcategories = useMemo(
-    () => getSubcategoriesForWorkshop(form?.workshopStyle),
-    [form?.workshopStyle]
+    () => getSubcategoriesForWorkshop(form?.workshopStyle, customWorkshops, allProducts),
+    [form?.workshopStyle, customWorkshops, allProducts]
   );
 
   const itemTypes = useMemo(
-    () => getItemTypesForSubcategory(form?.workshopStyle, form?.craftSubcategory),
-    [form?.workshopStyle, form?.craftSubcategory]
+    () =>
+      getItemTypesForSubcategory(
+        form?.workshopStyle,
+        form?.craftSubcategory,
+        customWorkshops,
+        allProducts
+      ),
+    [form?.workshopStyle, form?.craftSubcategory, customWorkshops, allProducts]
   );
 
   if (!form) return null;
@@ -108,11 +139,17 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
   const mediaDetection = parseInteractiveMedia(form.videoUrl);
 
   const handleWorkshopChange = (nextWorkshop: string) => {
-    const nextSubs = getSubcategoriesForWorkshop(nextWorkshop);
+    const nextSubs = getSubcategoriesForWorkshop(nextWorkshop, customWorkshops, allProducts);
     const firstSub = nextSubs[0]?.name || '';
-    const nextTypes = getItemTypesForSubcategory(nextWorkshop, firstSub);
-    const firstType = nextTypes[0] || nextWorkshop;
-    setCustomItemTypeMode(false);
+    const nextTypes = getItemTypesForSubcategory(
+      nextWorkshop,
+      firstSub,
+      customWorkshops,
+      allProducts
+    );
+    const firstType = nextTypes[0] || '';
+    setCustomSubcategoryMode(nextSubs.length === 0);
+    setCustomItemTypeMode(nextTypes.length === 0);
     setForm((prev) =>
       prev
         ? {
@@ -120,23 +157,28 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
             workshopStyle: nextWorkshop,
             craftSubcategory: firstSub,
             itemType: firstType,
-            category: firstType,
+            category: firstType || nextWorkshop,
           }
         : prev
     );
   };
 
   const handleSubcategoryChange = (nextSub: string) => {
-    const nextTypes = getItemTypesForSubcategory(form.workshopStyle, nextSub);
-    const firstType = nextTypes[0] || nextSub;
-    setCustomItemTypeMode(false);
+    const nextTypes = getItemTypesForSubcategory(
+      form.workshopStyle,
+      nextSub,
+      customWorkshops,
+      allProducts
+    );
+    const firstType = nextTypes[0] || '';
+    setCustomItemTypeMode(nextTypes.length === 0);
     setForm((prev) =>
       prev
         ? {
             ...prev,
             craftSubcategory: nextSub,
             itemType: firstType,
-            category: firstType,
+            category: firstType || nextSub,
           }
         : prev
     );
@@ -195,10 +237,19 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
         ? cleanedVariants[0].compareAtPrice
         : form.compareAtPrice;
 
-    const finalCategory = (form.itemType || form.category || form.workshopStyle || 'أعمال يدوية').trim();
+    const finalWorkshop = (form.workshopStyle || '').trim();
+    const finalSubcategory = (form.craftSubcategory || '').trim();
+    const finalCategory = (form.itemType || form.category || finalSubcategory || finalWorkshop || 'أعمال يدوية').trim();
+
+    if (finalWorkshop && onAddCustomTaxonomy) {
+      onAddCustomTaxonomy(finalWorkshop, finalSubcategory || undefined, finalCategory);
+    }
 
     onSave({
       ...form,
+      workshopStyle: finalWorkshop || undefined,
+      craftSubcategory: finalSubcategory || undefined,
+      itemType: finalCategory,
       category: finalCategory,
       price: primaryPrice,
       compareAtPrice: primaryCompare,
@@ -258,43 +309,112 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {/* Tier 1: Workshop Style */}
+              {/* Tier 1: Workshop Style (with inline Add Custom Workshop) */}
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">
-                  1. أسلوب الورشة ({WORKSHOP_TAXONOMY.length} ورشة)
-                </label>
-                <select
-                  value={form.workshopStyle || ''}
-                  onChange={(e) => handleWorkshopChange(e.target.value)}
-                  className={inputCls}
-                >
-                  {WORKSHOP_TAXONOMY.map((w) => (
-                    <option key={w.id} value={w.name}>
-                      {w.name}
-                    </option>
-                  ))}
-                </select>
+                <div className="flex items-center justify-between gap-1">
+                  <label className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                    1. أسلوب الورشة ({mergedWorkshops.length})
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCustomWorkshopMode((m) => {
+                        const next = !m;
+                        if (next) {
+                          setCustomSubcategoryMode(true);
+                          setCustomItemTypeMode(true);
+                          setForm((prev) =>
+                            prev ? { ...prev, workshopStyle: '', craftSubcategory: '', itemType: '' } : prev
+                          );
+                        } else {
+                          handleWorkshopChange(mergedWorkshops[0]?.name || '');
+                        }
+                        return next;
+                      });
+                    }}
+                    className="text-[10px] font-semibold text-amber-700 dark:text-amber-400 hover:underline"
+                  >
+                    {customWorkshopMode ? 'اختر ورشة جاهزة' : '+ إضافة ورشة'}
+                  </button>
+                </div>
+                {customWorkshopMode ? (
+                  <input
+                    type="text"
+                    required
+                    value={form.workshopStyle || ''}
+                    onChange={(e) => setForm({ ...form, workshopStyle: e.target.value })}
+                    placeholder="اكتب اسم الورشة الجديدة..."
+                    className={inputCls}
+                  />
+                ) : (
+                  <select
+                    value={form.workshopStyle || ''}
+                    onChange={(e) => handleWorkshopChange(e.target.value)}
+                    className={inputCls}
+                  >
+                    {mergedWorkshops.map((w) => (
+                      <option key={w.id} value={w.name}>
+                        {w.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
               </div>
 
-              {/* Tier 2: Subcategory */}
+              {/* Tier 2: Subcategory (with inline Add Custom Subcategory) */}
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">
-                  2. القسم الفرعي
-                </label>
-                <select
-                  value={form.craftSubcategory || ''}
-                  onChange={(e) => handleSubcategoryChange(e.target.value)}
-                  className={inputCls}
-                >
-                  {subcategories.map((sub) => (
-                    <option key={sub.id} value={sub.name}>
-                      {sub.name}
-                    </option>
-                  ))}
-                </select>
+                <div className="flex items-center justify-between gap-1">
+                  <label className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                    2. التصنيف الفرعي
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCustomSubcategoryMode((m) => {
+                        const next = !m;
+                        if (next) {
+                          setCustomItemTypeMode(true);
+                          setForm((prev) =>
+                            prev ? { ...prev, craftSubcategory: '', itemType: '' } : prev
+                          );
+                        } else if (subcategories[0]) {
+                          handleSubcategoryChange(subcategories[0].name);
+                        }
+                        return next;
+                      });
+                    }}
+                    className="text-[10px] font-semibold text-amber-700 dark:text-amber-400 hover:underline"
+                  >
+                    {customSubcategoryMode && subcategories.length > 0
+                      ? 'اختر من القائمة'
+                      : '+ تصنيف فرعي'}
+                  </button>
+                </div>
+                {customSubcategoryMode || subcategories.length === 0 ? (
+                  <input
+                    type="text"
+                    required
+                    value={form.craftSubcategory || ''}
+                    onChange={(e) => setForm({ ...form, craftSubcategory: e.target.value })}
+                    placeholder="اكتب التصنيف الفرعي (مثال: مكرمية...)"
+                    className={inputCls}
+                  />
+                ) : (
+                  <select
+                    value={form.craftSubcategory || ''}
+                    onChange={(e) => handleSubcategoryChange(e.target.value)}
+                    className={inputCls}
+                  >
+                    {subcategories.map((sub) => (
+                      <option key={sub.id} value={sub.name}>
+                        {sub.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
               </div>
 
-              {/* Tier 3: Item Type */}
+              {/* Tier 3: Item Type (with inline Add Custom Item Type) */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-1">
                   <label className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">
@@ -305,7 +425,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
                     onClick={() => setCustomItemTypeMode((m) => !m)}
                     className="text-[10px] font-semibold text-amber-700 dark:text-amber-400 hover:underline"
                   >
-                    {customItemTypeMode ? 'اختر من القائمة' : '+ تصنيف مخصص'}
+                    {customItemTypeMode && itemTypes.length > 0 ? 'اختر من القائمة' : '+ تصنيف منتج'}
                   </button>
                 </div>
                 {customItemTypeMode || itemTypes.length === 0 ? (

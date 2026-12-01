@@ -151,6 +151,11 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
 
   const availableWorkshops = useMemo(() => {
     const set = new Set<string>();
+    for (const st of stores) {
+      for (const cw of st.customWorkshops || []) {
+        if (cw.name) set.add(cw.name);
+      }
+    }
     for (const { product } of allMarketProducts) {
       if (product.workshopStyle) set.add(product.workshopStyle);
     }
@@ -158,24 +163,32 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
       set.add(w.name);
     }
     return ['الكل', ...Array.from(set)];
-  }, [allMarketProducts]);
+  }, [allMarketProducts, stores]);
 
-  const productCategories = useMemo(
-    () => [
-      'الكل',
-      ...Array.from(
-        new Set(
-          allMarketProducts
-            .filter(
-              (item) =>
-                workshopFilter === 'الكل' || item.product.workshopStyle === workshopFilter
-            )
-            .map((item) => item.product.itemType || item.product.category)
-        )
-      ),
-    ],
-    [allMarketProducts, workshopFilter]
-  );
+  const productCategories = useMemo(() => {
+    const set = new Set<string>();
+    for (const item of allMarketProducts) {
+      if (workshopFilter === 'الكل' || item.product.workshopStyle === workshopFilter) {
+        if (item.product.craftSubcategory) set.add(item.product.craftSubcategory);
+        if (item.product.itemType || item.product.category) {
+          set.add(item.product.itemType || item.product.category);
+        }
+      }
+    }
+    for (const st of stores) {
+      for (const cw of st.customWorkshops || []) {
+        if (workshopFilter === 'الكل' || cw.name === workshopFilter) {
+          for (const sub of cw.subcategories || []) {
+            if (sub.name) set.add(sub.name);
+            for (const it of sub.itemTypes || []) {
+              if (it) set.add(it);
+            }
+          }
+        }
+      }
+    }
+    return ['الكل', ...Array.from(set)];
+  }, [allMarketProducts, workshopFilter, stores]);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();

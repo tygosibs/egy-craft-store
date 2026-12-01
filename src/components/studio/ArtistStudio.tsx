@@ -7,6 +7,7 @@ import {
   Download,
   Eye,
   Gift,
+  Layers,
   LayoutGrid,
   Monitor,
   Moon,
@@ -52,6 +53,10 @@ import {
   buildStorefrontModePalette,
 } from '../../data/themes';
 import { createDefaultWelcomePopup } from '../../data/seedStores';
+import {
+  getMergedWorkshops,
+  upsertCustomTaxonomyEntry,
+} from '../../data/craftTaxonomy';
 import { DEFAULT_STORE_OFFERS } from '../../utils/promoCalculator';
 import { PlatformGuidePanel } from '../shared/PlatformGuidePanel';
 import { StorefrontRenderer } from '../storefront/StorefrontRenderer';
@@ -293,6 +298,20 @@ export const ArtistStudio: React.FC<ArtistStudioProps> = ({
   const [newOfferGiftCount, setNewOfferGiftCount] = useState<number>(1);
   const [newOfferMinOrder, setNewOfferMinOrder] = useState<number>(0);
 
+  // Custom Workshops & Subcategories Manager State
+  const [taxonomyManagerOpen, setTaxonomyManagerOpen] = useState(false);
+  const [customWsName, setCustomWsName] = useState('');
+  const [customWsSubName, setCustomWsSubName] = useState('');
+  const [customWsItemName, setCustomWsItemName] = useState('');
+  const [targetWorkshopForSub, setTargetWorkshopForSub] = useState('الحبال والنسيج اليدوي');
+  const [customSubOnlyName, setCustomSubOnlyName] = useState('');
+  const [customSubItemName, setCustomSubItemName] = useState('');
+
+  const mergedWorkshops = useMemo(
+    () => getMergedWorkshops(store.customWorkshops, store.products),
+    [store.customWorkshops, store.products]
+  );
+
   const selectedSection = useMemo(
     () => store.sections.find((s) => s.id === selectedSectionId) || null,
     [store.sections, selectedSectionId]
@@ -387,6 +406,29 @@ export const ArtistStudio: React.FC<ArtistStudioProps> = ({
     onUpdateStore((prev) => ({
       ...prev,
       products: prev.products.filter((p) => p.id !== productId),
+    }));
+  };
+
+  const handleUpsertCustomTaxonomy = (
+    workshopName: string,
+    subcategoryName?: string,
+    itemTypeName?: string
+  ) => {
+    onUpdateStore((prev) => ({
+      ...prev,
+      customWorkshops: upsertCustomTaxonomyEntry(
+        prev.customWorkshops,
+        workshopName,
+        subcategoryName,
+        itemTypeName
+      ),
+    }));
+  };
+
+  const handleRemoveCustomWorkshop = (customWorkshopId: string) => {
+    onUpdateStore((prev) => ({
+      ...prev,
+      customWorkshops: (prev.customWorkshops || []).filter((w) => w.id !== customWorkshopId),
     }));
   };
 
@@ -918,37 +960,182 @@ export const ArtistStudio: React.FC<ArtistStudioProps> = ({
 
     return (
       <div className="space-y-3">
-        <button
-          type="button"
-          onClick={() => {
-            setIsNewProduct(true);
-            setEditingProduct({
-              id: `prod-${Date.now()}`,
-              title: 'قطعة يدوية جديدة',
-              subtitle: 'وصف مختصر للصنف',
-              description: 'أضف تفاصيل الخامات وطريقة الصنع اليدوي هنا.',
-              price: 950,
-              currency: 'ج.م',
-              category: 'خدادية (كوشن)',
-              workshopStyle: 'الحبال والنسيج اليدوي',
-              craftSubcategory: 'مكرمية',
-              itemType: 'خدادية (كوشن)',
-              badge: 'new',
-              images: [GENERATED_ASSETS.wovenTextile],
-              variants: ['45×45 سم', '60×60 سم'],
-              variantOptions: [
-                { id: 'v1', label: '45×45 سم', price: 950 },
-                { id: 'v2', label: '60×60 سم', price: 1250 },
-              ],
-              stock: 5,
-              ordersCount: 0,
-            });
-          }}
-          className="w-full py-2.5 px-3 text-xs font-semibold bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 rounded-xl hover:opacity-90 flex items-center justify-center gap-1.5"
-        >
-          <Plus className="w-4 h-4" />
-          <span>إضافة صنف / معروض جديد</span>
-        </button>
+        <div className="grid grid-cols-1 gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setIsNewProduct(true);
+              setEditingProduct({
+                id: `prod-${Date.now()}`,
+                title: 'قطعة يدوية جديدة',
+                subtitle: 'وصف مختصر للصنف',
+                description: 'أضف تفاصيل الخامات وطريقة الصنع اليدوي هنا.',
+                price: 950,
+                currency: 'ج.م',
+                category: 'خدادية (كوشن)',
+                workshopStyle: mergedWorkshops[0]?.name || 'الحبال والنسيج اليدوي',
+                craftSubcategory: mergedWorkshops[0]?.subcategories[0]?.name || 'مكرمية',
+                itemType: mergedWorkshops[0]?.subcategories[0]?.itemTypes[0] || 'خدادية (كوشن)',
+                badge: 'new',
+                images: [GENERATED_ASSETS.wovenTextile],
+                variants: ['45×45 سم', '60×60 سم'],
+                variantOptions: [
+                  { id: 'v1', label: '45×45 سم', price: 950 },
+                  { id: 'v2', label: '60×60 سم', price: 1250 },
+                ],
+                stock: 5,
+                ordersCount: 0,
+              });
+            }}
+            className="w-full py-2.5 px-3 text-xs font-semibold bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 rounded-xl hover:opacity-90 flex items-center justify-center gap-1.5"
+          >
+            <Plus className="w-4 h-4" />
+            <span>إضافة صنف / معروض جديد</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setTaxonomyManagerOpen((o) => !o)}
+            className={`w-full py-2 px-3 text-xs font-semibold rounded-xl border flex items-center justify-center gap-1.5 transition-colors ${
+              taxonomyManagerOpen
+                ? 'bg-amber-500 text-stone-950 border-amber-500'
+                : 'bg-amber-50/70 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800 hover:bg-amber-100/70'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5" />
+            <span>إضافة ورشة أو تصنيف فرعي ({mergedWorkshops.length})</span>
+          </button>
+        </div>
+
+        {taxonomyManagerOpen && (
+          <div className="p-3 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/20 space-y-3">
+            {/* Add New Workshop */}
+            <div className="space-y-1.5">
+              <p className="text-[11px] font-bold text-stone-900 dark:text-stone-100">
+                1. إضافة ورشة جديدة كاملة
+              </p>
+              <input
+                type="text"
+                value={customWsName}
+                onChange={(e) => setCustomWsName(e.target.value)}
+                placeholder="اسم الورشة الجديدة (مثال: فن الأباجور اليدوي)"
+                className={fieldCls}
+              />
+              <div className="grid grid-cols-2 gap-1.5">
+                <input
+                  type="text"
+                  value={customWsSubName}
+                  onChange={(e) => setCustomWsSubName(e.target.value)}
+                  placeholder="تصنيف فرعي (اختياري)"
+                  className={fieldCls}
+                />
+                <input
+                  type="text"
+                  value={customWsItemName}
+                  onChange={(e) => setCustomWsItemName(e.target.value)}
+                  placeholder="نوع قطعة (اختياري)"
+                  className={fieldCls}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!customWsName.trim()) return;
+                  handleUpsertCustomTaxonomy(
+                    customWsName,
+                    customWsSubName || undefined,
+                    customWsItemName || undefined
+                  );
+                  setTargetWorkshopForSub(customWsName.trim());
+                  setCustomWsName('');
+                  setCustomWsSubName('');
+                  setCustomWsItemName('');
+                }}
+                className="w-full py-1.5 text-[11px] font-bold rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:opacity-90"
+              >
+                + حفظ وإضافة الورشة
+              </button>
+            </div>
+
+            <div className="border-t border-amber-200/80 dark:border-amber-800/60 pt-2.5 space-y-1.5">
+              <p className="text-[11px] font-bold text-stone-900 dark:text-stone-100">
+                2. إضافة تصنيف فرعي تحت أي ورشة
+              </p>
+              <select
+                value={targetWorkshopForSub}
+                onChange={(e) => setTargetWorkshopForSub(e.target.value)}
+                className={fieldCls}
+              >
+                {mergedWorkshops.map((w) => (
+                  <option key={w.id} value={w.name}>
+                    {w.name}
+                  </option>
+                ))}
+              </select>
+              <div className="grid grid-cols-2 gap-1.5">
+                <input
+                  type="text"
+                  value={customSubOnlyName}
+                  onChange={(e) => setCustomSubOnlyName(e.target.value)}
+                  placeholder="اسم التصنيف الفرعي..."
+                  className={fieldCls}
+                />
+                <input
+                  type="text"
+                  value={customSubItemName}
+                  onChange={(e) => setCustomSubItemName(e.target.value)}
+                  placeholder="نوع المنتج (اختياري)"
+                  className={fieldCls}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!customSubOnlyName.trim()) return;
+                  handleUpsertCustomTaxonomy(
+                    targetWorkshopForSub,
+                    customSubOnlyName,
+                    customSubItemName || undefined
+                  );
+                  setCustomSubOnlyName('');
+                  setCustomSubItemName('');
+                }}
+                className="w-full py-1.5 text-[11px] font-bold rounded-lg border border-stone-900 dark:border-stone-200 text-stone-900 dark:text-stone-100 hover:bg-stone-900 hover:text-white dark:hover:bg-stone-100 dark:hover:text-stone-900 transition-colors"
+              >
+                + إضافة التصنيف الفرعي
+              </button>
+            </div>
+
+            {(store.customWorkshops || []).length > 0 && (
+              <div className="border-t border-amber-200/80 dark:border-amber-800/60 pt-2 space-y-1">
+                <p className="text-[10px] font-semibold text-stone-600 dark:text-stone-400">
+                  إضافاتك المخصصة:
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {(store.customWorkshops || []).map((cw) => (
+                    <span
+                      key={cw.id}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded-md bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700"
+                    >
+                      <span>
+                        {cw.name}
+                        {cw.subcategories.length > 0 ? ` (${cw.subcategories.length})` : ''}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveCustomWorkshop(cw.id)}
+                        className="text-red-500 hover:text-red-700"
+                        title="حذف"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="space-y-2">
           {store.products.map((p) => (
@@ -2095,6 +2282,9 @@ export const ArtistStudio: React.FC<ArtistStudioProps> = ({
       <ProductEditorModal
         product={editingProduct}
         isNew={isNewProduct}
+        customWorkshops={store.customWorkshops}
+        allProducts={store.products}
+        onAddCustomTaxonomy={handleUpsertCustomTaxonomy}
         onClose={() => setEditingProduct(null)}
         onSave={handleSaveProduct}
         onDelete={handleDeleteProduct}

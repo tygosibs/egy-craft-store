@@ -13,6 +13,8 @@ interface SmartMediaViewerProps {
   borderRadius?: number;
   aspectOverride?: string;
   compactCardMode?: boolean;
+  autoPlayOnTurn?: boolean;
+  preferVideoOnView?: boolean;
   onImageClick?: () => void;
 }
 
@@ -26,6 +28,8 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
   borderRadius = 8,
   aspectOverride,
   compactCardMode = false,
+  autoPlayOnTurn = true,
+  preferVideoOnView = false,
   onImageClick,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -43,19 +47,77 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
   const parsed = useMemo(() => parseInteractiveMedia(effectiveVideoUrl), [effectiveVideoUrl]);
   const hasVideo = Boolean(effectiveVideoUrl && parsed.kind !== 'image');
 
-  // Always show IMAGES FIRST across all themes for fast loading and clean presentation.
-  // Videos open inline only when the visitor explicitly clicks to watch.
-  const [showVideo, setShowVideo] = useState<boolean>(false);
+  // Images render immediately first when present; video activates automatically when its turn arrives in view.
+  const [showVideo, setShowVideo] = useState<boolean>(images.length === 0 && hasVideo);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
-  const [isEngaged, setIsEngaged] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const [isEngaged, setIsEngaged] = useState(images.length === 0 && hasVideo);
+  const [manualImageHold, setManualImageHold] = useState(false);
+  const [completedTurn, setCompletedTurn] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [imgFailed, setImgFailed] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
-    setShowVideo(false);
+    setShowVideo(images.length === 0 && hasVideo);
     setActiveImageIdx(0);
-  }, [effectiveVideoUrl, title]);
+    setManualImageHold(false);
+    setCompletedTurn(false);
+    setIsEngaged(images.length === 0 && hasVideo);
+  }, [effectiveVideoUrl, title, images.length, hasVideo]);
+
+  // Observe visibility so videos start automatically when their turn comes in the viewport
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Auto-advance from image(s) -> video when visible in viewport ("بمجرد ما يجي عليها الدور تشتغل تلقائي")
+  useEffect(() => {
+    if (!hasVideo || !isInView || manualImageHold || completedTurn) return;
+
+    if (preferVideoOnView || images.length === 0) {
+      const t = window.setTimeout(() => {
+        setShowVideo(true);
+        setIsEngaged(true);
+      }, images.length === 0 ? 50 : 450);
+      return () => window.clearTimeout(t);
+    }
+
+    if (!autoPlayOnTurn || showVideo) return;
+
+    const timer = window.setTimeout(() => {
+      if (activeImageIdx < images.length - 1) {
+        setActiveImageIdx((prev) => prev + 1);
+      } else {
+        setShowVideo(true);
+        setIsEngaged(true);
+      }
+    }, 2400);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    hasVideo,
+    isInView,
+    manualImageHold,
+    completedTurn,
+    preferVideoOnView,
+    autoPlayOnTurn,
+    showVideo,
+    activeImageIdx,
+    images.length,
+  ]);
 
   // Auto-close video mode / dropdown when YouTube video finishes
   useEffect(() => {
@@ -72,6 +134,8 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
         ) {
           setDropdownOpen(false);
           setShowVideo(false);
+          setActiveImageIdx(0);
+          setCompletedTurn(true);
         }
       } catch {
         // Ignore cross-frame non-JSON messages
@@ -94,13 +158,13 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
 
   useEffect(() => {
     if (videoRef.current && parsed.kind === 'video-file') {
-      if (isEngaged && showVideo) {
+      if ((isEngaged || isInView) && showVideo) {
         videoRef.current.play().catch(() => {});
       } else {
         videoRef.current.pause();
       }
     }
-  }, [isEngaged, showVideo, parsed.kind]);
+  }, [isEngaged, isInView, showVideo, parsed.kind]);
 
   const handleMouseEnter = () => {
     setIsEngaged(true);
@@ -120,19 +184,27 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
 
   const activeEmbedSrc = useMemo(() => {
     if (!parsed.embedUrl) return null;
-    const base = isEngaged ? parsed.autoplayEmbedUrl || parsed.embedUrl : parsed.embedUrl;
+    const shouldAutoPlay = isEngaged || showVideo;
+    const base = shouldAutoPlay ? parsed.autoplayEmbedUrl || parsed.embedUrl : parsed.embedUrl;
     if (parsed.kind === 'youtube' || parsed.kind === 'youtube-shorts') {
       const sep = base.includes('?') ? '&' : '?';
       return `${base}${sep}enablejsapi=1`;
     }
     return base;
-  }, [parsed.embedUrl, parsed.autoplayEmbedUrl, parsed.kind, isEngaged]);
+  }, [parsed.embedUrl, parsed.autoplayEmbedUrl, parsed.kind, isEngaged, showVideo]);
 
   const handleInteractiveButtonClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (hasVideo) {
-      setShowVideo((prev) => !prev);
-      setIsEngaged(true);
+      setShowVideo((prev) => {
+        const next = !prev;
+        setManualImageHold(!next);
+        if (next) {
+          setCompletedTurn(false);
+          setIsEngaged(true);
+        }
+        return next;
+      });
     } else if (interactiveLink?.startsWith('#')) {
       const target = document.querySelector(interactiveLink);
       target?.scrollIntoView({ behavior: 'smooth' });
@@ -170,9 +242,13 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
                 src={effectiveVideoUrl}
                 muted={isMuted}
                 playsInline
-                autoPlay={isEngaged}
+                autoPlay
                 controls={!compactCardMode}
-                onEnded={() => setShowVideo(false)}
+                onEnded={() => {
+                  setShowVideo(false);
+                  setActiveImageIdx(0);
+                  setCompletedTurn(true);
+                }}
                 className="w-full h-full object-cover"
               />
               <button
@@ -190,7 +266,7 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
           ) : activeEmbedSrc ? (
             <iframe
               ref={iframeRef}
-              key={`${activeEmbedSrc}-${isEngaged ? 'play' : 'idle'}`}
+              key={activeEmbedSrc}
               src={activeEmbedSrc}
               title={title}
               className="w-full h-full border-0 bg-black"
@@ -305,8 +381,15 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setShowVideo((v) => !v);
-                  setIsEngaged(true);
+                  setShowVideo((v) => {
+                    const next = !v;
+                    setManualImageHold(!next);
+                    if (next) {
+                      setCompletedTurn(false);
+                      setIsEngaged(true);
+                    }
+                    return next;
+                  });
                 }}
                 className="pointer-events-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium backdrop-blur-md shadow-sm transition-colors"
                 style={{
@@ -376,6 +459,7 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
               onClick={() => {
                 setActiveImageIdx(idx);
                 setShowVideo(false);
+                setManualImageHold(true);
               }}
               className="shrink-0 w-12 h-10 overflow-hidden transition-all"
               style={{
@@ -398,6 +482,8 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
             <button
               type="button"
               onClick={() => {
+                setManualImageHold(false);
+                setCompletedTurn(false);
                 setShowVideo(true);
                 setIsEngaged(true);
               }}

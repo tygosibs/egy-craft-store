@@ -112,20 +112,38 @@ export const StorefrontRenderer: React.FC<StorefrontRendererProps> = ({
   const isTabletPreview = previewViewport === 'tablet';
 
   const workshops = useMemo(() => {
-    const ws = Array.from(new Set(products.map((p) => p.workshopStyle).filter(Boolean) as string[]));
-    return ['الكل', ...ws];
-  }, [products]);
+    const ws = new Set<string>(
+      products.map((p) => p.workshopStyle).filter(Boolean) as string[]
+    );
+    for (const cw of store.customWorkshops || []) {
+      if (cw.name) ws.add(cw.name);
+    }
+    return ['الكل', ...Array.from(ws)];
+  }, [products, store.customWorkshops]);
 
   const categories = useMemo(() => {
     const scoped =
       selectedWorkshop === 'الكل'
         ? products
         : products.filter((p) => p.workshopStyle === selectedWorkshop);
-    const cats = Array.from(
-      new Set(scoped.map((p) => p.itemType || p.category).filter(Boolean))
+    const cats = new Set<string>(
+      scoped.map((p) => p.itemType || p.category).filter(Boolean)
     );
-    return ['الكل', ...cats];
-  }, [products, selectedWorkshop]);
+    for (const p of scoped) {
+      if (p.craftSubcategory) cats.add(p.craftSubcategory);
+    }
+    for (const cw of store.customWorkshops || []) {
+      if (selectedWorkshop === 'الكل' || cw.name === selectedWorkshop) {
+        for (const sub of cw.subcategories || []) {
+          if (sub.name) cats.add(sub.name);
+          for (const it of sub.itemTypes || []) {
+            if (it) cats.add(it);
+          }
+        }
+      }
+    }
+    return ['الكل', ...Array.from(cats)];
+  }, [products, selectedWorkshop, store.customWorkshops]);
 
   const filteredCatalog = useMemo(() => {
     const base = products.filter((p) => {
@@ -684,6 +702,7 @@ export const StorefrontRenderer: React.FC<StorefrontRendererProps> = ({
                       palette={palette}
                       borderRadius={shape.cardRadius}
                       aspectOverride="aspect-[16/10]"
+                      preferVideoOnView={Boolean(isWorkshop && section.mediaLink)}
                     />
                   </div>
                 </div>
@@ -814,6 +833,7 @@ export const StorefrontRenderer: React.FC<StorefrontRendererProps> = ({
                     title={section.title}
                     palette={palette}
                     borderRadius={shape.cardRadius}
+                    preferVideoOnView
                   />
                 </div>
               </div>

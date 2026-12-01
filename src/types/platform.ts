@@ -170,6 +170,19 @@ export interface OrderRecord {
   createdAt: string;
 }
 
+export interface CustomSubcategoryEntry {
+  id: string;
+  name: string;
+  itemTypes: string[];
+}
+
+export interface CustomWorkshopEntry {
+  id: string;
+  name: string;
+  tagline?: string;
+  subcategories: CustomSubcategoryEntry[];
+}
+
 export interface WelcomePopupConfig {
   enabled: boolean;
   headline: string;
@@ -192,6 +205,7 @@ export interface MarketplaceConfig {
   typography: ThemeTypography;
   shape: ThemeShape;
   welcomePopup: WelcomePopupConfig;
+  customWorkshops?: CustomWorkshopEntry[];
 }
 
 export interface ArtisanStore {
@@ -211,6 +225,7 @@ export interface ArtisanStore {
   shape: ThemeShape;
   sections: StoreSection[];
   products: ProductItem[];
+  customWorkshops?: CustomWorkshopEntry[];
   promoOffers?: PromoOffer[];
   welcomePopup?: WelcomePopupConfig;
   shippingFee?: number;
