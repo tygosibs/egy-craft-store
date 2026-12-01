@@ -1,0 +1,2646 @@
+{
+  "marketplace": {
+    "name": "سوق حِرفة للحرفيين المصريين والعرب",
+    "tagline": "منصة متعددة التجار تجمع نخبة الورش والفنانين المستقلين في مكان واحد",
+    "heroTitle": "اكتشف إبداعات أمهر الحرفيين في سوق واحد متجدد",
+    "heroSubtitle": "تصفح مقتنيات عشرات الورش المستقلة، شاهد كواليس الصنع بالفيديو مباشرة، وتسوق بعروض وهدايا حصرية.",
+    "activeThemeId": "artistry-nest-gallery",
+    "architecture": "editorial-split",
+    "palette": {
+      "canvas": "#F9F7F3",
+      "surface": "#FFFFFF",
+      "surfaceAlt": "#EFEAE1",
+      "accent": "#2B4C3F",
+      "accentText": "#FFFFFF",
+      "text": "#1B201D",
+      "mutedText": "#5C6660",
+      "border": "#E1DDD3"
+    },
+    "typography": {
+      "displayFont": "Fraunces",
+      "bodyFont": "Readex Pro",
+      "headingWeight": 700,
+      "baseScale": 1,
+      "letterSpacing": "0em"
+    },
+    "shape": {
+      "cardRadius": 12,
+      "buttonRadius": 8,
+      "imageAspect": "4:3",
+      "cardStyle": "hairline",
+      "headerStyle": "split-rtl"
+    },
+    "welcomePopup": {
+      "enabled": true,
+      "badgeText": "موسم الحرف المصرية العالمية",
+      "headline": "احصل على خصم 15% أو اختر قطعتين والثالثة هدية",
+      "subheadline": "أهلاً بك في سوق الحرفيين العام — انسخ الكود الآن للتسوق من أي تاجر أو سجّل متجرك معنا مجاناً.",
+      "promoCode": "HERFA15",
+      "ctaText": "سجّل الآن للاستفادة من العروض",
+      "ctaAction": "register-customer",
+      "imageUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+    }
+  },
+  "stores": [
+    {
+      "id": "store-noor-ceramics",
+      "slug": "noor-ceramics",
+      "brandName": "دار الفخار السيناوي",
+      "artistName": "نور الدين السعيد",
+      "specialty": "فخار وخزف يدوي",
+      "location": "الفسطاط — القاهرة",
+      "bio": "ورشة متخصصة في تشكيل الخزف الحجري الطبيعي والتزجيج بأكاسيد المعادن دون قوالب صناعية.",
+      "logoInitials": "نف",
+      "activeThemeId": "travertine-atelier",
+      "architecture": "editorial-split",
+      "palette": {
+        "canvas": "#FAF8F5",
+        "surface": "#FFFFFF",
+        "surfaceAlt": "#F2EEE7",
+        "accent": "#2C2520",
+        "accentText": "#FFFFFF",
+        "text": "#1C1917",
+        "mutedText": "#6B655E",
+        "border": "#E7E2D8"
+      },
+      "typography": {
+        "displayFont": "Amiri",
+        "bodyFont": "Cairo",
+        "headingWeight": 700,
+        "baseScale": 1,
+        "letterSpacing": "0em"
+      },
+      "shape": {
+        "cardRadius": 8,
+        "buttonRadius": 6,
+        "imageAspect": "4:3",
+        "cardStyle": "hairline",
+        "headerStyle": "split-rtl"
+      },
+      "sections": [
+        {
+          "id": "sec-hero",
+          "type": "hero",
+          "visible": true,
+          "eyebrow": "إصدار حرفي يدوي محدود",
+          "title": "تشكيلات طينية تحكي دفء الأرض",
+          "subtitle": "أوانٍ ومزهريات خزفية مفخورة على نار هادئة لتمنح منزلك حضوراً طبيعياً متفرداً.",
+          "ctaText": "استكشف المجموعة",
+          "ctaLink": "#catalog",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "mediaLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "mediaLinkLabel": "شاهد كواليس الورشة"
+        },
+        {
+          "id": "sec-bestsellers",
+          "type": "bestsellers",
+          "visible": true,
+          "eyebrow": "اختيارات المقتنين",
+          "title": "الأكثر مبيعاً في المتجر",
+          "subtitle": "قطع صُنعت يدوياً بكميات محدودة ونالت إعجاب عشاق الفنون الأصيلة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-media-reel",
+          "type": "media-reel",
+          "visible": true,
+          "eyebrow": "تجربة حية من قلب الورشة",
+          "title": "شاهد تفاصيل الصنع واللمسات الأخيرة",
+          "subtitle": "فيديوهات وروابط تفاعلية تتكيف تلقائياً مع يوتيوب وتيك توك وفيسبوك وتعمل بمجرد الاقتراب منها.",
+          "mediaUrl": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "mediaLink": "#catalog",
+          "mediaLinkLabel": "تسوق القطعة الظاهرة"
+        },
+        {
+          "id": "sec-most-requested",
+          "type": "most-requested",
+          "visible": true,
+          "eyebrow": "الأعلى طلباً هذا الشهر",
+          "title": "الأكثر طلباً وتخصيصاً",
+          "subtitle": "إبداعات متجددة يطلبها عملاؤنا باستمرار مع إمكانية تعديل المقاسات والألوان.",
+          "columns": 3
+        },
+        {
+          "id": "sec-offers",
+          "type": "offers",
+          "visible": true,
+          "eyebrow": "باقات وعروض موسمية",
+          "title": "عروض خاصة على مختارات مختارة",
+          "subtitle": "خصومات لفترة محدودة على المجموعات الحرفية المتكاملة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-catalog",
+          "type": "catalog",
+          "visible": true,
+          "eyebrow": "المعرض الكامل",
+          "title": "جميع المعروضات والأصناف",
+          "subtitle": "تصفح كل الأعمال المتاحة حالياً مع البحث والتصفية الفورية.",
+          "columns": 3
+        },
+        {
+          "id": "sec-story",
+          "type": "story",
+          "visible": true,
+          "eyebrow": "فلسفة الصنعة",
+          "title": "حكاية أتيليه الترافرتين",
+          "subtitle": "نعمل بشغف على تحويل الخامات الطبيعية إلى قطع فنية تدوم وتروي قصة صانعها في كل تفصيلة.",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "ctaText": "تواصل للطلبات الخاصة",
+          "ctaLink": "#footer"
+        },
+        {
+          "id": "sec-testimonials",
+          "type": "testimonials",
+          "visible": true,
+          "eyebrow": "شهادات المقتنين",
+          "title": "ما يقوله عملاؤنا عن جودة التفاصيل",
+          "subtitle": "تجارب حقيقية من مقتني أعمالنا اليدوية داخل وخارج المنطقة.",
+          "customQuote": [
+            {
+              "quote": "التشطيب اليدوي وتغليف القطعة يعكسان احتراماً حقيقياً للحرفة. وصلت القطعة أجمل من الصور بكثير.",
+              "author": "سلمى المنصور",
+              "role": "مصممة ديكور داخلي — القاهرة"
+            },
+            {
+              "quote": "أعجبني إمكانية مشاهدة فيديو الصنع قبل الشراء والتواصل المباشر لاختيار الدرجة اللونية المناسبة.",
+              "author": "طارق العتيبي",
+              "role": "مقتني تحف — الرياض"
+            },
+            {
+              "quote": "هدية استثنائية بكل المقاييس، كل قطعة تحمل روح الفنان وبصمته الخاصة.",
+              "author": "ليلى حداد",
+              "role": "مهندسة معمارية — عمّان"
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "id": "store-noor-ceramics-prod-1",
+          "title": "مزهرية حجرية مرقطة بطين طبيعي",
+          "subtitle": "تشكيل يدوي على الدولاب",
+          "description": "قطعة فخارية مشغولة يدوياً من الطين الحجري الطبيعي، مزججة بطلاء مطفي غير لامع ومفخورة على درجة حرارة 1240 مئوية لمتانة تدوم طويلاً.",
+          "price": 850,
+          "compareAtPrice": 1020,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg",
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+          ],
+          "videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLink": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLabel": "شاهد خطوات التشكيل",
+          "variants": [
+            "أبيض رملي",
+            "طيني محروق",
+            "رمادي حجري"
+          ],
+          "stock": 6,
+          "ordersCount": 142
+        },
+        {
+          "id": "store-noor-ceramics-prod-2",
+          "title": "فانوس نحاسي مخرم بزخارف هندسية",
+          "subtitle": "نقش يدوي بالمطرقة والإزميل",
+          "description": "فانوس مصنوع من النحاس الأصفر الخالص مع تخريم دقيق يعكس إضاءة دافئة وساحرة على الجدران في الأمسيات.",
+          "price": 1233,
+          "currency": "ج.م",
+          "category": "نحاسيات وإضاءة",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/product_brass_lantern_1796079538948.jpg"
+          ],
+          "videoUrl": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLink": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLabel": "عرض تفاعلي سريع",
+          "variants": [
+            "نحاس معتق",
+            "نحاس لامع"
+          ],
+          "stock": 4,
+          "ordersCount": 198
+        },
+        {
+          "id": "store-noor-ceramics-prod-3",
+          "title": "خاتم فضة إسترليني مطروق مع فيروز سيناء",
+          "subtitle": "صياغة يدوية عيار 925",
+          "description": "خاتم من الفضة الإسترليني المطروقة يدوياً لإبراز الملمس العضوي، مرصع بحجر فيروز طبيعي فريد لا تتكرر عروقه.",
+          "price": 1530,
+          "compareAtPrice": 1828,
+          "currency": "ج.م",
+          "category": "مجوهرات وحُلي",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_silver_jewelry_1796079538677.jpg"
+          ],
+          "interactiveLink": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "interactiveLabel": "معاينة على اليد 360°",
+          "variants": [
+            "مقاس 7",
+            "مقاس 8",
+            "مقاس 9",
+            "مقاس مخصص"
+          ],
+          "stock": 3,
+          "ordersCount": 89
+        },
+        {
+          "id": "store-noor-ceramics-prod-4",
+          "title": "شال ومفرش منسوج على النول الخشبي",
+          "subtitle": "قطن عضوي وصوف نيلي",
+          "description": "منسوج ببطء على النول التقليدي من خيوط القطن العضوي المصبوغة بالنيلة الطبيعية، مثالي للأرائك أو الديكور الدافئ.",
+          "price": 977,
+          "currency": "ج.م",
+          "category": "منسوجات ونول",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_woven_textile_1796079539730.jpg"
+          ],
+          "variants": [
+            "نيلي وأبيض",
+            "أوف وايت سادة"
+          ],
+          "stock": 9,
+          "ordersCount": 164
+        },
+        {
+          "id": "store-noor-ceramics-prod-5",
+          "title": "حقيبة جلد طبيعي مخيطة يدوياً بغرزة السرج",
+          "subtitle": "جلد بقري مدبوغ نباتياً",
+          "description": "حقيبة كروس متينة من الجلد الطبيعي المدبوغ نباتياً، مخيطة يدوياً بالكامل بخيط مشمع مع إكسسوارات نحاسية لا تصدأ.",
+          "price": 1955,
+          "compareAtPrice": 2295,
+          "currency": "ج.م",
+          "category": "مصنوعات جلدية",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_leather_satchel_1796079539724.jpg"
+          ],
+          "videoUrl": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLink": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLabel": "اختبار المتانة والخياطة",
+          "variants": [
+            "عسلي كونياك",
+            "بني إسبريسو",
+            "أسود فحمي"
+          ],
+          "stock": 5,
+          "ordersCount": 112
+        },
+        {
+          "id": "store-noor-ceramics-prod-6",
+          "title": "طقم أواني ضيافة خزفي — 3 قطع",
+          "subtitle": "سلسلة ورشة الربيع",
+          "description": "طقم مكون من إبريق صب ووعاءين للضيافة بلمسة حجرية دافئة، آمن للاستخدام الغذائي والغسيل اليومي.",
+          "price": 1360,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg"
+          ],
+          "variants": [
+            "طقم 3 قطع",
+            "طقم 5 قطع"
+          ],
+          "stock": 4,
+          "ordersCount": 131
+        }
+      ],
+      "createdAt": "2026-11-30T23:04:36.328Z",
+      "orders": [],
+      "promoOffers": [
+        {
+          "id": "off-pct-15",
+          "code": "HERFA15",
+          "title": "خصم 15% على الطلب",
+          "description": "خصم فوري بنسبة 15% على جميع القطع اليدوية.",
+          "type": "percent",
+          "value": 15,
+          "active": true
+        },
+        {
+          "id": "off-bogo-21",
+          "code": "GIFT21",
+          "title": "اختر قطعتين والثالثة هدية",
+          "description": "اشترِ 2 قطعة واحصل على القطعة الثالثة (الأقل سعراً) مجاناً.",
+          "type": "buy-x-get-y",
+          "value": 2,
+          "giftCount": 1,
+          "active": true
+        },
+        {
+          "id": "off-fixed-150",
+          "code": "CRAFT150",
+          "title": "خصم 150 ج.م",
+          "description": "وفر 150 ج.م عند طلب بقيمة 1000 ج.م أو أكثر.",
+          "type": "fixed",
+          "value": 150,
+          "minOrderAmount": 1000,
+          "active": true
+        },
+        {
+          "id": "off-freeship",
+          "code": "FREESHIP",
+          "title": "شحن مجاني لجميع المحافظات",
+          "description": "إلغاء رسوم الشحن بالكامل على طلبك.",
+          "type": "free-shipping",
+          "value": 0,
+          "active": true
+        }
+      ],
+      "shippingFee": 65,
+      "freeShippingThreshold": 2500,
+      "featuredInMarketplace": true,
+      "welcomePopup": {
+        "enabled": true,
+        "badgeText": "عرض ترحيبي خاص لفترة محدودة",
+        "headline": "خصم 15% + هدية على طلبك الأول من دار الفخار السيناوي",
+        "subheadline": "انسخ كود الخصم الفوري واستفد من عروض الورش الحرفية أو سجّل الآن للحصول على تنبيهات القطع النادرة.",
+        "promoCode": "HERFA15",
+        "ctaText": "سجّل الآن وفعّل العرض",
+        "ctaAction": "register-customer",
+        "imageUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+      }
+    },
+    {
+      "id": "store-layla-jewelry",
+      "slug": "layla-silver-atelier",
+      "brandName": "مرسم ليلى للفضيات",
+      "artistName": "ليلى الشناوي",
+      "specialty": "مجوهرات وحُلي فضية",
+      "location": "الزمالك — القاهرة",
+      "bio": "صياغة يدوية للفضة الإسترليني والأحجار شبه الكريمة بتقنيات الطرق والنقش التقليدي.",
+      "logoInitials": "مف",
+      "activeThemeId": "midnight-turquoise",
+      "architecture": "dark-atelier",
+      "palette": {
+        "canvas": "#0D1117",
+        "surface": "#161B22",
+        "surfaceAlt": "#1F2630",
+        "accent": "#2DD4BF",
+        "accentText": "#081C1B",
+        "text": "#F0F6FC",
+        "mutedText": "#94A3B8",
+        "border": "#2A3340"
+      },
+      "typography": {
+        "displayFont": "Playfair Display",
+        "bodyFont": "Cairo",
+        "headingWeight": 700,
+        "baseScale": 1,
+        "letterSpacing": "0em"
+      },
+      "shape": {
+        "cardRadius": 10,
+        "buttonRadius": 8,
+        "imageAspect": "1:1",
+        "cardStyle": "hairline",
+        "headerStyle": "centered"
+      },
+      "sections": [
+        {
+          "id": "sec-hero",
+          "type": "hero",
+          "visible": true,
+          "eyebrow": "إصدار حرفي يدوي محدود",
+          "title": "صياغة فضية تحرس أسرار الأحجار الطبيعية",
+          "subtitle": "خواتم وقلائد مطروقة يدوياً ومرصعة بالفيروز والعقيق السيناوي الأصيل.",
+          "ctaText": "استكشف المجموعة",
+          "ctaLink": "#catalog",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "mediaLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "mediaLinkLabel": "شاهد كواليس الورشة"
+        },
+        {
+          "id": "sec-bestsellers",
+          "type": "bestsellers",
+          "visible": true,
+          "eyebrow": "اختيارات المقتنين",
+          "title": "الأكثر مبيعاً في المتجر",
+          "subtitle": "قطع صُنعت يدوياً بكميات محدودة ونالت إعجاب عشاق الفنون الأصيلة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-media-reel",
+          "type": "media-reel",
+          "visible": true,
+          "eyebrow": "تجربة حية من قلب الورشة",
+          "title": "شاهد تفاصيل الصنع واللمسات الأخيرة",
+          "subtitle": "فيديوهات وروابط تفاعلية تتكيف تلقائياً مع يوتيوب وتيك توك وفيسبوك وتعمل بمجرد الاقتراب منها.",
+          "mediaUrl": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "mediaLink": "#catalog",
+          "mediaLinkLabel": "تسوق القطعة الظاهرة"
+        },
+        {
+          "id": "sec-most-requested",
+          "type": "most-requested",
+          "visible": true,
+          "eyebrow": "الأعلى طلباً هذا الشهر",
+          "title": "الأكثر طلباً وتخصيصاً",
+          "subtitle": "إبداعات متجددة يطلبها عملاؤنا باستمرار مع إمكانية تعديل المقاسات والألوان.",
+          "columns": 3
+        },
+        {
+          "id": "sec-offers",
+          "type": "offers",
+          "visible": true,
+          "eyebrow": "باقات وعروض موسمية",
+          "title": "عروض خاصة على مختارات مختارة",
+          "subtitle": "خصومات لفترة محدودة على المجموعات الحرفية المتكاملة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-catalog",
+          "type": "catalog",
+          "visible": true,
+          "eyebrow": "المعرض الكامل",
+          "title": "جميع المعروضات والأصناف",
+          "subtitle": "تصفح كل الأعمال المتاحة حالياً مع البحث والتصفية الفورية.",
+          "columns": 3
+        },
+        {
+          "id": "sec-story",
+          "type": "story",
+          "visible": true,
+          "eyebrow": "فلسفة الصنعة",
+          "title": "حكاية فيروز منتصف الليل",
+          "subtitle": "نعمل بشغف على تحويل الخامات الطبيعية إلى قطع فنية تدوم وتروي قصة صانعها في كل تفصيلة.",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "ctaText": "تواصل للطلبات الخاصة",
+          "ctaLink": "#footer"
+        },
+        {
+          "id": "sec-testimonials",
+          "type": "testimonials",
+          "visible": true,
+          "eyebrow": "شهادات المقتنين",
+          "title": "ما يقوله عملاؤنا عن جودة التفاصيل",
+          "subtitle": "تجارب حقيقية من مقتني أعمالنا اليدوية داخل وخارج المنطقة.",
+          "customQuote": [
+            {
+              "quote": "التشطيب اليدوي وتغليف القطعة يعكسان احتراماً حقيقياً للحرفة. وصلت القطعة أجمل من الصور بكثير.",
+              "author": "سلمى المنصور",
+              "role": "مصممة ديكور داخلي — القاهرة"
+            },
+            {
+              "quote": "أعجبني إمكانية مشاهدة فيديو الصنع قبل الشراء والتواصل المباشر لاختيار الدرجة اللونية المناسبة.",
+              "author": "طارق العتيبي",
+              "role": "مقتني تحف — الرياض"
+            },
+            {
+              "quote": "هدية استثنائية بكل المقاييس، كل قطعة تحمل روح الفنان وبصمته الخاصة.",
+              "author": "ليلى حداد",
+              "role": "مهندسة معمارية — عمّان"
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "id": "store-layla-jewelry-prod-1",
+          "title": "مزهرية حجرية مرقطة بطين طبيعي",
+          "subtitle": "تشكيل يدوي على الدولاب",
+          "description": "قطعة فخارية مشغولة يدوياً من الطين الحجري الطبيعي، مزججة بطلاء مطفي غير لامع ومفخورة على درجة حرارة 1240 مئوية لمتانة تدوم طويلاً.",
+          "price": 1450,
+          "compareAtPrice": 1740,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg",
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+          ],
+          "videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLink": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLabel": "شاهد خطوات التشكيل",
+          "variants": [
+            "أبيض رملي",
+            "طيني محروق",
+            "رمادي حجري"
+          ],
+          "stock": 6,
+          "ordersCount": 142
+        },
+        {
+          "id": "store-layla-jewelry-prod-2",
+          "title": "فانوس نحاسي مخرم بزخارف هندسية",
+          "subtitle": "نقش يدوي بالمطرقة والإزميل",
+          "description": "فانوس مصنوع من النحاس الأصفر الخالص مع تخريم دقيق يعكس إضاءة دافئة وساحرة على الجدران في الأمسيات.",
+          "price": 2103,
+          "currency": "ج.م",
+          "category": "نحاسيات وإضاءة",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/product_brass_lantern_1796079538948.jpg"
+          ],
+          "videoUrl": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLink": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLabel": "عرض تفاعلي سريع",
+          "variants": [
+            "نحاس معتق",
+            "نحاس لامع"
+          ],
+          "stock": 4,
+          "ordersCount": 198
+        },
+        {
+          "id": "store-layla-jewelry-prod-3",
+          "title": "خاتم فضة إسترليني مطروق مع فيروز سيناء",
+          "subtitle": "صياغة يدوية عيار 925",
+          "description": "خاتم من الفضة الإسترليني المطروقة يدوياً لإبراز الملمس العضوي، مرصع بحجر فيروز طبيعي فريد لا تتكرر عروقه.",
+          "price": 2610,
+          "compareAtPrice": 3118,
+          "currency": "ج.م",
+          "category": "مجوهرات وحُلي",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_silver_jewelry_1796079538677.jpg"
+          ],
+          "interactiveLink": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "interactiveLabel": "معاينة على اليد 360°",
+          "variants": [
+            "مقاس 7",
+            "مقاس 8",
+            "مقاس 9",
+            "مقاس مخصص"
+          ],
+          "stock": 3,
+          "ordersCount": 89
+        },
+        {
+          "id": "store-layla-jewelry-prod-4",
+          "title": "شال ومفرش منسوج على النول الخشبي",
+          "subtitle": "قطن عضوي وصوف نيلي",
+          "description": "منسوج ببطء على النول التقليدي من خيوط القطن العضوي المصبوغة بالنيلة الطبيعية، مثالي للأرائك أو الديكور الدافئ.",
+          "price": 1667,
+          "currency": "ج.م",
+          "category": "منسوجات ونول",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_woven_textile_1796079539730.jpg"
+          ],
+          "variants": [
+            "نيلي وأبيض",
+            "أوف وايت سادة"
+          ],
+          "stock": 9,
+          "ordersCount": 164
+        },
+        {
+          "id": "store-layla-jewelry-prod-5",
+          "title": "حقيبة جلد طبيعي مخيطة يدوياً بغرزة السرج",
+          "subtitle": "جلد بقري مدبوغ نباتياً",
+          "description": "حقيبة كروس متينة من الجلد الطبيعي المدبوغ نباتياً، مخيطة يدوياً بالكامل بخيط مشمع مع إكسسوارات نحاسية لا تصدأ.",
+          "price": 3335,
+          "compareAtPrice": 3915,
+          "currency": "ج.م",
+          "category": "مصنوعات جلدية",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_leather_satchel_1796079539724.jpg"
+          ],
+          "videoUrl": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLink": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLabel": "اختبار المتانة والخياطة",
+          "variants": [
+            "عسلي كونياك",
+            "بني إسبريسو",
+            "أسود فحمي"
+          ],
+          "stock": 5,
+          "ordersCount": 112
+        },
+        {
+          "id": "store-layla-jewelry-prod-6",
+          "title": "طقم أواني ضيافة خزفي — 3 قطع",
+          "subtitle": "سلسلة ورشة الربيع",
+          "description": "طقم مكون من إبريق صب ووعاءين للضيافة بلمسة حجرية دافئة، آمن للاستخدام الغذائي والغسيل اليومي.",
+          "price": 2320,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg"
+          ],
+          "variants": [
+            "طقم 3 قطع",
+            "طقم 5 قطع"
+          ],
+          "stock": 4,
+          "ordersCount": 131
+        }
+      ],
+      "createdAt": "2026-11-30T23:04:36.329Z",
+      "orders": [],
+      "promoOffers": [
+        {
+          "id": "off-pct-15",
+          "code": "HERFA15",
+          "title": "خصم 15% على الطلب",
+          "description": "خصم فوري بنسبة 15% على جميع القطع اليدوية.",
+          "type": "percent",
+          "value": 15,
+          "active": true
+        },
+        {
+          "id": "off-bogo-21",
+          "code": "GIFT21",
+          "title": "اختر قطعتين والثالثة هدية",
+          "description": "اشترِ 2 قطعة واحصل على القطعة الثالثة (الأقل سعراً) مجاناً.",
+          "type": "buy-x-get-y",
+          "value": 2,
+          "giftCount": 1,
+          "active": true
+        },
+        {
+          "id": "off-fixed-150",
+          "code": "CRAFT150",
+          "title": "خصم 150 ج.م",
+          "description": "وفر 150 ج.م عند طلب بقيمة 1000 ج.م أو أكثر.",
+          "type": "fixed",
+          "value": 150,
+          "minOrderAmount": 1000,
+          "active": true
+        },
+        {
+          "id": "off-freeship",
+          "code": "FREESHIP",
+          "title": "شحن مجاني لجميع المحافظات",
+          "description": "إلغاء رسوم الشحن بالكامل على طلبك.",
+          "type": "free-shipping",
+          "value": 0,
+          "active": true
+        }
+      ],
+      "shippingFee": 65,
+      "freeShippingThreshold": 2500,
+      "featuredInMarketplace": true,
+      "welcomePopup": {
+        "enabled": true,
+        "badgeText": "عرض ترحيبي خاص لفترة محدودة",
+        "headline": "خصم 15% + هدية على طلبك الأول من مرسم ليلى للفضيات",
+        "subheadline": "انسخ كود الخصم الفوري واستفد من عروض الورش الحرفية أو سجّل الآن للحصول على تنبيهات القطع النادرة.",
+        "promoCode": "HERFA15",
+        "ctaText": "سجّل الآن وفعّل العرض",
+        "ctaAction": "register-customer",
+        "imageUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+      }
+    },
+    {
+      "id": "store-hasan-brass",
+      "slug": "hasan-brass-works",
+      "brandName": "نحاسيات المعلم حسن",
+      "artistName": "حسن عبد الباقي",
+      "specialty": "نحاسيات وإضاءة تراثية",
+      "location": "خان الخليلي — القاهرة",
+      "bio": "توارثنا فن التخريم والنقش على النحاس منذ ثلاثة أجيال لصناعة وحدات إضاءة تدوم عمراً.",
+      "logoInitials": "نح",
+      "activeThemeId": "khan-alkhalili-brass",
+      "architecture": "heritage-souq",
+      "palette": {
+        "canvas": "#16120E",
+        "surface": "#201A14",
+        "surfaceAlt": "#2B231B",
+        "accent": "#C89B54",
+        "accentText": "#16120E",
+        "text": "#F7EFE2",
+        "mutedText": "#B5A690",
+        "border": "#382E23"
+      },
+      "typography": {
+        "displayFont": "Amiri",
+        "bodyFont": "Cairo",
+        "headingWeight": 700,
+        "baseScale": 1,
+        "letterSpacing": "0em"
+      },
+      "shape": {
+        "cardRadius": 8,
+        "buttonRadius": 6,
+        "imageAspect": "4:3",
+        "cardStyle": "hairline",
+        "headerStyle": "centered"
+      },
+      "sections": [
+        {
+          "id": "sec-hero",
+          "type": "hero",
+          "visible": true,
+          "eyebrow": "إصدار حرفي يدوي محدود",
+          "title": "نور النحاس المخرم يروي حكاية الضوء والظل",
+          "subtitle": "فوانيس ونجف وصوانٍ نحاسية مطروقة يدوياً في ورشنا العريقة.",
+          "ctaText": "استكشف المجموعة",
+          "ctaLink": "#catalog",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "mediaLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "mediaLinkLabel": "شاهد كواليس الورشة"
+        },
+        {
+          "id": "sec-bestsellers",
+          "type": "bestsellers",
+          "visible": true,
+          "eyebrow": "اختيارات المقتنين",
+          "title": "الأكثر مبيعاً في المتجر",
+          "subtitle": "قطع صُنعت يدوياً بكميات محدودة ونالت إعجاب عشاق الفنون الأصيلة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-media-reel",
+          "type": "media-reel",
+          "visible": true,
+          "eyebrow": "تجربة حية من قلب الورشة",
+          "title": "شاهد تفاصيل الصنع واللمسات الأخيرة",
+          "subtitle": "فيديوهات وروابط تفاعلية تتكيف تلقائياً مع يوتيوب وتيك توك وفيسبوك وتعمل بمجرد الاقتراب منها.",
+          "mediaUrl": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "mediaLink": "#catalog",
+          "mediaLinkLabel": "تسوق القطعة الظاهرة"
+        },
+        {
+          "id": "sec-most-requested",
+          "type": "most-requested",
+          "visible": true,
+          "eyebrow": "الأعلى طلباً هذا الشهر",
+          "title": "الأكثر طلباً وتخصيصاً",
+          "subtitle": "إبداعات متجددة يطلبها عملاؤنا باستمرار مع إمكانية تعديل المقاسات والألوان.",
+          "columns": 3
+        },
+        {
+          "id": "sec-offers",
+          "type": "offers",
+          "visible": true,
+          "eyebrow": "باقات وعروض موسمية",
+          "title": "عروض خاصة على مختارات مختارة",
+          "subtitle": "خصومات لفترة محدودة على المجموعات الحرفية المتكاملة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-catalog",
+          "type": "catalog",
+          "visible": true,
+          "eyebrow": "المعرض الكامل",
+          "title": "جميع المعروضات والأصناف",
+          "subtitle": "تصفح كل الأعمال المتاحة حالياً مع البحث والتصفية الفورية.",
+          "columns": 3
+        },
+        {
+          "id": "sec-story",
+          "type": "story",
+          "visible": true,
+          "eyebrow": "فلسفة الصنعة",
+          "title": "حكاية نحاس خان الخليلي",
+          "subtitle": "نعمل بشغف على تحويل الخامات الطبيعية إلى قطع فنية تدوم وتروي قصة صانعها في كل تفصيلة.",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "ctaText": "تواصل للطلبات الخاصة",
+          "ctaLink": "#footer"
+        },
+        {
+          "id": "sec-testimonials",
+          "type": "testimonials",
+          "visible": true,
+          "eyebrow": "شهادات المقتنين",
+          "title": "ما يقوله عملاؤنا عن جودة التفاصيل",
+          "subtitle": "تجارب حقيقية من مقتني أعمالنا اليدوية داخل وخارج المنطقة.",
+          "customQuote": [
+            {
+              "quote": "التشطيب اليدوي وتغليف القطعة يعكسان احتراماً حقيقياً للحرفة. وصلت القطعة أجمل من الصور بكثير.",
+              "author": "سلمى المنصور",
+              "role": "مصممة ديكور داخلي — القاهرة"
+            },
+            {
+              "quote": "أعجبني إمكانية مشاهدة فيديو الصنع قبل الشراء والتواصل المباشر لاختيار الدرجة اللونية المناسبة.",
+              "author": "طارق العتيبي",
+              "role": "مقتني تحف — الرياض"
+            },
+            {
+              "quote": "هدية استثنائية بكل المقاييس، كل قطعة تحمل روح الفنان وبصمته الخاصة.",
+              "author": "ليلى حداد",
+              "role": "مهندسة معمارية — عمّان"
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "id": "store-hasan-brass-prod-1",
+          "title": "مزهرية حجرية مرقطة بطين طبيعي",
+          "subtitle": "تشكيل يدوي على الدولاب",
+          "description": "قطعة فخارية مشغولة يدوياً من الطين الحجري الطبيعي، مزججة بطلاء مطفي غير لامع ومفخورة على درجة حرارة 1240 مئوية لمتانة تدوم طويلاً.",
+          "price": 1350,
+          "compareAtPrice": 1620,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg",
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+          ],
+          "videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLink": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLabel": "شاهد خطوات التشكيل",
+          "variants": [
+            "أبيض رملي",
+            "طيني محروق",
+            "رمادي حجري"
+          ],
+          "stock": 6,
+          "ordersCount": 142
+        },
+        {
+          "id": "store-hasan-brass-prod-2",
+          "title": "فانوس نحاسي مخرم بزخارف هندسية",
+          "subtitle": "نقش يدوي بالمطرقة والإزميل",
+          "description": "فانوس مصنوع من النحاس الأصفر الخالص مع تخريم دقيق يعكس إضاءة دافئة وساحرة على الجدران في الأمسيات.",
+          "price": 1958,
+          "currency": "ج.م",
+          "category": "نحاسيات وإضاءة",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/product_brass_lantern_1796079538948.jpg"
+          ],
+          "videoUrl": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLink": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLabel": "عرض تفاعلي سريع",
+          "variants": [
+            "نحاس معتق",
+            "نحاس لامع"
+          ],
+          "stock": 4,
+          "ordersCount": 198
+        },
+        {
+          "id": "store-hasan-brass-prod-3",
+          "title": "خاتم فضة إسترليني مطروق مع فيروز سيناء",
+          "subtitle": "صياغة يدوية عيار 925",
+          "description": "خاتم من الفضة الإسترليني المطروقة يدوياً لإبراز الملمس العضوي، مرصع بحجر فيروز طبيعي فريد لا تتكرر عروقه.",
+          "price": 2430,
+          "compareAtPrice": 2903,
+          "currency": "ج.م",
+          "category": "مجوهرات وحُلي",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_silver_jewelry_1796079538677.jpg"
+          ],
+          "interactiveLink": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "interactiveLabel": "معاينة على اليد 360°",
+          "variants": [
+            "مقاس 7",
+            "مقاس 8",
+            "مقاس 9",
+            "مقاس مخصص"
+          ],
+          "stock": 3,
+          "ordersCount": 89
+        },
+        {
+          "id": "store-hasan-brass-prod-4",
+          "title": "شال ومفرش منسوج على النول الخشبي",
+          "subtitle": "قطن عضوي وصوف نيلي",
+          "description": "منسوج ببطء على النول التقليدي من خيوط القطن العضوي المصبوغة بالنيلة الطبيعية، مثالي للأرائك أو الديكور الدافئ.",
+          "price": 1552,
+          "currency": "ج.م",
+          "category": "منسوجات ونول",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_woven_textile_1796079539730.jpg"
+          ],
+          "variants": [
+            "نيلي وأبيض",
+            "أوف وايت سادة"
+          ],
+          "stock": 9,
+          "ordersCount": 164
+        },
+        {
+          "id": "store-hasan-brass-prod-5",
+          "title": "حقيبة جلد طبيعي مخيطة يدوياً بغرزة السرج",
+          "subtitle": "جلد بقري مدبوغ نباتياً",
+          "description": "حقيبة كروس متينة من الجلد الطبيعي المدبوغ نباتياً، مخيطة يدوياً بالكامل بخيط مشمع مع إكسسوارات نحاسية لا تصدأ.",
+          "price": 3105,
+          "compareAtPrice": 3645,
+          "currency": "ج.م",
+          "category": "مصنوعات جلدية",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_leather_satchel_1796079539724.jpg"
+          ],
+          "videoUrl": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLink": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLabel": "اختبار المتانة والخياطة",
+          "variants": [
+            "عسلي كونياك",
+            "بني إسبريسو",
+            "أسود فحمي"
+          ],
+          "stock": 5,
+          "ordersCount": 112
+        },
+        {
+          "id": "store-hasan-brass-prod-6",
+          "title": "طقم أواني ضيافة خزفي — 3 قطع",
+          "subtitle": "سلسلة ورشة الربيع",
+          "description": "طقم مكون من إبريق صب ووعاءين للضيافة بلمسة حجرية دافئة، آمن للاستخدام الغذائي والغسيل اليومي.",
+          "price": 2160,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg"
+          ],
+          "variants": [
+            "طقم 3 قطع",
+            "طقم 5 قطع"
+          ],
+          "stock": 4,
+          "ordersCount": 131
+        }
+      ],
+      "createdAt": "2026-11-30T23:04:36.329Z",
+      "orders": [],
+      "promoOffers": [
+        {
+          "id": "off-pct-15",
+          "code": "HERFA15",
+          "title": "خصم 15% على الطلب",
+          "description": "خصم فوري بنسبة 15% على جميع القطع اليدوية.",
+          "type": "percent",
+          "value": 15,
+          "active": true
+        },
+        {
+          "id": "off-bogo-21",
+          "code": "GIFT21",
+          "title": "اختر قطعتين والثالثة هدية",
+          "description": "اشترِ 2 قطعة واحصل على القطعة الثالثة (الأقل سعراً) مجاناً.",
+          "type": "buy-x-get-y",
+          "value": 2,
+          "giftCount": 1,
+          "active": true
+        },
+        {
+          "id": "off-fixed-150",
+          "code": "CRAFT150",
+          "title": "خصم 150 ج.م",
+          "description": "وفر 150 ج.م عند طلب بقيمة 1000 ج.م أو أكثر.",
+          "type": "fixed",
+          "value": 150,
+          "minOrderAmount": 1000,
+          "active": true
+        },
+        {
+          "id": "off-freeship",
+          "code": "FREESHIP",
+          "title": "شحن مجاني لجميع المحافظات",
+          "description": "إلغاء رسوم الشحن بالكامل على طلبك.",
+          "type": "free-shipping",
+          "value": 0,
+          "active": true
+        }
+      ],
+      "shippingFee": 65,
+      "freeShippingThreshold": 2500,
+      "featuredInMarketplace": true,
+      "welcomePopup": {
+        "enabled": true,
+        "badgeText": "عرض ترحيبي خاص لفترة محدودة",
+        "headline": "خصم 15% + هدية على طلبك الأول من نحاسيات المعلم حسن",
+        "subheadline": "انسخ كود الخصم الفوري واستفد من عروض الورش الحرفية أو سجّل الآن للحصول على تنبيهات القطع النادرة.",
+        "promoCode": "HERFA15",
+        "ctaText": "سجّل الآن وفعّل العرض",
+        "ctaAction": "register-customer",
+        "imageUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+      }
+    },
+    {
+      "id": "store-amira-loom",
+      "slug": "amira-indigo-loom",
+      "brandName": "نول النيلة العضوي",
+      "artistName": "أميرة رشوان",
+      "specialty": "منسوجات ونول يدوي",
+      "location": "أخميم — سوهاج",
+      "bio": "منسوجات يدوية من القطن المصري والكتان مصبوغة بالنيلة الطبيعية على الأنوال الخشبية.",
+      "logoInitials": "نن",
+      "activeThemeId": "indigo-loom-house",
+      "architecture": "editorial-split",
+      "palette": {
+        "canvas": "#F7F8FA",
+        "surface": "#FFFFFF",
+        "surfaceAlt": "#EBF0F5",
+        "accent": "#1E3A5F",
+        "accentText": "#FFFFFF",
+        "text": "#131D2B",
+        "mutedText": "#5A6778",
+        "border": "#D9E1EB"
+      },
+      "typography": {
+        "displayFont": "Amiri",
+        "bodyFont": "Cairo",
+        "headingWeight": 700,
+        "baseScale": 1,
+        "letterSpacing": "0em"
+      },
+      "shape": {
+        "cardRadius": 8,
+        "buttonRadius": 6,
+        "imageAspect": "4:3",
+        "cardStyle": "hairline",
+        "headerStyle": "split-rtl"
+      },
+      "sections": [
+        {
+          "id": "sec-hero",
+          "type": "hero",
+          "visible": true,
+          "eyebrow": "إصدار حرفي يدوي محدود",
+          "title": "خيوط طبيعية منسوجة على إيقاع الصبر",
+          "subtitle": "مفارش وأوشحة ووسائد منسوجة يدوياً بأصباغ نباتية خالية من الكيماويات.",
+          "ctaText": "استكشف المجموعة",
+          "ctaLink": "#catalog",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "mediaLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "mediaLinkLabel": "شاهد كواليس الورشة"
+        },
+        {
+          "id": "sec-bestsellers",
+          "type": "bestsellers",
+          "visible": true,
+          "eyebrow": "اختيارات المقتنين",
+          "title": "الأكثر مبيعاً في المتجر",
+          "subtitle": "قطع صُنعت يدوياً بكميات محدودة ونالت إعجاب عشاق الفنون الأصيلة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-media-reel",
+          "type": "media-reel",
+          "visible": true,
+          "eyebrow": "تجربة حية من قلب الورشة",
+          "title": "شاهد تفاصيل الصنع واللمسات الأخيرة",
+          "subtitle": "فيديوهات وروابط تفاعلية تتكيف تلقائياً مع يوتيوب وتيك توك وفيسبوك وتعمل بمجرد الاقتراب منها.",
+          "mediaUrl": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "mediaLink": "#catalog",
+          "mediaLinkLabel": "تسوق القطعة الظاهرة"
+        },
+        {
+          "id": "sec-most-requested",
+          "type": "most-requested",
+          "visible": true,
+          "eyebrow": "الأعلى طلباً هذا الشهر",
+          "title": "الأكثر طلباً وتخصيصاً",
+          "subtitle": "إبداعات متجددة يطلبها عملاؤنا باستمرار مع إمكانية تعديل المقاسات والألوان.",
+          "columns": 3
+        },
+        {
+          "id": "sec-offers",
+          "type": "offers",
+          "visible": true,
+          "eyebrow": "باقات وعروض موسمية",
+          "title": "عروض خاصة على مختارات مختارة",
+          "subtitle": "خصومات لفترة محدودة على المجموعات الحرفية المتكاملة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-catalog",
+          "type": "catalog",
+          "visible": true,
+          "eyebrow": "المعرض الكامل",
+          "title": "جميع المعروضات والأصناف",
+          "subtitle": "تصفح كل الأعمال المتاحة حالياً مع البحث والتصفية الفورية.",
+          "columns": 3
+        },
+        {
+          "id": "sec-story",
+          "type": "story",
+          "visible": true,
+          "eyebrow": "فلسفة الصنعة",
+          "title": "حكاية بيت النول النيلي",
+          "subtitle": "نعمل بشغف على تحويل الخامات الطبيعية إلى قطع فنية تدوم وتروي قصة صانعها في كل تفصيلة.",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "ctaText": "تواصل للطلبات الخاصة",
+          "ctaLink": "#footer"
+        },
+        {
+          "id": "sec-testimonials",
+          "type": "testimonials",
+          "visible": true,
+          "eyebrow": "شهادات المقتنين",
+          "title": "ما يقوله عملاؤنا عن جودة التفاصيل",
+          "subtitle": "تجارب حقيقية من مقتني أعمالنا اليدوية داخل وخارج المنطقة.",
+          "customQuote": [
+            {
+              "quote": "التشطيب اليدوي وتغليف القطعة يعكسان احتراماً حقيقياً للحرفة. وصلت القطعة أجمل من الصور بكثير.",
+              "author": "سلمى المنصور",
+              "role": "مصممة ديكور داخلي — القاهرة"
+            },
+            {
+              "quote": "أعجبني إمكانية مشاهدة فيديو الصنع قبل الشراء والتواصل المباشر لاختيار الدرجة اللونية المناسبة.",
+              "author": "طارق العتيبي",
+              "role": "مقتني تحف — الرياض"
+            },
+            {
+              "quote": "هدية استثنائية بكل المقاييس، كل قطعة تحمل روح الفنان وبصمته الخاصة.",
+              "author": "ليلى حداد",
+              "role": "مهندسة معمارية — عمّان"
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "id": "store-amira-loom-prod-1",
+          "title": "مزهرية حجرية مرقطة بطين طبيعي",
+          "subtitle": "تشكيل يدوي على الدولاب",
+          "description": "قطعة فخارية مشغولة يدوياً من الطين الحجري الطبيعي، مزججة بطلاء مطفي غير لامع ومفخورة على درجة حرارة 1240 مئوية لمتانة تدوم طويلاً.",
+          "price": 780,
+          "compareAtPrice": 936,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg",
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+          ],
+          "videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLink": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLabel": "شاهد خطوات التشكيل",
+          "variants": [
+            "أبيض رملي",
+            "طيني محروق",
+            "رمادي حجري"
+          ],
+          "stock": 6,
+          "ordersCount": 142
+        },
+        {
+          "id": "store-amira-loom-prod-2",
+          "title": "فانوس نحاسي مخرم بزخارف هندسية",
+          "subtitle": "نقش يدوي بالمطرقة والإزميل",
+          "description": "فانوس مصنوع من النحاس الأصفر الخالص مع تخريم دقيق يعكس إضاءة دافئة وساحرة على الجدران في الأمسيات.",
+          "price": 1131,
+          "currency": "ج.م",
+          "category": "نحاسيات وإضاءة",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/product_brass_lantern_1796079538948.jpg"
+          ],
+          "videoUrl": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLink": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLabel": "عرض تفاعلي سريع",
+          "variants": [
+            "نحاس معتق",
+            "نحاس لامع"
+          ],
+          "stock": 4,
+          "ordersCount": 198
+        },
+        {
+          "id": "store-amira-loom-prod-3",
+          "title": "خاتم فضة إسترليني مطروق مع فيروز سيناء",
+          "subtitle": "صياغة يدوية عيار 925",
+          "description": "خاتم من الفضة الإسترليني المطروقة يدوياً لإبراز الملمس العضوي، مرصع بحجر فيروز طبيعي فريد لا تتكرر عروقه.",
+          "price": 1404,
+          "compareAtPrice": 1677,
+          "currency": "ج.م",
+          "category": "مجوهرات وحُلي",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_silver_jewelry_1796079538677.jpg"
+          ],
+          "interactiveLink": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "interactiveLabel": "معاينة على اليد 360°",
+          "variants": [
+            "مقاس 7",
+            "مقاس 8",
+            "مقاس 9",
+            "مقاس مخصص"
+          ],
+          "stock": 3,
+          "ordersCount": 89
+        },
+        {
+          "id": "store-amira-loom-prod-4",
+          "title": "شال ومفرش منسوج على النول الخشبي",
+          "subtitle": "قطن عضوي وصوف نيلي",
+          "description": "منسوج ببطء على النول التقليدي من خيوط القطن العضوي المصبوغة بالنيلة الطبيعية، مثالي للأرائك أو الديكور الدافئ.",
+          "price": 897,
+          "currency": "ج.م",
+          "category": "منسوجات ونول",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_woven_textile_1796079539730.jpg"
+          ],
+          "variants": [
+            "نيلي وأبيض",
+            "أوف وايت سادة"
+          ],
+          "stock": 9,
+          "ordersCount": 164
+        },
+        {
+          "id": "store-amira-loom-prod-5",
+          "title": "حقيبة جلد طبيعي مخيطة يدوياً بغرزة السرج",
+          "subtitle": "جلد بقري مدبوغ نباتياً",
+          "description": "حقيبة كروس متينة من الجلد الطبيعي المدبوغ نباتياً، مخيطة يدوياً بالكامل بخيط مشمع مع إكسسوارات نحاسية لا تصدأ.",
+          "price": 1794,
+          "compareAtPrice": 2106,
+          "currency": "ج.م",
+          "category": "مصنوعات جلدية",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_leather_satchel_1796079539724.jpg"
+          ],
+          "videoUrl": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLink": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLabel": "اختبار المتانة والخياطة",
+          "variants": [
+            "عسلي كونياك",
+            "بني إسبريسو",
+            "أسود فحمي"
+          ],
+          "stock": 5,
+          "ordersCount": 112
+        },
+        {
+          "id": "store-amira-loom-prod-6",
+          "title": "طقم أواني ضيافة خزفي — 3 قطع",
+          "subtitle": "سلسلة ورشة الربيع",
+          "description": "طقم مكون من إبريق صب ووعاءين للضيافة بلمسة حجرية دافئة، آمن للاستخدام الغذائي والغسيل اليومي.",
+          "price": 1248,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg"
+          ],
+          "variants": [
+            "طقم 3 قطع",
+            "طقم 5 قطع"
+          ],
+          "stock": 4,
+          "ordersCount": 131
+        }
+      ],
+      "createdAt": "2026-11-30T23:04:36.329Z",
+      "orders": [],
+      "promoOffers": [
+        {
+          "id": "off-pct-15",
+          "code": "HERFA15",
+          "title": "خصم 15% على الطلب",
+          "description": "خصم فوري بنسبة 15% على جميع القطع اليدوية.",
+          "type": "percent",
+          "value": 15,
+          "active": true
+        },
+        {
+          "id": "off-bogo-21",
+          "code": "GIFT21",
+          "title": "اختر قطعتين والثالثة هدية",
+          "description": "اشترِ 2 قطعة واحصل على القطعة الثالثة (الأقل سعراً) مجاناً.",
+          "type": "buy-x-get-y",
+          "value": 2,
+          "giftCount": 1,
+          "active": true
+        },
+        {
+          "id": "off-fixed-150",
+          "code": "CRAFT150",
+          "title": "خصم 150 ج.م",
+          "description": "وفر 150 ج.م عند طلب بقيمة 1000 ج.م أو أكثر.",
+          "type": "fixed",
+          "value": 150,
+          "minOrderAmount": 1000,
+          "active": true
+        },
+        {
+          "id": "off-freeship",
+          "code": "FREESHIP",
+          "title": "شحن مجاني لجميع المحافظات",
+          "description": "إلغاء رسوم الشحن بالكامل على طلبك.",
+          "type": "free-shipping",
+          "value": 0,
+          "active": true
+        }
+      ],
+      "shippingFee": 65,
+      "freeShippingThreshold": 2500,
+      "featuredInMarketplace": true,
+      "welcomePopup": {
+        "enabled": true,
+        "badgeText": "عرض ترحيبي خاص لفترة محدودة",
+        "headline": "خصم 15% + هدية على طلبك الأول من نول النيلة العضوي",
+        "subheadline": "انسخ كود الخصم الفوري واستفد من عروض الورش الحرفية أو سجّل الآن للحصول على تنبيهات القطع النادرة.",
+        "promoCode": "HERFA15",
+        "ctaText": "سجّل الآن وفعّل العرض",
+        "ctaAction": "register-customer",
+        "imageUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+      }
+    },
+    {
+      "id": "store-fayoum-pottery",
+      "slug": "fayoum-tunis-clay",
+      "brandName": "خزف قرية تونس",
+      "artistName": "مريم الجندي",
+      "specialty": "فخار وخزف",
+      "location": "قرية تونس — الفيوم",
+      "bio": "أطباق وأكواب فخارية مرسومة باليد بألوان الطمي والنخيل المطلة على بحيرة قارون.",
+      "logoInitials": "خت",
+      "activeThemeId": "tunis-fayoum-pottery",
+      "architecture": "workshop-craft",
+      "palette": {
+        "canvas": "#F9FAF5",
+        "surface": "#FFFFFF",
+        "surfaceAlt": "#ECF0E3",
+        "accent": "#4D7C0F",
+        "accentText": "#FFFFFF",
+        "text": "#1A2411",
+        "mutedText": "#5C6B4D",
+        "border": "#D9E2C9"
+      },
+      "typography": {
+        "displayFont": "Fraunces",
+        "bodyFont": "Tajawal",
+        "headingWeight": 700,
+        "baseScale": 1,
+        "letterSpacing": "0em"
+      },
+      "shape": {
+        "cardRadius": 14,
+        "buttonRadius": 10,
+        "imageAspect": "4:3",
+        "cardStyle": "elevated",
+        "headerStyle": "split-rtl"
+      },
+      "sections": [
+        {
+          "id": "sec-hero",
+          "type": "hero",
+          "visible": true,
+          "eyebrow": "إصدار حرفي يدوي محدود",
+          "title": "خزف الفيوم المرسوم باليد بروح الريف المصري",
+          "subtitle": "أطباق وأكواب وأوانٍ فنية مستلهمة من الطيور والنخيل وبحيرة قارون.",
+          "ctaText": "استكشف المجموعة",
+          "ctaLink": "#catalog",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "mediaLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "mediaLinkLabel": "شاهد كواليس الورشة"
+        },
+        {
+          "id": "sec-bestsellers",
+          "type": "bestsellers",
+          "visible": true,
+          "eyebrow": "اختيارات المقتنين",
+          "title": "الأكثر مبيعاً في المتجر",
+          "subtitle": "قطع صُنعت يدوياً بكميات محدودة ونالت إعجاب عشاق الفنون الأصيلة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-media-reel",
+          "type": "media-reel",
+          "visible": true,
+          "eyebrow": "تجربة حية من قلب الورشة",
+          "title": "شاهد تفاصيل الصنع واللمسات الأخيرة",
+          "subtitle": "فيديوهات وروابط تفاعلية تتكيف تلقائياً مع يوتيوب وتيك توك وفيسبوك وتعمل بمجرد الاقتراب منها.",
+          "mediaUrl": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "mediaLink": "#catalog",
+          "mediaLinkLabel": "تسوق القطعة الظاهرة"
+        },
+        {
+          "id": "sec-most-requested",
+          "type": "most-requested",
+          "visible": true,
+          "eyebrow": "الأعلى طلباً هذا الشهر",
+          "title": "الأكثر طلباً وتخصيصاً",
+          "subtitle": "إبداعات متجددة يطلبها عملاؤنا باستمرار مع إمكانية تعديل المقاسات والألوان.",
+          "columns": 3
+        },
+        {
+          "id": "sec-offers",
+          "type": "offers",
+          "visible": true,
+          "eyebrow": "باقات وعروض موسمية",
+          "title": "عروض خاصة على مختارات مختارة",
+          "subtitle": "خصومات لفترة محدودة على المجموعات الحرفية المتكاملة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-catalog",
+          "type": "catalog",
+          "visible": true,
+          "eyebrow": "المعرض الكامل",
+          "title": "جميع المعروضات والأصناف",
+          "subtitle": "تصفح كل الأعمال المتاحة حالياً مع البحث والتصفية الفورية.",
+          "columns": 3
+        },
+        {
+          "id": "sec-story",
+          "type": "story",
+          "visible": true,
+          "eyebrow": "فلسفة الصنعة",
+          "title": "حكاية خزف قرية تونس — الفيوم",
+          "subtitle": "نعمل بشغف على تحويل الخامات الطبيعية إلى قطع فنية تدوم وتروي قصة صانعها في كل تفصيلة.",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "ctaText": "تواصل للطلبات الخاصة",
+          "ctaLink": "#footer"
+        },
+        {
+          "id": "sec-testimonials",
+          "type": "testimonials",
+          "visible": true,
+          "eyebrow": "شهادات المقتنين",
+          "title": "ما يقوله عملاؤنا عن جودة التفاصيل",
+          "subtitle": "تجارب حقيقية من مقتني أعمالنا اليدوية داخل وخارج المنطقة.",
+          "customQuote": [
+            {
+              "quote": "التشطيب اليدوي وتغليف القطعة يعكسان احتراماً حقيقياً للحرفة. وصلت القطعة أجمل من الصور بكثير.",
+              "author": "سلمى المنصور",
+              "role": "مصممة ديكور داخلي — القاهرة"
+            },
+            {
+              "quote": "أعجبني إمكانية مشاهدة فيديو الصنع قبل الشراء والتواصل المباشر لاختيار الدرجة اللونية المناسبة.",
+              "author": "طارق العتيبي",
+              "role": "مقتني تحف — الرياض"
+            },
+            {
+              "quote": "هدية استثنائية بكل المقاييس، كل قطعة تحمل روح الفنان وبصمته الخاصة.",
+              "author": "ليلى حداد",
+              "role": "مهندسة معمارية — عمّان"
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "id": "store-fayoum-pottery-prod-1",
+          "title": "مزهرية حجرية مرقطة بطين طبيعي",
+          "subtitle": "تشكيل يدوي على الدولاب",
+          "description": "قطعة فخارية مشغولة يدوياً من الطين الحجري الطبيعي، مزججة بطلاء مطفي غير لامع ومفخورة على درجة حرارة 1240 مئوية لمتانة تدوم طويلاً.",
+          "price": 620,
+          "compareAtPrice": 744,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg",
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+          ],
+          "videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLink": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLabel": "شاهد خطوات التشكيل",
+          "variants": [
+            "أبيض رملي",
+            "طيني محروق",
+            "رمادي حجري"
+          ],
+          "stock": 6,
+          "ordersCount": 142
+        },
+        {
+          "id": "store-fayoum-pottery-prod-2",
+          "title": "فانوس نحاسي مخرم بزخارف هندسية",
+          "subtitle": "نقش يدوي بالمطرقة والإزميل",
+          "description": "فانوس مصنوع من النحاس الأصفر الخالص مع تخريم دقيق يعكس إضاءة دافئة وساحرة على الجدران في الأمسيات.",
+          "price": 899,
+          "currency": "ج.م",
+          "category": "نحاسيات وإضاءة",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/product_brass_lantern_1796079538948.jpg"
+          ],
+          "videoUrl": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLink": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLabel": "عرض تفاعلي سريع",
+          "variants": [
+            "نحاس معتق",
+            "نحاس لامع"
+          ],
+          "stock": 4,
+          "ordersCount": 198
+        },
+        {
+          "id": "store-fayoum-pottery-prod-3",
+          "title": "خاتم فضة إسترليني مطروق مع فيروز سيناء",
+          "subtitle": "صياغة يدوية عيار 925",
+          "description": "خاتم من الفضة الإسترليني المطروقة يدوياً لإبراز الملمس العضوي، مرصع بحجر فيروز طبيعي فريد لا تتكرر عروقه.",
+          "price": 1116,
+          "compareAtPrice": 1333,
+          "currency": "ج.م",
+          "category": "مجوهرات وحُلي",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_silver_jewelry_1796079538677.jpg"
+          ],
+          "interactiveLink": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "interactiveLabel": "معاينة على اليد 360°",
+          "variants": [
+            "مقاس 7",
+            "مقاس 8",
+            "مقاس 9",
+            "مقاس مخصص"
+          ],
+          "stock": 3,
+          "ordersCount": 89
+        },
+        {
+          "id": "store-fayoum-pottery-prod-4",
+          "title": "شال ومفرش منسوج على النول الخشبي",
+          "subtitle": "قطن عضوي وصوف نيلي",
+          "description": "منسوج ببطء على النول التقليدي من خيوط القطن العضوي المصبوغة بالنيلة الطبيعية، مثالي للأرائك أو الديكور الدافئ.",
+          "price": 713,
+          "currency": "ج.م",
+          "category": "منسوجات ونول",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_woven_textile_1796079539730.jpg"
+          ],
+          "variants": [
+            "نيلي وأبيض",
+            "أوف وايت سادة"
+          ],
+          "stock": 9,
+          "ordersCount": 164
+        },
+        {
+          "id": "store-fayoum-pottery-prod-5",
+          "title": "حقيبة جلد طبيعي مخيطة يدوياً بغرزة السرج",
+          "subtitle": "جلد بقري مدبوغ نباتياً",
+          "description": "حقيبة كروس متينة من الجلد الطبيعي المدبوغ نباتياً، مخيطة يدوياً بالكامل بخيط مشمع مع إكسسوارات نحاسية لا تصدأ.",
+          "price": 1426,
+          "compareAtPrice": 1674,
+          "currency": "ج.م",
+          "category": "مصنوعات جلدية",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_leather_satchel_1796079539724.jpg"
+          ],
+          "videoUrl": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLink": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLabel": "اختبار المتانة والخياطة",
+          "variants": [
+            "عسلي كونياك",
+            "بني إسبريسو",
+            "أسود فحمي"
+          ],
+          "stock": 5,
+          "ordersCount": 112
+        },
+        {
+          "id": "store-fayoum-pottery-prod-6",
+          "title": "طقم أواني ضيافة خزفي — 3 قطع",
+          "subtitle": "سلسلة ورشة الربيع",
+          "description": "طقم مكون من إبريق صب ووعاءين للضيافة بلمسة حجرية دافئة، آمن للاستخدام الغذائي والغسيل اليومي.",
+          "price": 992,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg"
+          ],
+          "variants": [
+            "طقم 3 قطع",
+            "طقم 5 قطع"
+          ],
+          "stock": 4,
+          "ordersCount": 131
+        }
+      ],
+      "promoOffers": [
+        {
+          "id": "off-pct-15",
+          "code": "HERFA15",
+          "title": "خصم 15% على الطلب",
+          "description": "خصم فوري بنسبة 15% على جميع القطع اليدوية.",
+          "type": "percent",
+          "value": 15,
+          "active": true
+        },
+        {
+          "id": "off-bogo-21",
+          "code": "GIFT21",
+          "title": "اختر قطعتين والثالثة هدية",
+          "description": "اشترِ 2 قطعة واحصل على القطعة الثالثة (الأقل سعراً) مجاناً.",
+          "type": "buy-x-get-y",
+          "value": 2,
+          "giftCount": 1,
+          "active": true
+        },
+        {
+          "id": "off-fixed-150",
+          "code": "CRAFT150",
+          "title": "خصم 150 ج.م",
+          "description": "وفر 150 ج.م عند طلب بقيمة 1000 ج.م أو أكثر.",
+          "type": "fixed",
+          "value": 150,
+          "minOrderAmount": 1000,
+          "active": true
+        },
+        {
+          "id": "off-freeship",
+          "code": "FREESHIP",
+          "title": "شحن مجاني لجميع المحافظات",
+          "description": "إلغاء رسوم الشحن بالكامل على طلبك.",
+          "type": "free-shipping",
+          "value": 0,
+          "active": true
+        }
+      ],
+      "welcomePopup": {
+        "enabled": true,
+        "badgeText": "عرض ترحيبي خاص لفترة محدودة",
+        "headline": "خصم 15% + هدية على طلبك الأول من خزف قرية تونس",
+        "subheadline": "انسخ كود الخصم الفوري واستفد من عروض الورش الحرفية أو سجّل الآن للحصول على تنبيهات القطع النادرة.",
+        "promoCode": "HERFA15",
+        "ctaText": "سجّل الآن وفعّل العرض",
+        "ctaAction": "register-customer",
+        "imageUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+      },
+      "shippingFee": 65,
+      "freeShippingThreshold": 2500,
+      "featuredInMarketplace": true,
+      "createdAt": "2026-11-30T23:52:45.835Z",
+      "orders": []
+    },
+    {
+      "id": "store-damietta-wood",
+      "slug": "damietta-walnut-craft",
+      "brandName": "منجرة دمياط للأرابيسك",
+      "artistName": "أحمد الشرقاوي",
+      "specialty": "خشبيات ونحت",
+      "location": "دمياط القديمة",
+      "bio": "تحف خشبية ومنحوتات أويما وتطعيم بالصدف من أخشاب الجوز والزيتون المعمرة.",
+      "logoInitials": "مد",
+      "activeThemeId": "damietta-atelier-wood",
+      "architecture": "editorial-split",
+      "palette": {
+        "canvas": "#F7F5F0",
+        "surface": "#FFFFFF",
+        "surfaceAlt": "#ECE7DC",
+        "accent": "#5C3D2E",
+        "accentText": "#FFFFFF",
+        "text": "#1F1712",
+        "mutedText": "#6E5E53",
+        "border": "#DFD6C7"
+      },
+      "typography": {
+        "displayFont": "Playfair Display",
+        "bodyFont": "IBM Plex Sans Arabic",
+        "headingWeight": 700,
+        "baseScale": 1,
+        "letterSpacing": "0em"
+      },
+      "shape": {
+        "cardRadius": 6,
+        "buttonRadius": 6,
+        "imageAspect": "4:3",
+        "cardStyle": "hairline",
+        "headerStyle": "split-rtl"
+      },
+      "sections": [
+        {
+          "id": "sec-hero",
+          "type": "hero",
+          "visible": true,
+          "eyebrow": "إصدار حرفي يدوي محدود",
+          "title": "براعة النجارة الدمياطية والأويما الكلاسيكية الحديثة",
+          "subtitle": "قطع أثاث صغيرة ومرايا وصناديق منحوتة من أخشاب الزان والماهوجني.",
+          "ctaText": "استكشف المجموعة",
+          "ctaLink": "#catalog",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "mediaLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "mediaLinkLabel": "شاهد كواليس الورشة"
+        },
+        {
+          "id": "sec-bestsellers",
+          "type": "bestsellers",
+          "visible": true,
+          "eyebrow": "اختيارات المقتنين",
+          "title": "الأكثر مبيعاً في المتجر",
+          "subtitle": "قطع صُنعت يدوياً بكميات محدودة ونالت إعجاب عشاق الفنون الأصيلة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-media-reel",
+          "type": "media-reel",
+          "visible": true,
+          "eyebrow": "تجربة حية من قلب الورشة",
+          "title": "شاهد تفاصيل الصنع واللمسات الأخيرة",
+          "subtitle": "فيديوهات وروابط تفاعلية تتكيف تلقائياً مع يوتيوب وتيك توك وفيسبوك وتعمل بمجرد الاقتراب منها.",
+          "mediaUrl": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "mediaLink": "#catalog",
+          "mediaLinkLabel": "تسوق القطعة الظاهرة"
+        },
+        {
+          "id": "sec-most-requested",
+          "type": "most-requested",
+          "visible": true,
+          "eyebrow": "الأعلى طلباً هذا الشهر",
+          "title": "الأكثر طلباً وتخصيصاً",
+          "subtitle": "إبداعات متجددة يطلبها عملاؤنا باستمرار مع إمكانية تعديل المقاسات والألوان.",
+          "columns": 3
+        },
+        {
+          "id": "sec-offers",
+          "type": "offers",
+          "visible": true,
+          "eyebrow": "باقات وعروض موسمية",
+          "title": "عروض خاصة على مختارات مختارة",
+          "subtitle": "خصومات لفترة محدودة على المجموعات الحرفية المتكاملة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-catalog",
+          "type": "catalog",
+          "visible": true,
+          "eyebrow": "المعرض الكامل",
+          "title": "جميع المعروضات والأصناف",
+          "subtitle": "تصفح كل الأعمال المتاحة حالياً مع البحث والتصفية الفورية.",
+          "columns": 3
+        },
+        {
+          "id": "sec-story",
+          "type": "story",
+          "visible": true,
+          "eyebrow": "فلسفة الصنعة",
+          "title": "حكاية مشغولات دمياط الخشبية",
+          "subtitle": "نعمل بشغف على تحويل الخامات الطبيعية إلى قطع فنية تدوم وتروي قصة صانعها في كل تفصيلة.",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "ctaText": "تواصل للطلبات الخاصة",
+          "ctaLink": "#footer"
+        },
+        {
+          "id": "sec-testimonials",
+          "type": "testimonials",
+          "visible": true,
+          "eyebrow": "شهادات المقتنين",
+          "title": "ما يقوله عملاؤنا عن جودة التفاصيل",
+          "subtitle": "تجارب حقيقية من مقتني أعمالنا اليدوية داخل وخارج المنطقة.",
+          "customQuote": [
+            {
+              "quote": "التشطيب اليدوي وتغليف القطعة يعكسان احتراماً حقيقياً للحرفة. وصلت القطعة أجمل من الصور بكثير.",
+              "author": "سلمى المنصور",
+              "role": "مصممة ديكور داخلي — القاهرة"
+            },
+            {
+              "quote": "أعجبني إمكانية مشاهدة فيديو الصنع قبل الشراء والتواصل المباشر لاختيار الدرجة اللونية المناسبة.",
+              "author": "طارق العتيبي",
+              "role": "مقتني تحف — الرياض"
+            },
+            {
+              "quote": "هدية استثنائية بكل المقاييس، كل قطعة تحمل روح الفنان وبصمته الخاصة.",
+              "author": "ليلى حداد",
+              "role": "مهندسة معمارية — عمّان"
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "id": "store-damietta-wood-prod-1",
+          "title": "مزهرية حجرية مرقطة بطين طبيعي",
+          "subtitle": "تشكيل يدوي على الدولاب",
+          "description": "قطعة فخارية مشغولة يدوياً من الطين الحجري الطبيعي، مزججة بطلاء مطفي غير لامع ومفخورة على درجة حرارة 1240 مئوية لمتانة تدوم طويلاً.",
+          "price": 2850,
+          "compareAtPrice": 3420,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg",
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+          ],
+          "videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLink": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLabel": "شاهد خطوات التشكيل",
+          "variants": [
+            "أبيض رملي",
+            "طيني محروق",
+            "رمادي حجري"
+          ],
+          "stock": 6,
+          "ordersCount": 142
+        },
+        {
+          "id": "store-damietta-wood-prod-2",
+          "title": "فانوس نحاسي مخرم بزخارف هندسية",
+          "subtitle": "نقش يدوي بالمطرقة والإزميل",
+          "description": "فانوس مصنوع من النحاس الأصفر الخالص مع تخريم دقيق يعكس إضاءة دافئة وساحرة على الجدران في الأمسيات.",
+          "price": 4133,
+          "currency": "ج.م",
+          "category": "نحاسيات وإضاءة",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/product_brass_lantern_1796079538948.jpg"
+          ],
+          "videoUrl": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLink": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLabel": "عرض تفاعلي سريع",
+          "variants": [
+            "نحاس معتق",
+            "نحاس لامع"
+          ],
+          "stock": 4,
+          "ordersCount": 198
+        },
+        {
+          "id": "store-damietta-wood-prod-3",
+          "title": "خاتم فضة إسترليني مطروق مع فيروز سيناء",
+          "subtitle": "صياغة يدوية عيار 925",
+          "description": "خاتم من الفضة الإسترليني المطروقة يدوياً لإبراز الملمس العضوي، مرصع بحجر فيروز طبيعي فريد لا تتكرر عروقه.",
+          "price": 5130,
+          "compareAtPrice": 6128,
+          "currency": "ج.م",
+          "category": "مجوهرات وحُلي",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_silver_jewelry_1796079538677.jpg"
+          ],
+          "interactiveLink": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "interactiveLabel": "معاينة على اليد 360°",
+          "variants": [
+            "مقاس 7",
+            "مقاس 8",
+            "مقاس 9",
+            "مقاس مخصص"
+          ],
+          "stock": 3,
+          "ordersCount": 89
+        },
+        {
+          "id": "store-damietta-wood-prod-4",
+          "title": "شال ومفرش منسوج على النول الخشبي",
+          "subtitle": "قطن عضوي وصوف نيلي",
+          "description": "منسوج ببطء على النول التقليدي من خيوط القطن العضوي المصبوغة بالنيلة الطبيعية، مثالي للأرائك أو الديكور الدافئ.",
+          "price": 3277,
+          "currency": "ج.م",
+          "category": "منسوجات ونول",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_woven_textile_1796079539730.jpg"
+          ],
+          "variants": [
+            "نيلي وأبيض",
+            "أوف وايت سادة"
+          ],
+          "stock": 9,
+          "ordersCount": 164
+        },
+        {
+          "id": "store-damietta-wood-prod-5",
+          "title": "حقيبة جلد طبيعي مخيطة يدوياً بغرزة السرج",
+          "subtitle": "جلد بقري مدبوغ نباتياً",
+          "description": "حقيبة كروس متينة من الجلد الطبيعي المدبوغ نباتياً، مخيطة يدوياً بالكامل بخيط مشمع مع إكسسوارات نحاسية لا تصدأ.",
+          "price": 6555,
+          "compareAtPrice": 7695,
+          "currency": "ج.م",
+          "category": "مصنوعات جلدية",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_leather_satchel_1796079539724.jpg"
+          ],
+          "videoUrl": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLink": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLabel": "اختبار المتانة والخياطة",
+          "variants": [
+            "عسلي كونياك",
+            "بني إسبريسو",
+            "أسود فحمي"
+          ],
+          "stock": 5,
+          "ordersCount": 112
+        },
+        {
+          "id": "store-damietta-wood-prod-6",
+          "title": "طقم أواني ضيافة خزفي — 3 قطع",
+          "subtitle": "سلسلة ورشة الربيع",
+          "description": "طقم مكون من إبريق صب ووعاءين للضيافة بلمسة حجرية دافئة، آمن للاستخدام الغذائي والغسيل اليومي.",
+          "price": 4560,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg"
+          ],
+          "variants": [
+            "طقم 3 قطع",
+            "طقم 5 قطع"
+          ],
+          "stock": 4,
+          "ordersCount": 131
+        }
+      ],
+      "promoOffers": [
+        {
+          "id": "off-pct-15",
+          "code": "HERFA15",
+          "title": "خصم 15% على الطلب",
+          "description": "خصم فوري بنسبة 15% على جميع القطع اليدوية.",
+          "type": "percent",
+          "value": 15,
+          "active": true
+        },
+        {
+          "id": "off-bogo-21",
+          "code": "GIFT21",
+          "title": "اختر قطعتين والثالثة هدية",
+          "description": "اشترِ 2 قطعة واحصل على القطعة الثالثة (الأقل سعراً) مجاناً.",
+          "type": "buy-x-get-y",
+          "value": 2,
+          "giftCount": 1,
+          "active": true
+        },
+        {
+          "id": "off-fixed-150",
+          "code": "CRAFT150",
+          "title": "خصم 150 ج.م",
+          "description": "وفر 150 ج.م عند طلب بقيمة 1000 ج.م أو أكثر.",
+          "type": "fixed",
+          "value": 150,
+          "minOrderAmount": 1000,
+          "active": true
+        },
+        {
+          "id": "off-freeship",
+          "code": "FREESHIP",
+          "title": "شحن مجاني لجميع المحافظات",
+          "description": "إلغاء رسوم الشحن بالكامل على طلبك.",
+          "type": "free-shipping",
+          "value": 0,
+          "active": true
+        }
+      ],
+      "welcomePopup": {
+        "enabled": true,
+        "badgeText": "عرض ترحيبي خاص لفترة محدودة",
+        "headline": "خصم 15% + هدية على طلبك الأول من منجرة دمياط للأرابيسك",
+        "subheadline": "انسخ كود الخصم الفوري واستفد من عروض الورش الحرفية أو سجّل الآن للحصول على تنبيهات القطع النادرة.",
+        "promoCode": "HERFA15",
+        "ctaText": "سجّل الآن وفعّل العرض",
+        "ctaAction": "register-customer",
+        "imageUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+      },
+      "shippingFee": 65,
+      "freeShippingThreshold": 2500,
+      "featuredInMarketplace": false,
+      "createdAt": "2026-11-30T23:52:45.835Z",
+      "orders": []
+    },
+    {
+      "id": "store-alexandria-leather",
+      "slug": "alexandria-leather-atelier",
+      "brandName": "مدبغة الإسكندرية اليدوية",
+      "artistName": "يوسف المنصوري",
+      "specialty": "مصنوعات جلدية",
+      "location": "الإسكندرية — بحري",
+      "bio": "حقائب سفر ومحافظ جلدية مخيطة يدوياً بغرزة السرج من الجلود الطبيعية المدبوغة نباتياً.",
+      "logoInitials": "مج",
+      "activeThemeId": "alexandria-leather-bind",
+      "architecture": "editorial-split",
+      "palette": {
+        "canvas": "#F7F5F2",
+        "surface": "#FFFFFF",
+        "surfaceAlt": "#ECE7E0",
+        "accent": "#3F2E21",
+        "accentText": "#FFFFFF",
+        "text": "#1C1612",
+        "mutedText": "#665B52",
+        "border": "#DDD5CA"
+      },
+      "typography": {
+        "displayFont": "Playfair Display",
+        "bodyFont": "IBM Plex Sans Arabic",
+        "headingWeight": 700,
+        "baseScale": 1,
+        "letterSpacing": "0em"
+      },
+      "shape": {
+        "cardRadius": 6,
+        "buttonRadius": 4,
+        "imageAspect": "4:3",
+        "cardStyle": "hairline",
+        "headerStyle": "minimal-bar"
+      },
+      "sections": [
+        {
+          "id": "sec-hero",
+          "type": "hero",
+          "visible": true,
+          "eyebrow": "إصدار حرفي يدوي محدود",
+          "title": "حقائب ومحافظ جلدية مخيطة يدوياً بغرزة السرج",
+          "subtitle": "جلد طبيعي مدبوغ نباتياً يزداد جمالاً ولمعاناً مع مرور السنين.",
+          "ctaText": "استكشف المجموعة",
+          "ctaLink": "#catalog",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "mediaLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "mediaLinkLabel": "شاهد كواليس الورشة"
+        },
+        {
+          "id": "sec-bestsellers",
+          "type": "bestsellers",
+          "visible": true,
+          "eyebrow": "اختيارات المقتنين",
+          "title": "الأكثر مبيعاً في المتجر",
+          "subtitle": "قطع صُنعت يدوياً بكميات محدودة ونالت إعجاب عشاق الفنون الأصيلة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-media-reel",
+          "type": "media-reel",
+          "visible": true,
+          "eyebrow": "تجربة حية من قلب الورشة",
+          "title": "شاهد تفاصيل الصنع واللمسات الأخيرة",
+          "subtitle": "فيديوهات وروابط تفاعلية تتكيف تلقائياً مع يوتيوب وتيك توك وفيسبوك وتعمل بمجرد الاقتراب منها.",
+          "mediaUrl": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "mediaLink": "#catalog",
+          "mediaLinkLabel": "تسوق القطعة الظاهرة"
+        },
+        {
+          "id": "sec-most-requested",
+          "type": "most-requested",
+          "visible": true,
+          "eyebrow": "الأعلى طلباً هذا الشهر",
+          "title": "الأكثر طلباً وتخصيصاً",
+          "subtitle": "إبداعات متجددة يطلبها عملاؤنا باستمرار مع إمكانية تعديل المقاسات والألوان.",
+          "columns": 3
+        },
+        {
+          "id": "sec-offers",
+          "type": "offers",
+          "visible": true,
+          "eyebrow": "باقات وعروض موسمية",
+          "title": "عروض خاصة على مختارات مختارة",
+          "subtitle": "خصومات لفترة محدودة على المجموعات الحرفية المتكاملة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-catalog",
+          "type": "catalog",
+          "visible": true,
+          "eyebrow": "المعرض الكامل",
+          "title": "جميع المعروضات والأصناف",
+          "subtitle": "تصفح كل الأعمال المتاحة حالياً مع البحث والتصفية الفورية.",
+          "columns": 3
+        },
+        {
+          "id": "sec-story",
+          "type": "story",
+          "visible": true,
+          "eyebrow": "فلسفة الصنعة",
+          "title": "حكاية جلود وتجليد الإسكندرية",
+          "subtitle": "نعمل بشغف على تحويل الخامات الطبيعية إلى قطع فنية تدوم وتروي قصة صانعها في كل تفصيلة.",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "ctaText": "تواصل للطلبات الخاصة",
+          "ctaLink": "#footer"
+        },
+        {
+          "id": "sec-testimonials",
+          "type": "testimonials",
+          "visible": true,
+          "eyebrow": "شهادات المقتنين",
+          "title": "ما يقوله عملاؤنا عن جودة التفاصيل",
+          "subtitle": "تجارب حقيقية من مقتني أعمالنا اليدوية داخل وخارج المنطقة.",
+          "customQuote": [
+            {
+              "quote": "التشطيب اليدوي وتغليف القطعة يعكسان احتراماً حقيقياً للحرفة. وصلت القطعة أجمل من الصور بكثير.",
+              "author": "سلمى المنصور",
+              "role": "مصممة ديكور داخلي — القاهرة"
+            },
+            {
+              "quote": "أعجبني إمكانية مشاهدة فيديو الصنع قبل الشراء والتواصل المباشر لاختيار الدرجة اللونية المناسبة.",
+              "author": "طارق العتيبي",
+              "role": "مقتني تحف — الرياض"
+            },
+            {
+              "quote": "هدية استثنائية بكل المقاييس، كل قطعة تحمل روح الفنان وبصمته الخاصة.",
+              "author": "ليلى حداد",
+              "role": "مهندسة معمارية — عمّان"
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "id": "store-alexandria-leather-prod-1",
+          "title": "مزهرية حجرية مرقطة بطين طبيعي",
+          "subtitle": "تشكيل يدوي على الدولاب",
+          "description": "قطعة فخارية مشغولة يدوياً من الطين الحجري الطبيعي، مزججة بطلاء مطفي غير لامع ومفخورة على درجة حرارة 1240 مئوية لمتانة تدوم طويلاً.",
+          "price": 1540,
+          "compareAtPrice": 1848,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg",
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+          ],
+          "videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLink": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLabel": "شاهد خطوات التشكيل",
+          "variants": [
+            "أبيض رملي",
+            "طيني محروق",
+            "رمادي حجري"
+          ],
+          "stock": 6,
+          "ordersCount": 142
+        },
+        {
+          "id": "store-alexandria-leather-prod-2",
+          "title": "فانوس نحاسي مخرم بزخارف هندسية",
+          "subtitle": "نقش يدوي بالمطرقة والإزميل",
+          "description": "فانوس مصنوع من النحاس الأصفر الخالص مع تخريم دقيق يعكس إضاءة دافئة وساحرة على الجدران في الأمسيات.",
+          "price": 2233,
+          "currency": "ج.م",
+          "category": "نحاسيات وإضاءة",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/product_brass_lantern_1796079538948.jpg"
+          ],
+          "videoUrl": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLink": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLabel": "عرض تفاعلي سريع",
+          "variants": [
+            "نحاس معتق",
+            "نحاس لامع"
+          ],
+          "stock": 4,
+          "ordersCount": 198
+        },
+        {
+          "id": "store-alexandria-leather-prod-3",
+          "title": "خاتم فضة إسترليني مطروق مع فيروز سيناء",
+          "subtitle": "صياغة يدوية عيار 925",
+          "description": "خاتم من الفضة الإسترليني المطروقة يدوياً لإبراز الملمس العضوي، مرصع بحجر فيروز طبيعي فريد لا تتكرر عروقه.",
+          "price": 2772,
+          "compareAtPrice": 3311,
+          "currency": "ج.م",
+          "category": "مجوهرات وحُلي",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_silver_jewelry_1796079538677.jpg"
+          ],
+          "interactiveLink": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "interactiveLabel": "معاينة على اليد 360°",
+          "variants": [
+            "مقاس 7",
+            "مقاس 8",
+            "مقاس 9",
+            "مقاس مخصص"
+          ],
+          "stock": 3,
+          "ordersCount": 89
+        },
+        {
+          "id": "store-alexandria-leather-prod-4",
+          "title": "شال ومفرش منسوج على النول الخشبي",
+          "subtitle": "قطن عضوي وصوف نيلي",
+          "description": "منسوج ببطء على النول التقليدي من خيوط القطن العضوي المصبوغة بالنيلة الطبيعية، مثالي للأرائك أو الديكور الدافئ.",
+          "price": 1771,
+          "currency": "ج.م",
+          "category": "منسوجات ونول",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_woven_textile_1796079539730.jpg"
+          ],
+          "variants": [
+            "نيلي وأبيض",
+            "أوف وايت سادة"
+          ],
+          "stock": 9,
+          "ordersCount": 164
+        },
+        {
+          "id": "store-alexandria-leather-prod-5",
+          "title": "حقيبة جلد طبيعي مخيطة يدوياً بغرزة السرج",
+          "subtitle": "جلد بقري مدبوغ نباتياً",
+          "description": "حقيبة كروس متينة من الجلد الطبيعي المدبوغ نباتياً، مخيطة يدوياً بالكامل بخيط مشمع مع إكسسوارات نحاسية لا تصدأ.",
+          "price": 3542,
+          "compareAtPrice": 4158,
+          "currency": "ج.م",
+          "category": "مصنوعات جلدية",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_leather_satchel_1796079539724.jpg"
+          ],
+          "videoUrl": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLink": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLabel": "اختبار المتانة والخياطة",
+          "variants": [
+            "عسلي كونياك",
+            "بني إسبريسو",
+            "أسود فحمي"
+          ],
+          "stock": 5,
+          "ordersCount": 112
+        },
+        {
+          "id": "store-alexandria-leather-prod-6",
+          "title": "طقم أواني ضيافة خزفي — 3 قطع",
+          "subtitle": "سلسلة ورشة الربيع",
+          "description": "طقم مكون من إبريق صب ووعاءين للضيافة بلمسة حجرية دافئة، آمن للاستخدام الغذائي والغسيل اليومي.",
+          "price": 2464,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg"
+          ],
+          "variants": [
+            "طقم 3 قطع",
+            "طقم 5 قطع"
+          ],
+          "stock": 4,
+          "ordersCount": 131
+        }
+      ],
+      "promoOffers": [
+        {
+          "id": "off-pct-15",
+          "code": "HERFA15",
+          "title": "خصم 15% على الطلب",
+          "description": "خصم فوري بنسبة 15% على جميع القطع اليدوية.",
+          "type": "percent",
+          "value": 15,
+          "active": true
+        },
+        {
+          "id": "off-bogo-21",
+          "code": "GIFT21",
+          "title": "اختر قطعتين والثالثة هدية",
+          "description": "اشترِ 2 قطعة واحصل على القطعة الثالثة (الأقل سعراً) مجاناً.",
+          "type": "buy-x-get-y",
+          "value": 2,
+          "giftCount": 1,
+          "active": true
+        },
+        {
+          "id": "off-fixed-150",
+          "code": "CRAFT150",
+          "title": "خصم 150 ج.م",
+          "description": "وفر 150 ج.م عند طلب بقيمة 1000 ج.م أو أكثر.",
+          "type": "fixed",
+          "value": 150,
+          "minOrderAmount": 1000,
+          "active": true
+        },
+        {
+          "id": "off-freeship",
+          "code": "FREESHIP",
+          "title": "شحن مجاني لجميع المحافظات",
+          "description": "إلغاء رسوم الشحن بالكامل على طلبك.",
+          "type": "free-shipping",
+          "value": 0,
+          "active": true
+        }
+      ],
+      "welcomePopup": {
+        "enabled": true,
+        "badgeText": "عرض ترحيبي خاص لفترة محدودة",
+        "headline": "خصم 15% + هدية على طلبك الأول من مدبغة الإسكندرية اليدوية",
+        "subheadline": "انسخ كود الخصم الفوري واستفد من عروض الورش الحرفية أو سجّل الآن للحصول على تنبيهات القطع النادرة.",
+        "promoCode": "HERFA15",
+        "ctaText": "سجّل الآن وفعّل العرض",
+        "ctaAction": "register-customer",
+        "imageUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+      },
+      "shippingFee": 65,
+      "freeShippingThreshold": 2500,
+      "featuredInMarketplace": false,
+      "createdAt": "2026-11-30T23:52:45.835Z",
+      "orders": []
+    },
+    {
+      "id": "store-cairo-perfume",
+      "slug": "cairo-oud-botanical",
+      "brandName": "بيت العود والعطور الملكية",
+      "artistName": "سارة الحناوي",
+      "specialty": "عطور وشموع",
+      "location": "الحسين — القاهرة",
+      "bio": "شموع صويا طبيعية وزيوت عطرية مستخلصة من الياسمين واللوتس والعود المعتق.",
+      "logoInitials": "بع",
+      "activeThemeId": "cairo-perfume-souq",
+      "architecture": "dark-atelier",
+      "palette": {
+        "canvas": "#120F16",
+        "surface": "#1C1722",
+        "surfaceAlt": "#272030",
+        "accent": "#D97706",
+        "accentText": "#120F16",
+        "text": "#F7F3FA",
+        "mutedText": "#A89FB5",
+        "border": "#372E44"
+      },
+      "typography": {
+        "displayFont": "Reem Kufi",
+        "bodyFont": "Cairo",
+        "headingWeight": 700,
+        "baseScale": 1,
+        "letterSpacing": "0em"
+      },
+      "shape": {
+        "cardRadius": 10,
+        "buttonRadius": 8,
+        "imageAspect": "3:4",
+        "cardStyle": "hairline",
+        "headerStyle": "centered"
+      },
+      "sections": [
+        {
+          "id": "sec-hero",
+          "type": "hero",
+          "visible": true,
+          "eyebrow": "إصدار حرفي يدوي محدود",
+          "title": "عطور اللوتس والياسمين المصري في قوارير كريستال يدوية",
+          "subtitle": "خلاصات زهرية نقية معبأة في زجاجات منفوخة ومذهبة باليد.",
+          "ctaText": "استكشف المجموعة",
+          "ctaLink": "#catalog",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "mediaLink": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "mediaLinkLabel": "شاهد كواليس الورشة"
+        },
+        {
+          "id": "sec-bestsellers",
+          "type": "bestsellers",
+          "visible": true,
+          "eyebrow": "اختيارات المقتنين",
+          "title": "الأكثر مبيعاً في المتجر",
+          "subtitle": "قطع صُنعت يدوياً بكميات محدودة ونالت إعجاب عشاق الفنون الأصيلة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-media-reel",
+          "type": "media-reel",
+          "visible": true,
+          "eyebrow": "تجربة حية من قلب الورشة",
+          "title": "شاهد تفاصيل الصنع واللمسات الأخيرة",
+          "subtitle": "فيديوهات وروابط تفاعلية تتكيف تلقائياً مع يوتيوب وتيك توك وفيسبوك وتعمل بمجرد الاقتراب منها.",
+          "mediaUrl": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "mediaLink": "#catalog",
+          "mediaLinkLabel": "تسوق القطعة الظاهرة"
+        },
+        {
+          "id": "sec-most-requested",
+          "type": "most-requested",
+          "visible": true,
+          "eyebrow": "الأعلى طلباً هذا الشهر",
+          "title": "الأكثر طلباً وتخصيصاً",
+          "subtitle": "إبداعات متجددة يطلبها عملاؤنا باستمرار مع إمكانية تعديل المقاسات والألوان.",
+          "columns": 3
+        },
+        {
+          "id": "sec-offers",
+          "type": "offers",
+          "visible": true,
+          "eyebrow": "باقات وعروض موسمية",
+          "title": "عروض خاصة على مختارات مختارة",
+          "subtitle": "خصومات لفترة محدودة على المجموعات الحرفية المتكاملة.",
+          "columns": 3
+        },
+        {
+          "id": "sec-catalog",
+          "type": "catalog",
+          "visible": true,
+          "eyebrow": "المعرض الكامل",
+          "title": "جميع المعروضات والأصناف",
+          "subtitle": "تصفح كل الأعمال المتاحة حالياً مع البحث والتصفية الفورية.",
+          "columns": 3
+        },
+        {
+          "id": "sec-story",
+          "type": "story",
+          "visible": true,
+          "eyebrow": "فلسفة الصنعة",
+          "title": "حكاية عطارو خان الحسين",
+          "subtitle": "نعمل بشغف على تحويل الخامات الطبيعية إلى قطع فنية تدوم وتروي قصة صانعها في كل تفصيلة.",
+          "mediaUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+          "ctaText": "تواصل للطلبات الخاصة",
+          "ctaLink": "#footer"
+        },
+        {
+          "id": "sec-testimonials",
+          "type": "testimonials",
+          "visible": true,
+          "eyebrow": "شهادات المقتنين",
+          "title": "ما يقوله عملاؤنا عن جودة التفاصيل",
+          "subtitle": "تجارب حقيقية من مقتني أعمالنا اليدوية داخل وخارج المنطقة.",
+          "customQuote": [
+            {
+              "quote": "التشطيب اليدوي وتغليف القطعة يعكسان احتراماً حقيقياً للحرفة. وصلت القطعة أجمل من الصور بكثير.",
+              "author": "سلمى المنصور",
+              "role": "مصممة ديكور داخلي — القاهرة"
+            },
+            {
+              "quote": "أعجبني إمكانية مشاهدة فيديو الصنع قبل الشراء والتواصل المباشر لاختيار الدرجة اللونية المناسبة.",
+              "author": "طارق العتيبي",
+              "role": "مقتني تحف — الرياض"
+            },
+            {
+              "quote": "هدية استثنائية بكل المقاييس، كل قطعة تحمل روح الفنان وبصمته الخاصة.",
+              "author": "ليلى حداد",
+              "role": "مهندسة معمارية — عمّان"
+            }
+          ]
+        }
+      ],
+      "products": [
+        {
+          "id": "store-cairo-perfume-prod-1",
+          "title": "مزهرية حجرية مرقطة بطين طبيعي",
+          "subtitle": "تشكيل يدوي على الدولاب",
+          "description": "قطعة فخارية مشغولة يدوياً من الطين الحجري الطبيعي، مزججة بطلاء مطفي غير لامع ومفخورة على درجة حرارة 1240 مئوية لمتانة تدوم طويلاً.",
+          "price": 1260,
+          "compareAtPrice": 1512,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg",
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+          ],
+          "videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLink": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "interactiveLabel": "شاهد خطوات التشكيل",
+          "variants": [
+            "أبيض رملي",
+            "طيني محروق",
+            "رمادي حجري"
+          ],
+          "stock": 6,
+          "ordersCount": 142
+        },
+        {
+          "id": "store-cairo-perfume-prod-2",
+          "title": "فانوس نحاسي مخرم بزخارف هندسية",
+          "subtitle": "نقش يدوي بالمطرقة والإزميل",
+          "description": "فانوس مصنوع من النحاس الأصفر الخالص مع تخريم دقيق يعكس إضاءة دافئة وساحرة على الجدران في الأمسيات.",
+          "price": 1827,
+          "currency": "ج.م",
+          "category": "نحاسيات وإضاءة",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/product_brass_lantern_1796079538948.jpg"
+          ],
+          "videoUrl": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLink": "https://www.tiktok.com/@tiktok/video/7106594312292453675",
+          "interactiveLabel": "عرض تفاعلي سريع",
+          "variants": [
+            "نحاس معتق",
+            "نحاس لامع"
+          ],
+          "stock": 4,
+          "ordersCount": 198
+        },
+        {
+          "id": "store-cairo-perfume-prod-3",
+          "title": "خاتم فضة إسترليني مطروق مع فيروز سيناء",
+          "subtitle": "صياغة يدوية عيار 925",
+          "description": "خاتم من الفضة الإسترليني المطروقة يدوياً لإبراز الملمس العضوي، مرصع بحجر فيروز طبيعي فريد لا تتكرر عروقه.",
+          "price": 2268,
+          "compareAtPrice": 2709,
+          "currency": "ج.م",
+          "category": "مجوهرات وحُلي",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_silver_jewelry_1796079538677.jpg"
+          ],
+          "interactiveLink": "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+          "interactiveLabel": "معاينة على اليد 360°",
+          "variants": [
+            "مقاس 7",
+            "مقاس 8",
+            "مقاس 9",
+            "مقاس مخصص"
+          ],
+          "stock": 3,
+          "ordersCount": 89
+        },
+        {
+          "id": "store-cairo-perfume-prod-4",
+          "title": "شال ومفرش منسوج على النول الخشبي",
+          "subtitle": "قطن عضوي وصوف نيلي",
+          "description": "منسوج ببطء على النول التقليدي من خيوط القطن العضوي المصبوغة بالنيلة الطبيعية، مثالي للأرائك أو الديكور الدافئ.",
+          "price": 1449,
+          "currency": "ج.م",
+          "category": "منسوجات ونول",
+          "badge": "bestseller",
+          "images": [
+            "/src/assets/images/product_woven_textile_1796079539730.jpg"
+          ],
+          "variants": [
+            "نيلي وأبيض",
+            "أوف وايت سادة"
+          ],
+          "stock": 9,
+          "ordersCount": 164
+        },
+        {
+          "id": "store-cairo-perfume-prod-5",
+          "title": "حقيبة جلد طبيعي مخيطة يدوياً بغرزة السرج",
+          "subtitle": "جلد بقري مدبوغ نباتياً",
+          "description": "حقيبة كروس متينة من الجلد الطبيعي المدبوغ نباتياً، مخيطة يدوياً بالكامل بخيط مشمع مع إكسسوارات نحاسية لا تصدأ.",
+          "price": 2898,
+          "compareAtPrice": 3402,
+          "currency": "ج.م",
+          "category": "مصنوعات جلدية",
+          "badge": "offer",
+          "images": [
+            "/src/assets/images/product_leather_satchel_1796079539724.jpg"
+          ],
+          "videoUrl": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLink": "https://www.facebook.com/facebook/videos/10153231379946729/",
+          "interactiveLabel": "اختبار المتانة والخياطة",
+          "variants": [
+            "عسلي كونياك",
+            "بني إسبريسو",
+            "أسود فحمي"
+          ],
+          "stock": 5,
+          "ordersCount": 112
+        },
+        {
+          "id": "store-cairo-perfume-prod-6",
+          "title": "طقم أواني ضيافة خزفي — 3 قطع",
+          "subtitle": "سلسلة ورشة الربيع",
+          "description": "طقم مكون من إبريق صب ووعاءين للضيافة بلمسة حجرية دافئة، آمن للاستخدام الغذائي والغسيل اليومي.",
+          "price": 2016,
+          "currency": "ج.م",
+          "category": "فخار وخزف",
+          "badge": "most-requested",
+          "images": [
+            "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg",
+            "/src/assets/images/product_ceramic_vase_1796079538423.jpg"
+          ],
+          "variants": [
+            "طقم 3 قطع",
+            "طقم 5 قطع"
+          ],
+          "stock": 4,
+          "ordersCount": 131
+        }
+      ],
+      "promoOffers": [
+        {
+          "id": "off-pct-15",
+          "code": "HERFA15",
+          "title": "خصم 15% على الطلب",
+          "description": "خصم فوري بنسبة 15% على جميع القطع اليدوية.",
+          "type": "percent",
+          "value": 15,
+          "active": true
+        },
+        {
+          "id": "off-bogo-21",
+          "code": "GIFT21",
+          "title": "اختر قطعتين والثالثة هدية",
+          "description": "اشترِ 2 قطعة واحصل على القطعة الثالثة (الأقل سعراً) مجاناً.",
+          "type": "buy-x-get-y",
+          "value": 2,
+          "giftCount": 1,
+          "active": true
+        },
+        {
+          "id": "off-fixed-150",
+          "code": "CRAFT150",
+          "title": "خصم 150 ج.م",
+          "description": "وفر 150 ج.م عند طلب بقيمة 1000 ج.م أو أكثر.",
+          "type": "fixed",
+          "value": 150,
+          "minOrderAmount": 1000,
+          "active": true
+        },
+        {
+          "id": "off-freeship",
+          "code": "FREESHIP",
+          "title": "شحن مجاني لجميع المحافظات",
+          "description": "إلغاء رسوم الشحن بالكامل على طلبك.",
+          "type": "free-shipping",
+          "value": 0,
+          "active": true
+        }
+      ],
+      "welcomePopup": {
+        "enabled": true,
+        "badgeText": "عرض ترحيبي خاص لفترة محدودة",
+        "headline": "خصم 15% + هدية على طلبك الأول من بيت العود والعطور الملكية",
+        "subheadline": "انسخ كود الخصم الفوري واستفد من عروض الورش الحرفية أو سجّل الآن للحصول على تنبيهات القطع النادرة.",
+        "promoCode": "HERFA15",
+        "ctaText": "سجّل الآن وفعّل العرض",
+        "ctaAction": "register-customer",
+        "imageUrl": "/src/assets/images/hero_ceramic_atelier_1796079538277.jpg"
+      },
+      "shippingFee": 65,
+      "freeShippingThreshold": 2500,
+      "featuredInMarketplace": true,
+      "createdAt": "2026-11-30T23:52:45.835Z",
+      "orders": []
+    }
+  ]
+}

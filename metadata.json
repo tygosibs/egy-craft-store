@@ -1,0 +1,6 @@
+{
+  "name": "Herfa Studio — Artisan Multi-Storefront & Theme Builder",
+  "description": "منصة متكاملة لمتاجر الحرفيين والفنانين مع استوديو تصميم بالسحب والإفلات، أكثر من 38 ثيماً قابلاً للتخصيص، وتكامل ذكي للفيديوهات والروابط التفاعلية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
