@@ -9,6 +9,7 @@ import {
   Pencil,
   Plus,
   Search,
+  Share2,
   ShoppingBag,
   Star,
   Store,
@@ -29,6 +30,12 @@ import {
   THEME_PRESETS,
   buildStorefrontModePalette,
 } from '../../data/themes';
+import {
+  WORKSHOP_TAXONOMY,
+  getProductPricingForVariant,
+  getProductTaxonomyBreadcrumbs,
+  getProductVariantLabels,
+} from '../../data/craftTaxonomy';
 import { DEFAULT_STORE_OFFERS } from '../../utils/promoCalculator';
 import { createDefaultWelcomePopup } from '../../data/seedStores';
 import { WelcomeOfferModal } from '../shared/WelcomeOfferModal';
@@ -45,13 +52,21 @@ interface MarketplaceDirectoryViewProps {
   onCreateStore: (newStore: ArtisanStore) => void;
   onToggleStoreFeatured?: (storeId: string) => void;
   onSwitchStoreTheme?: (storeId: string, theme: ThemePreset) => void;
-  onAddProductFromMarketplace?: (storeId: string, product: ProductItem, variant?: string) => void;
+  onAddProductFromMarketplace?: (
+    storeId: string,
+    product: ProductItem,
+    variant?: string,
+    unitPrice?: number
+  ) => void;
   onSelectProductFromMarketplace?: (storeId: string, product: ProductItem) => void;
   onUpdateCartQty?: (productId: string, variant: string | undefined, delta: number) => void;
   cartQuantities?: Record<string, number>;
   cartCount?: number;
   onOpenCart?: () => void;
   onApplyPromoCode?: (code: string) => void;
+  onShareMarketplace?: () => void;
+  onShareStore?: (store: ArtisanStore) => void;
+  onShareProduct?: (store: ArtisanStore, product: ProductItem) => void;
   registerModalOpen: boolean;
   onSetRegisterModalOpen: (open: boolean) => void;
 }
@@ -76,6 +91,9 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
   cartCount = 0,
   onOpenCart,
   onApplyPromoCode,
+  onShareMarketplace,
+  onShareStore,
+  onShareProduct,
   registerModalOpen,
   onSetRegisterModalOpen,
 }) => {
@@ -85,11 +103,13 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
+  const [workshopFilter, setWorkshopFilter] = useState('الكل');
   const [categoryFilter, setCategoryFilter] = useState('الكل');
   const [vendorFilter, setVendorFilter] = useState('الكل');
   const [badgeFilter, setBadgeFilter] = useState<'all' | 'bestseller' | 'most-requested' | 'offer'>(
     'all'
   );
+  const [cardVariants, setCardVariants] = useState<Record<string, string>>({});
   const [themeFilterQuery, setThemeFilterQuery] = useState('');
 
   // New Vendor Modal State
@@ -129,29 +149,58 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
     return items;
   }, [stores]);
 
+  const availableWorkshops = useMemo(() => {
+    const set = new Set<string>();
+    for (const { product } of allMarketProducts) {
+      if (product.workshopStyle) set.add(product.workshopStyle);
+    }
+    for (const w of WORKSHOP_TAXONOMY.slice(0, 12)) {
+      set.add(w.name);
+    }
+    return ['الكل', ...Array.from(set)];
+  }, [allMarketProducts]);
+
   const productCategories = useMemo(
     () => [
       'الكل',
-      ...Array.from(new Set(allMarketProducts.map((item) => item.product.category))),
+      ...Array.from(
+        new Set(
+          allMarketProducts
+            .filter(
+              (item) =>
+                workshopFilter === 'الكل' || item.product.workshopStyle === workshopFilter
+            )
+            .map((item) => item.product.itemType || item.product.category)
+        )
+      ),
     ],
-    [allMarketProducts]
+    [allMarketProducts, workshopFilter]
   );
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return allMarketProducts.filter(({ store, product }) => {
+      const matchWorkshop =
+        workshopFilter === 'الكل' || product.workshopStyle === workshopFilter;
       const matchVendor = vendorFilter === 'الكل' || store.id === vendorFilter;
-      const matchCat = categoryFilter === 'الكل' || product.category === categoryFilter;
+      const matchCat =
+        categoryFilter === 'الكل' ||
+        product.category === categoryFilter ||
+        product.itemType === categoryFilter ||
+        product.craftSubcategory === categoryFilter;
       const matchBadge = badgeFilter === 'all' || product.badge === badgeFilter;
       const matchQ =
         !q ||
         product.title.toLowerCase().includes(q) ||
         product.subtitle.toLowerCase().includes(q) ||
+        (product.workshopStyle || '').toLowerCase().includes(q) ||
+        (product.craftSubcategory || '').toLowerCase().includes(q) ||
+        (product.itemType || '').toLowerCase().includes(q) ||
         store.brandName.toLowerCase().includes(q) ||
         store.artistName.toLowerCase().includes(q);
-      return matchVendor && matchCat && matchBadge && matchQ;
+      return matchWorkshop && matchVendor && matchCat && matchBadge && matchQ;
     });
-  }, [allMarketProducts, vendorFilter, categoryFilter, badgeFilter, searchQuery]);
+  }, [allMarketProducts, workshopFilter, vendorFilter, categoryFilter, badgeFilter, searchQuery]);
 
   const filteredVendors = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -524,6 +573,22 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {onShareMarketplace && (
+              <button
+                type="button"
+                onClick={onShareMarketplace}
+                className="inline-flex items-center gap-1.5 px-4 py-3 text-xs sm:text-sm font-bold transition-opacity hover:opacity-90 min-h-[44px]"
+                style={{
+                  backgroundColor: palette.surface,
+                  color: palette.text,
+                  border: `1px solid ${palette.border}`,
+                  borderRadius: `${shape.buttonRadius}px`,
+                }}
+              >
+                <Share2 className="w-4 h-4" />
+                <span>مشاركة رابط السوق</span>
+              </button>
+            )}
             {onOpenCart && (
               <button
                 type="button"
@@ -618,6 +683,28 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
               />
             </div>
 
+            {marketTab === 'products' && (
+              <select
+                value={workshopFilter}
+                onChange={(e) => {
+                  setWorkshopFilter(e.target.value);
+                  setCategoryFilter('الكل');
+                }}
+                className="px-3 py-2 text-xs font-semibold"
+                style={{
+                  backgroundColor: palette.surface,
+                  border: `1px solid ${palette.border}`,
+                  borderRadius: `${shape.buttonRadius}px`,
+                }}
+              >
+                {availableWorkshops.map((w) => (
+                  <option key={w} value={w}>
+                    الورشة: {w}
+                  </option>
+                ))}
+              </select>
+            )}
+
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
@@ -679,12 +766,15 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
           </div>
         </div>
 
-        {/* TAB 1: Unified Multi-Vendor Product Catalog (Amazon/Noon Style) */}
+        {/* TAB 1: Unified Multi-Vendor Product Catalog (Amazon/Noon Style — Images First + Multi-Size Pricing + Share) */}
         {marketTab === 'products' && (
           <div className={`grid ${gridColsCls} gap-5 sm:gap-6`}>
             {filteredProducts.map(({ store, product }) => {
-              const defaultVariant = product.variants?.[0];
-              const qtyKey = `${product.id}::${defaultVariant || ''}`;
+              const variantLabels = getProductVariantLabels(product);
+              const selectedVariant = cardVariants[product.id] || variantLabels[0];
+              const pricing = getProductPricingForVariant(product, selectedVariant);
+              const breadcrumbs = getProductTaxonomyBreadcrumbs(product);
+              const qtyKey = `${product.id}::${selectedVariant || ''}`;
               const currentQty = cartQuantities[qtyKey] || 0;
 
               return (
@@ -713,10 +803,24 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                       />
+                      {onShareProduct && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onShareProduct(store, product);
+                          }}
+                          aria-label="مشاركة رابط المنتج"
+                          title="مشاركة رابط المنتج بالصورة"
+                          className="absolute top-2.5 left-2.5 w-8 h-8 rounded-full flex items-center justify-center bg-black/60 text-white backdrop-blur-sm hover:scale-105 transition-transform"
+                        >
+                          <Share2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
                     </div>
 
                     <div className="p-4 space-y-2">
-                      {/* Clean unboxed vendor attribution link */}
+                      {/* Clean unboxed vendor attribution link + 3-tier craft breadcrumb */}
                       <div className="flex items-center justify-between gap-2 text-[11px]">
                         <button
                           type="button"
@@ -726,7 +830,9 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
                         >
                           {store.brandName}
                         </button>
-                        <span style={{ color: palette.mutedText }}>{product.category}</span>
+                        <span className="truncate" style={{ color: palette.mutedText }}>
+                          {breadcrumbs.slice(-2).join(' · ') || product.category}
+                        </span>
                       </div>
 
                       <h3
@@ -744,6 +850,32 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
                       >
                         {product.subtitle}
                       </p>
+
+                      {variantLabels.length > 0 && (
+                        <div className="flex flex-wrap gap-1 pt-0.5">
+                          {variantLabels.slice(0, 3).map((v) => {
+                            const active = selectedVariant === v;
+                            return (
+                              <button
+                                key={v}
+                                type="button"
+                                onClick={() =>
+                                  setCardVariants((prev) => ({ ...prev, [product.id]: v }))
+                                }
+                                className="px-2 py-0.5 text-[10px] font-medium transition-colors whitespace-nowrap"
+                                style={{
+                                  backgroundColor: active ? palette.accent : palette.surfaceAlt,
+                                  color: active ? palette.accentText : palette.mutedText,
+                                  borderRadius: `${Math.min(shape.buttonRadius, 6)}px`,
+                                  border: `1px solid ${active ? palette.accent : palette.border}`,
+                                }}
+                              >
+                                {v}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
 
                       {product.interactiveLink && (
                         <div className="pt-1">
@@ -766,14 +898,14 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
                   >
                     <div>
                       <span className="text-base font-extrabold tabular-nums">
-                        {product.price.toLocaleString('ar-EG')} {product.currency}
+                        {pricing.price.toLocaleString('ar-EG')} {product.currency}
                       </span>
-                      {product.compareAtPrice && (
+                      {pricing.compareAtPrice && pricing.compareAtPrice > pricing.price && (
                         <span
                           className="block text-[11px] line-through tabular-nums"
                           style={{ color: palette.mutedText }}
                         >
-                          {product.compareAtPrice.toLocaleString('ar-EG')} {product.currency}
+                          {pricing.compareAtPrice.toLocaleString('ar-EG')} {product.currency}
                         </span>
                       )}
                     </div>
@@ -789,7 +921,7 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
                       >
                         <button
                           type="button"
-                          onClick={() => onUpdateCartQty(product.id, defaultVariant, -1)}
+                          onClick={() => onUpdateCartQty(product.id, selectedVariant, -1)}
                           className="p-1"
                           aria-label="إنقاص الكمية"
                         >
@@ -800,7 +932,7 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
                         </span>
                         <button
                           type="button"
-                          onClick={() => onUpdateCartQty(product.id, defaultVariant, 1)}
+                          onClick={() => onUpdateCartQty(product.id, selectedVariant, 1)}
                           className="p-1"
                           aria-label="زيادة الكمية"
                         >
@@ -811,7 +943,12 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
                       <button
                         type="button"
                         onClick={() =>
-                          onAddProductFromMarketplace?.(store.id, product, defaultVariant)
+                          onAddProductFromMarketplace?.(
+                            store.id,
+                            product,
+                            selectedVariant,
+                            pricing.price
+                          )
                         }
                         className="px-3.5 py-2 text-xs font-bold transition-opacity hover:opacity-90 min-h-[38px]"
                         style={{
@@ -964,6 +1101,20 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
                       )}
 
                       <div className="flex items-center justify-between gap-2">
+                        {onShareStore && (
+                          <button
+                            type="button"
+                            onClick={() => onShareStore(st)}
+                            className="p-2 min-h-[38px] inline-flex items-center justify-center"
+                            style={{
+                              border: `1px solid ${palette.border}`,
+                              borderRadius: `${shape.buttonRadius}px`,
+                            }}
+                            title="مشاركة رابط المتجر"
+                          >
+                            <Share2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => onSelectStoreForStudio(st.id)}
@@ -974,7 +1125,7 @@ export const MarketplaceDirectoryView: React.FC<MarketplaceDirectoryViewProps> =
                           }}
                         >
                           <Pencil className="w-3 h-3" />
-                          <span>تعديل في الاستوديو</span>
+                          <span>تعديل</span>
                         </button>
                         <button
                           type="button"

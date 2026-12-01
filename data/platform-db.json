@@ -199,7 +199,31 @@
             "رمادي حجري"
           ],
           "stock": 6,
-          "ordersCount": 142
+          "ordersCount": 142,
+          "workshopStyle": "الفخار والخزف",
+          "craftSubcategory": "تشكيل دولاب الفخار",
+          "itemType": "فازات وأواني زهور",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "صغير (20 سم)",
+              "dimensions": "ارتفاع 20 سم × قطر 12 سم",
+              "price": 850,
+              "compareAtPrice": 1020
+            },
+            {
+              "id": "v2",
+              "label": "وسط (30 سم)",
+              "dimensions": "ارتفاع 30 سم × قطر 16 سم",
+              "price": 1148
+            },
+            {
+              "id": "v3",
+              "label": "كبير (42 سم)",
+              "dimensions": "ارتفاع 42 سم × قطر 22 سم",
+              "price": 1488
+            }
+          ]
         },
         {
           "id": "store-noor-ceramics-prod-2",
@@ -221,7 +245,27 @@
             "نحاس لامع"
           ],
           "stock": 4,
-          "ordersCount": 198
+          "ordersCount": 198,
+          "workshopStyle": "النحاس والمعادن",
+          "craftSubcategory": "تخريم خان الخليلي",
+          "itemType": "نجف وفوانيس نحاسية",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "ارتفاع 35 سم — نحاس معتق",
+              "price": 1233
+            },
+            {
+              "id": "v2",
+              "label": "ارتفاع 50 سم — نحاس لامع",
+              "price": 1658
+            },
+            {
+              "id": "v3",
+              "label": "طقم 3 فوانيس",
+              "price": 3230
+            }
+          ]
         },
         {
           "id": "store-noor-ceramics-prod-3",
@@ -245,7 +289,32 @@
             "مقاس مخصص"
           ],
           "stock": 3,
-          "ordersCount": 89
+          "ordersCount": 89,
+          "workshopStyle": "الفضة والمجوهرات",
+          "craftSubcategory": "صياغة فضة إسترليني",
+          "itemType": "خواتم فضة",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس 7",
+              "price": 1530
+            },
+            {
+              "id": "v2",
+              "label": "مقاس 8",
+              "price": 1573
+            },
+            {
+              "id": "v3",
+              "label": "مقاس 9",
+              "price": 1658
+            },
+            {
+              "id": "v4",
+              "label": "مقاس مخصص (حسب الاختيار)",
+              "price": 1785
+            }
+          ]
         },
         {
           "id": "store-noor-ceramics-prod-4",
@@ -264,7 +333,36 @@
             "أوف وايت سادة"
           ],
           "stock": 9,
-          "ordersCount": 164
+          "ordersCount": 164,
+          "workshopStyle": "الحبال والنسيج اليدوي",
+          "craftSubcategory": "مكرمية",
+          "itemType": "مفرش طاولة (رنر)",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "كوشن 45×45 سم",
+              "dimensions": "45×45 سم",
+              "price": 808
+            },
+            {
+              "id": "v2",
+              "label": "رنر 40×180 سم",
+              "dimensions": "40×180 سم",
+              "price": 1148
+            },
+            {
+              "id": "v3",
+              "label": "كاربت 120×180 سم",
+              "dimensions": "120×180 سم",
+              "price": 2465
+            },
+            {
+              "id": "v4",
+              "label": "مقاس حسب الاختيار",
+              "dimensions": "تنفيذ خاص حسب الطلب",
+              "price": 1275
+            }
+          ]
         },
         {
           "id": "store-noor-ceramics-prod-5",
@@ -288,7 +386,27 @@
             "أسود فحمي"
           ],
           "stock": 5,
-          "ordersCount": 112
+          "ordersCount": 112,
+          "workshopStyle": "الجلود الطبيعية",
+          "craftSubcategory": "خياطة يدوية وغرزة السرج",
+          "itemType": "حقائب يد وسفر",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس يومي (28 سم)",
+              "price": 1955
+            },
+            {
+              "id": "v2",
+              "label": "مقاس لابتوب (38 سم)",
+              "price": 2338
+            },
+            {
+              "id": "v3",
+              "label": "حقيبة سفر (48 سم)",
+              "price": 2890
+            }
+          ]
         },
         {
           "id": "store-noor-ceramics-prod-6",
@@ -308,7 +426,27 @@
             "طقم 5 قطع"
           ],
           "stock": 4,
-          "ordersCount": 131
+          "ordersCount": 131,
+          "workshopStyle": "الريزن والكونكريت والمواد التشكيلية",
+          "craftSubcategory": "ريزن إيبوكسي",
+          "itemType": "صواني تقديم ريزن",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "قطر 30 سم",
+              "price": 1190
+            },
+            {
+              "id": "v2",
+              "label": "قطر 40 سم",
+              "price": 1573
+            },
+            {
+              "id": "v3",
+              "label": "طقم صينيتين + 4 كوسترات",
+              "price": 2253
+            }
+          ]
         }
       ],
       "createdAt": "2026-11-30T23:04:36.328Z",
@@ -524,7 +662,31 @@
             "رمادي حجري"
           ],
           "stock": 6,
-          "ordersCount": 142
+          "ordersCount": 142,
+          "workshopStyle": "الفخار والخزف",
+          "craftSubcategory": "تشكيل دولاب الفخار",
+          "itemType": "فازات وأواني زهور",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "صغير (20 سم)",
+              "dimensions": "ارتفاع 20 سم × قطر 12 سم",
+              "price": 1450,
+              "compareAtPrice": 1740
+            },
+            {
+              "id": "v2",
+              "label": "وسط (30 سم)",
+              "dimensions": "ارتفاع 30 سم × قطر 16 سم",
+              "price": 1958
+            },
+            {
+              "id": "v3",
+              "label": "كبير (42 سم)",
+              "dimensions": "ارتفاع 42 سم × قطر 22 سم",
+              "price": 2538
+            }
+          ]
         },
         {
           "id": "store-layla-jewelry-prod-2",
@@ -546,7 +708,27 @@
             "نحاس لامع"
           ],
           "stock": 4,
-          "ordersCount": 198
+          "ordersCount": 198,
+          "workshopStyle": "النحاس والمعادن",
+          "craftSubcategory": "تخريم خان الخليلي",
+          "itemType": "نجف وفوانيس نحاسية",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "ارتفاع 35 سم — نحاس معتق",
+              "price": 2103
+            },
+            {
+              "id": "v2",
+              "label": "ارتفاع 50 سم — نحاس لامع",
+              "price": 2828
+            },
+            {
+              "id": "v3",
+              "label": "طقم 3 فوانيس",
+              "price": 5510
+            }
+          ]
         },
         {
           "id": "store-layla-jewelry-prod-3",
@@ -570,7 +752,32 @@
             "مقاس مخصص"
           ],
           "stock": 3,
-          "ordersCount": 89
+          "ordersCount": 89,
+          "workshopStyle": "الفضة والمجوهرات",
+          "craftSubcategory": "صياغة فضة إسترليني",
+          "itemType": "خواتم فضة",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس 7",
+              "price": 2610
+            },
+            {
+              "id": "v2",
+              "label": "مقاس 8",
+              "price": 2683
+            },
+            {
+              "id": "v3",
+              "label": "مقاس 9",
+              "price": 2828
+            },
+            {
+              "id": "v4",
+              "label": "مقاس مخصص (حسب الاختيار)",
+              "price": 3045
+            }
+          ]
         },
         {
           "id": "store-layla-jewelry-prod-4",
@@ -589,7 +796,36 @@
             "أوف وايت سادة"
           ],
           "stock": 9,
-          "ordersCount": 164
+          "ordersCount": 164,
+          "workshopStyle": "الحبال والنسيج اليدوي",
+          "craftSubcategory": "مكرمية",
+          "itemType": "مفرش طاولة (رنر)",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "كوشن 45×45 سم",
+              "dimensions": "45×45 سم",
+              "price": 1378
+            },
+            {
+              "id": "v2",
+              "label": "رنر 40×180 سم",
+              "dimensions": "40×180 سم",
+              "price": 1958
+            },
+            {
+              "id": "v3",
+              "label": "كاربت 120×180 سم",
+              "dimensions": "120×180 سم",
+              "price": 4205
+            },
+            {
+              "id": "v4",
+              "label": "مقاس حسب الاختيار",
+              "dimensions": "تنفيذ خاص حسب الطلب",
+              "price": 2175
+            }
+          ]
         },
         {
           "id": "store-layla-jewelry-prod-5",
@@ -613,7 +849,27 @@
             "أسود فحمي"
           ],
           "stock": 5,
-          "ordersCount": 112
+          "ordersCount": 112,
+          "workshopStyle": "الجلود الطبيعية",
+          "craftSubcategory": "خياطة يدوية وغرزة السرج",
+          "itemType": "حقائب يد وسفر",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس يومي (28 سم)",
+              "price": 3335
+            },
+            {
+              "id": "v2",
+              "label": "مقاس لابتوب (38 سم)",
+              "price": 3988
+            },
+            {
+              "id": "v3",
+              "label": "حقيبة سفر (48 سم)",
+              "price": 4930
+            }
+          ]
         },
         {
           "id": "store-layla-jewelry-prod-6",
@@ -633,7 +889,27 @@
             "طقم 5 قطع"
           ],
           "stock": 4,
-          "ordersCount": 131
+          "ordersCount": 131,
+          "workshopStyle": "الريزن والكونكريت والمواد التشكيلية",
+          "craftSubcategory": "ريزن إيبوكسي",
+          "itemType": "صواني تقديم ريزن",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "قطر 30 سم",
+              "price": 2030
+            },
+            {
+              "id": "v2",
+              "label": "قطر 40 سم",
+              "price": 2683
+            },
+            {
+              "id": "v3",
+              "label": "طقم صينيتين + 4 كوسترات",
+              "price": 3843
+            }
+          ]
         }
       ],
       "createdAt": "2026-11-30T23:04:36.329Z",
@@ -849,7 +1125,31 @@
             "رمادي حجري"
           ],
           "stock": 6,
-          "ordersCount": 142
+          "ordersCount": 142,
+          "workshopStyle": "الفخار والخزف",
+          "craftSubcategory": "تشكيل دولاب الفخار",
+          "itemType": "فازات وأواني زهور",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "صغير (20 سم)",
+              "dimensions": "ارتفاع 20 سم × قطر 12 سم",
+              "price": 1350,
+              "compareAtPrice": 1620
+            },
+            {
+              "id": "v2",
+              "label": "وسط (30 سم)",
+              "dimensions": "ارتفاع 30 سم × قطر 16 سم",
+              "price": 1823
+            },
+            {
+              "id": "v3",
+              "label": "كبير (42 سم)",
+              "dimensions": "ارتفاع 42 سم × قطر 22 سم",
+              "price": 2363
+            }
+          ]
         },
         {
           "id": "store-hasan-brass-prod-2",
@@ -871,7 +1171,27 @@
             "نحاس لامع"
           ],
           "stock": 4,
-          "ordersCount": 198
+          "ordersCount": 198,
+          "workshopStyle": "النحاس والمعادن",
+          "craftSubcategory": "تخريم خان الخليلي",
+          "itemType": "نجف وفوانيس نحاسية",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "ارتفاع 35 سم — نحاس معتق",
+              "price": 1958
+            },
+            {
+              "id": "v2",
+              "label": "ارتفاع 50 سم — نحاس لامع",
+              "price": 2633
+            },
+            {
+              "id": "v3",
+              "label": "طقم 3 فوانيس",
+              "price": 5130
+            }
+          ]
         },
         {
           "id": "store-hasan-brass-prod-3",
@@ -895,7 +1215,32 @@
             "مقاس مخصص"
           ],
           "stock": 3,
-          "ordersCount": 89
+          "ordersCount": 89,
+          "workshopStyle": "الفضة والمجوهرات",
+          "craftSubcategory": "صياغة فضة إسترليني",
+          "itemType": "خواتم فضة",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس 7",
+              "price": 2430
+            },
+            {
+              "id": "v2",
+              "label": "مقاس 8",
+              "price": 2498
+            },
+            {
+              "id": "v3",
+              "label": "مقاس 9",
+              "price": 2633
+            },
+            {
+              "id": "v4",
+              "label": "مقاس مخصص (حسب الاختيار)",
+              "price": 2835
+            }
+          ]
         },
         {
           "id": "store-hasan-brass-prod-4",
@@ -914,7 +1259,36 @@
             "أوف وايت سادة"
           ],
           "stock": 9,
-          "ordersCount": 164
+          "ordersCount": 164,
+          "workshopStyle": "الحبال والنسيج اليدوي",
+          "craftSubcategory": "مكرمية",
+          "itemType": "مفرش طاولة (رنر)",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "كوشن 45×45 سم",
+              "dimensions": "45×45 سم",
+              "price": 1283
+            },
+            {
+              "id": "v2",
+              "label": "رنر 40×180 سم",
+              "dimensions": "40×180 سم",
+              "price": 1823
+            },
+            {
+              "id": "v3",
+              "label": "كاربت 120×180 سم",
+              "dimensions": "120×180 سم",
+              "price": 3915
+            },
+            {
+              "id": "v4",
+              "label": "مقاس حسب الاختيار",
+              "dimensions": "تنفيذ خاص حسب الطلب",
+              "price": 2025
+            }
+          ]
         },
         {
           "id": "store-hasan-brass-prod-5",
@@ -938,7 +1312,27 @@
             "أسود فحمي"
           ],
           "stock": 5,
-          "ordersCount": 112
+          "ordersCount": 112,
+          "workshopStyle": "الجلود الطبيعية",
+          "craftSubcategory": "خياطة يدوية وغرزة السرج",
+          "itemType": "حقائب يد وسفر",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس يومي (28 سم)",
+              "price": 3105
+            },
+            {
+              "id": "v2",
+              "label": "مقاس لابتوب (38 سم)",
+              "price": 3713
+            },
+            {
+              "id": "v3",
+              "label": "حقيبة سفر (48 سم)",
+              "price": 4590
+            }
+          ]
         },
         {
           "id": "store-hasan-brass-prod-6",
@@ -958,7 +1352,27 @@
             "طقم 5 قطع"
           ],
           "stock": 4,
-          "ordersCount": 131
+          "ordersCount": 131,
+          "workshopStyle": "الريزن والكونكريت والمواد التشكيلية",
+          "craftSubcategory": "ريزن إيبوكسي",
+          "itemType": "صواني تقديم ريزن",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "قطر 30 سم",
+              "price": 1890
+            },
+            {
+              "id": "v2",
+              "label": "قطر 40 سم",
+              "price": 2498
+            },
+            {
+              "id": "v3",
+              "label": "طقم صينيتين + 4 كوسترات",
+              "price": 3578
+            }
+          ]
         }
       ],
       "createdAt": "2026-11-30T23:04:36.329Z",
@@ -1174,7 +1588,31 @@
             "رمادي حجري"
           ],
           "stock": 6,
-          "ordersCount": 142
+          "ordersCount": 142,
+          "workshopStyle": "الفخار والخزف",
+          "craftSubcategory": "تشكيل دولاب الفخار",
+          "itemType": "فازات وأواني زهور",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "صغير (20 سم)",
+              "dimensions": "ارتفاع 20 سم × قطر 12 سم",
+              "price": 780,
+              "compareAtPrice": 936
+            },
+            {
+              "id": "v2",
+              "label": "وسط (30 سم)",
+              "dimensions": "ارتفاع 30 سم × قطر 16 سم",
+              "price": 1053
+            },
+            {
+              "id": "v3",
+              "label": "كبير (42 سم)",
+              "dimensions": "ارتفاع 42 سم × قطر 22 سم",
+              "price": 1365
+            }
+          ]
         },
         {
           "id": "store-amira-loom-prod-2",
@@ -1196,7 +1634,27 @@
             "نحاس لامع"
           ],
           "stock": 4,
-          "ordersCount": 198
+          "ordersCount": 198,
+          "workshopStyle": "النحاس والمعادن",
+          "craftSubcategory": "تخريم خان الخليلي",
+          "itemType": "نجف وفوانيس نحاسية",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "ارتفاع 35 سم — نحاس معتق",
+              "price": 1131
+            },
+            {
+              "id": "v2",
+              "label": "ارتفاع 50 سم — نحاس لامع",
+              "price": 1521
+            },
+            {
+              "id": "v3",
+              "label": "طقم 3 فوانيس",
+              "price": 2964
+            }
+          ]
         },
         {
           "id": "store-amira-loom-prod-3",
@@ -1220,7 +1678,32 @@
             "مقاس مخصص"
           ],
           "stock": 3,
-          "ordersCount": 89
+          "ordersCount": 89,
+          "workshopStyle": "الفضة والمجوهرات",
+          "craftSubcategory": "صياغة فضة إسترليني",
+          "itemType": "خواتم فضة",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس 7",
+              "price": 1404
+            },
+            {
+              "id": "v2",
+              "label": "مقاس 8",
+              "price": 1443
+            },
+            {
+              "id": "v3",
+              "label": "مقاس 9",
+              "price": 1521
+            },
+            {
+              "id": "v4",
+              "label": "مقاس مخصص (حسب الاختيار)",
+              "price": 1638
+            }
+          ]
         },
         {
           "id": "store-amira-loom-prod-4",
@@ -1239,7 +1722,36 @@
             "أوف وايت سادة"
           ],
           "stock": 9,
-          "ordersCount": 164
+          "ordersCount": 164,
+          "workshopStyle": "الحبال والنسيج اليدوي",
+          "craftSubcategory": "مكرمية",
+          "itemType": "مفرش طاولة (رنر)",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "كوشن 45×45 سم",
+              "dimensions": "45×45 سم",
+              "price": 741
+            },
+            {
+              "id": "v2",
+              "label": "رنر 40×180 سم",
+              "dimensions": "40×180 سم",
+              "price": 1053
+            },
+            {
+              "id": "v3",
+              "label": "كاربت 120×180 سم",
+              "dimensions": "120×180 سم",
+              "price": 2262
+            },
+            {
+              "id": "v4",
+              "label": "مقاس حسب الاختيار",
+              "dimensions": "تنفيذ خاص حسب الطلب",
+              "price": 1170
+            }
+          ]
         },
         {
           "id": "store-amira-loom-prod-5",
@@ -1263,7 +1775,27 @@
             "أسود فحمي"
           ],
           "stock": 5,
-          "ordersCount": 112
+          "ordersCount": 112,
+          "workshopStyle": "الجلود الطبيعية",
+          "craftSubcategory": "خياطة يدوية وغرزة السرج",
+          "itemType": "حقائب يد وسفر",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس يومي (28 سم)",
+              "price": 1794
+            },
+            {
+              "id": "v2",
+              "label": "مقاس لابتوب (38 سم)",
+              "price": 2145
+            },
+            {
+              "id": "v3",
+              "label": "حقيبة سفر (48 سم)",
+              "price": 2652
+            }
+          ]
         },
         {
           "id": "store-amira-loom-prod-6",
@@ -1283,7 +1815,27 @@
             "طقم 5 قطع"
           ],
           "stock": 4,
-          "ordersCount": 131
+          "ordersCount": 131,
+          "workshopStyle": "الريزن والكونكريت والمواد التشكيلية",
+          "craftSubcategory": "ريزن إيبوكسي",
+          "itemType": "صواني تقديم ريزن",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "قطر 30 سم",
+              "price": 1092
+            },
+            {
+              "id": "v2",
+              "label": "قطر 40 سم",
+              "price": 1443
+            },
+            {
+              "id": "v3",
+              "label": "طقم صينيتين + 4 كوسترات",
+              "price": 2067
+            }
+          ]
         }
       ],
       "createdAt": "2026-11-30T23:04:36.329Z",
@@ -1499,7 +2051,31 @@
             "رمادي حجري"
           ],
           "stock": 6,
-          "ordersCount": 142
+          "ordersCount": 142,
+          "workshopStyle": "الفخار والخزف",
+          "craftSubcategory": "تشكيل دولاب الفخار",
+          "itemType": "فازات وأواني زهور",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "صغير (20 سم)",
+              "dimensions": "ارتفاع 20 سم × قطر 12 سم",
+              "price": 620,
+              "compareAtPrice": 744
+            },
+            {
+              "id": "v2",
+              "label": "وسط (30 سم)",
+              "dimensions": "ارتفاع 30 سم × قطر 16 سم",
+              "price": 837
+            },
+            {
+              "id": "v3",
+              "label": "كبير (42 سم)",
+              "dimensions": "ارتفاع 42 سم × قطر 22 سم",
+              "price": 1085
+            }
+          ]
         },
         {
           "id": "store-fayoum-pottery-prod-2",
@@ -1521,7 +2097,27 @@
             "نحاس لامع"
           ],
           "stock": 4,
-          "ordersCount": 198
+          "ordersCount": 198,
+          "workshopStyle": "النحاس والمعادن",
+          "craftSubcategory": "تخريم خان الخليلي",
+          "itemType": "نجف وفوانيس نحاسية",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "ارتفاع 35 سم — نحاس معتق",
+              "price": 899
+            },
+            {
+              "id": "v2",
+              "label": "ارتفاع 50 سم — نحاس لامع",
+              "price": 1209
+            },
+            {
+              "id": "v3",
+              "label": "طقم 3 فوانيس",
+              "price": 2356
+            }
+          ]
         },
         {
           "id": "store-fayoum-pottery-prod-3",
@@ -1545,7 +2141,32 @@
             "مقاس مخصص"
           ],
           "stock": 3,
-          "ordersCount": 89
+          "ordersCount": 89,
+          "workshopStyle": "الفضة والمجوهرات",
+          "craftSubcategory": "صياغة فضة إسترليني",
+          "itemType": "خواتم فضة",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس 7",
+              "price": 1116
+            },
+            {
+              "id": "v2",
+              "label": "مقاس 8",
+              "price": 1147
+            },
+            {
+              "id": "v3",
+              "label": "مقاس 9",
+              "price": 1209
+            },
+            {
+              "id": "v4",
+              "label": "مقاس مخصص (حسب الاختيار)",
+              "price": 1302
+            }
+          ]
         },
         {
           "id": "store-fayoum-pottery-prod-4",
@@ -1564,7 +2185,36 @@
             "أوف وايت سادة"
           ],
           "stock": 9,
-          "ordersCount": 164
+          "ordersCount": 164,
+          "workshopStyle": "الحبال والنسيج اليدوي",
+          "craftSubcategory": "مكرمية",
+          "itemType": "مفرش طاولة (رنر)",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "كوشن 45×45 سم",
+              "dimensions": "45×45 سم",
+              "price": 589
+            },
+            {
+              "id": "v2",
+              "label": "رنر 40×180 سم",
+              "dimensions": "40×180 سم",
+              "price": 837
+            },
+            {
+              "id": "v3",
+              "label": "كاربت 120×180 سم",
+              "dimensions": "120×180 سم",
+              "price": 1798
+            },
+            {
+              "id": "v4",
+              "label": "مقاس حسب الاختيار",
+              "dimensions": "تنفيذ خاص حسب الطلب",
+              "price": 930
+            }
+          ]
         },
         {
           "id": "store-fayoum-pottery-prod-5",
@@ -1588,7 +2238,27 @@
             "أسود فحمي"
           ],
           "stock": 5,
-          "ordersCount": 112
+          "ordersCount": 112,
+          "workshopStyle": "الجلود الطبيعية",
+          "craftSubcategory": "خياطة يدوية وغرزة السرج",
+          "itemType": "حقائب يد وسفر",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس يومي (28 سم)",
+              "price": 1426
+            },
+            {
+              "id": "v2",
+              "label": "مقاس لابتوب (38 سم)",
+              "price": 1705
+            },
+            {
+              "id": "v3",
+              "label": "حقيبة سفر (48 سم)",
+              "price": 2108
+            }
+          ]
         },
         {
           "id": "store-fayoum-pottery-prod-6",
@@ -1608,7 +2278,27 @@
             "طقم 5 قطع"
           ],
           "stock": 4,
-          "ordersCount": 131
+          "ordersCount": 131,
+          "workshopStyle": "الريزن والكونكريت والمواد التشكيلية",
+          "craftSubcategory": "ريزن إيبوكسي",
+          "itemType": "صواني تقديم ريزن",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "قطر 30 سم",
+              "price": 868
+            },
+            {
+              "id": "v2",
+              "label": "قطر 40 سم",
+              "price": 1147
+            },
+            {
+              "id": "v3",
+              "label": "طقم صينيتين + 4 كوسترات",
+              "price": 1643
+            }
+          ]
         }
       ],
       "promoOffers": [
@@ -1824,7 +2514,31 @@
             "رمادي حجري"
           ],
           "stock": 6,
-          "ordersCount": 142
+          "ordersCount": 142,
+          "workshopStyle": "الفخار والخزف",
+          "craftSubcategory": "تشكيل دولاب الفخار",
+          "itemType": "فازات وأواني زهور",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "صغير (20 سم)",
+              "dimensions": "ارتفاع 20 سم × قطر 12 سم",
+              "price": 2850,
+              "compareAtPrice": 3420
+            },
+            {
+              "id": "v2",
+              "label": "وسط (30 سم)",
+              "dimensions": "ارتفاع 30 سم × قطر 16 سم",
+              "price": 3848
+            },
+            {
+              "id": "v3",
+              "label": "كبير (42 سم)",
+              "dimensions": "ارتفاع 42 سم × قطر 22 سم",
+              "price": 4988
+            }
+          ]
         },
         {
           "id": "store-damietta-wood-prod-2",
@@ -1846,7 +2560,27 @@
             "نحاس لامع"
           ],
           "stock": 4,
-          "ordersCount": 198
+          "ordersCount": 198,
+          "workshopStyle": "النحاس والمعادن",
+          "craftSubcategory": "تخريم خان الخليلي",
+          "itemType": "نجف وفوانيس نحاسية",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "ارتفاع 35 سم — نحاس معتق",
+              "price": 4133
+            },
+            {
+              "id": "v2",
+              "label": "ارتفاع 50 سم — نحاس لامع",
+              "price": 5558
+            },
+            {
+              "id": "v3",
+              "label": "طقم 3 فوانيس",
+              "price": 10830
+            }
+          ]
         },
         {
           "id": "store-damietta-wood-prod-3",
@@ -1870,7 +2604,32 @@
             "مقاس مخصص"
           ],
           "stock": 3,
-          "ordersCount": 89
+          "ordersCount": 89,
+          "workshopStyle": "الفضة والمجوهرات",
+          "craftSubcategory": "صياغة فضة إسترليني",
+          "itemType": "خواتم فضة",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس 7",
+              "price": 5130
+            },
+            {
+              "id": "v2",
+              "label": "مقاس 8",
+              "price": 5273
+            },
+            {
+              "id": "v3",
+              "label": "مقاس 9",
+              "price": 5558
+            },
+            {
+              "id": "v4",
+              "label": "مقاس مخصص (حسب الاختيار)",
+              "price": 5985
+            }
+          ]
         },
         {
           "id": "store-damietta-wood-prod-4",
@@ -1889,7 +2648,36 @@
             "أوف وايت سادة"
           ],
           "stock": 9,
-          "ordersCount": 164
+          "ordersCount": 164,
+          "workshopStyle": "الحبال والنسيج اليدوي",
+          "craftSubcategory": "مكرمية",
+          "itemType": "مفرش طاولة (رنر)",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "كوشن 45×45 سم",
+              "dimensions": "45×45 سم",
+              "price": 2708
+            },
+            {
+              "id": "v2",
+              "label": "رنر 40×180 سم",
+              "dimensions": "40×180 سم",
+              "price": 3848
+            },
+            {
+              "id": "v3",
+              "label": "كاربت 120×180 سم",
+              "dimensions": "120×180 سم",
+              "price": 8265
+            },
+            {
+              "id": "v4",
+              "label": "مقاس حسب الاختيار",
+              "dimensions": "تنفيذ خاص حسب الطلب",
+              "price": 4275
+            }
+          ]
         },
         {
           "id": "store-damietta-wood-prod-5",
@@ -1913,7 +2701,27 @@
             "أسود فحمي"
           ],
           "stock": 5,
-          "ordersCount": 112
+          "ordersCount": 112,
+          "workshopStyle": "الجلود الطبيعية",
+          "craftSubcategory": "خياطة يدوية وغرزة السرج",
+          "itemType": "حقائب يد وسفر",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس يومي (28 سم)",
+              "price": 6555
+            },
+            {
+              "id": "v2",
+              "label": "مقاس لابتوب (38 سم)",
+              "price": 7838
+            },
+            {
+              "id": "v3",
+              "label": "حقيبة سفر (48 سم)",
+              "price": 9690
+            }
+          ]
         },
         {
           "id": "store-damietta-wood-prod-6",
@@ -1933,7 +2741,27 @@
             "طقم 5 قطع"
           ],
           "stock": 4,
-          "ordersCount": 131
+          "ordersCount": 131,
+          "workshopStyle": "الريزن والكونكريت والمواد التشكيلية",
+          "craftSubcategory": "ريزن إيبوكسي",
+          "itemType": "صواني تقديم ريزن",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "قطر 30 سم",
+              "price": 3990
+            },
+            {
+              "id": "v2",
+              "label": "قطر 40 سم",
+              "price": 5273
+            },
+            {
+              "id": "v3",
+              "label": "طقم صينيتين + 4 كوسترات",
+              "price": 7553
+            }
+          ]
         }
       ],
       "promoOffers": [
@@ -2149,7 +2977,31 @@
             "رمادي حجري"
           ],
           "stock": 6,
-          "ordersCount": 142
+          "ordersCount": 142,
+          "workshopStyle": "الفخار والخزف",
+          "craftSubcategory": "تشكيل دولاب الفخار",
+          "itemType": "فازات وأواني زهور",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "صغير (20 سم)",
+              "dimensions": "ارتفاع 20 سم × قطر 12 سم",
+              "price": 1540,
+              "compareAtPrice": 1848
+            },
+            {
+              "id": "v2",
+              "label": "وسط (30 سم)",
+              "dimensions": "ارتفاع 30 سم × قطر 16 سم",
+              "price": 2079
+            },
+            {
+              "id": "v3",
+              "label": "كبير (42 سم)",
+              "dimensions": "ارتفاع 42 سم × قطر 22 سم",
+              "price": 2695
+            }
+          ]
         },
         {
           "id": "store-alexandria-leather-prod-2",
@@ -2171,7 +3023,27 @@
             "نحاس لامع"
           ],
           "stock": 4,
-          "ordersCount": 198
+          "ordersCount": 198,
+          "workshopStyle": "النحاس والمعادن",
+          "craftSubcategory": "تخريم خان الخليلي",
+          "itemType": "نجف وفوانيس نحاسية",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "ارتفاع 35 سم — نحاس معتق",
+              "price": 2233
+            },
+            {
+              "id": "v2",
+              "label": "ارتفاع 50 سم — نحاس لامع",
+              "price": 3003
+            },
+            {
+              "id": "v3",
+              "label": "طقم 3 فوانيس",
+              "price": 5852
+            }
+          ]
         },
         {
           "id": "store-alexandria-leather-prod-3",
@@ -2195,7 +3067,32 @@
             "مقاس مخصص"
           ],
           "stock": 3,
-          "ordersCount": 89
+          "ordersCount": 89,
+          "workshopStyle": "الفضة والمجوهرات",
+          "craftSubcategory": "صياغة فضة إسترليني",
+          "itemType": "خواتم فضة",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس 7",
+              "price": 2772
+            },
+            {
+              "id": "v2",
+              "label": "مقاس 8",
+              "price": 2849
+            },
+            {
+              "id": "v3",
+              "label": "مقاس 9",
+              "price": 3003
+            },
+            {
+              "id": "v4",
+              "label": "مقاس مخصص (حسب الاختيار)",
+              "price": 3234
+            }
+          ]
         },
         {
           "id": "store-alexandria-leather-prod-4",
@@ -2214,7 +3111,36 @@
             "أوف وايت سادة"
           ],
           "stock": 9,
-          "ordersCount": 164
+          "ordersCount": 164,
+          "workshopStyle": "الحبال والنسيج اليدوي",
+          "craftSubcategory": "مكرمية",
+          "itemType": "مفرش طاولة (رنر)",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "كوشن 45×45 سم",
+              "dimensions": "45×45 سم",
+              "price": 1463
+            },
+            {
+              "id": "v2",
+              "label": "رنر 40×180 سم",
+              "dimensions": "40×180 سم",
+              "price": 2079
+            },
+            {
+              "id": "v3",
+              "label": "كاربت 120×180 سم",
+              "dimensions": "120×180 سم",
+              "price": 4466
+            },
+            {
+              "id": "v4",
+              "label": "مقاس حسب الاختيار",
+              "dimensions": "تنفيذ خاص حسب الطلب",
+              "price": 2310
+            }
+          ]
         },
         {
           "id": "store-alexandria-leather-prod-5",
@@ -2238,7 +3164,27 @@
             "أسود فحمي"
           ],
           "stock": 5,
-          "ordersCount": 112
+          "ordersCount": 112,
+          "workshopStyle": "الجلود الطبيعية",
+          "craftSubcategory": "خياطة يدوية وغرزة السرج",
+          "itemType": "حقائب يد وسفر",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس يومي (28 سم)",
+              "price": 3542
+            },
+            {
+              "id": "v2",
+              "label": "مقاس لابتوب (38 سم)",
+              "price": 4235
+            },
+            {
+              "id": "v3",
+              "label": "حقيبة سفر (48 سم)",
+              "price": 5236
+            }
+          ]
         },
         {
           "id": "store-alexandria-leather-prod-6",
@@ -2258,7 +3204,27 @@
             "طقم 5 قطع"
           ],
           "stock": 4,
-          "ordersCount": 131
+          "ordersCount": 131,
+          "workshopStyle": "الريزن والكونكريت والمواد التشكيلية",
+          "craftSubcategory": "ريزن إيبوكسي",
+          "itemType": "صواني تقديم ريزن",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "قطر 30 سم",
+              "price": 2156
+            },
+            {
+              "id": "v2",
+              "label": "قطر 40 سم",
+              "price": 2849
+            },
+            {
+              "id": "v3",
+              "label": "طقم صينيتين + 4 كوسترات",
+              "price": 4081
+            }
+          ]
         }
       ],
       "promoOffers": [
@@ -2474,7 +3440,31 @@
             "رمادي حجري"
           ],
           "stock": 6,
-          "ordersCount": 142
+          "ordersCount": 142,
+          "workshopStyle": "الفخار والخزف",
+          "craftSubcategory": "تشكيل دولاب الفخار",
+          "itemType": "فازات وأواني زهور",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "صغير (20 سم)",
+              "dimensions": "ارتفاع 20 سم × قطر 12 سم",
+              "price": 1260,
+              "compareAtPrice": 1512
+            },
+            {
+              "id": "v2",
+              "label": "وسط (30 سم)",
+              "dimensions": "ارتفاع 30 سم × قطر 16 سم",
+              "price": 1701
+            },
+            {
+              "id": "v3",
+              "label": "كبير (42 سم)",
+              "dimensions": "ارتفاع 42 سم × قطر 22 سم",
+              "price": 2205
+            }
+          ]
         },
         {
           "id": "store-cairo-perfume-prod-2",
@@ -2496,7 +3486,27 @@
             "نحاس لامع"
           ],
           "stock": 4,
-          "ordersCount": 198
+          "ordersCount": 198,
+          "workshopStyle": "النحاس والمعادن",
+          "craftSubcategory": "تخريم خان الخليلي",
+          "itemType": "نجف وفوانيس نحاسية",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "ارتفاع 35 سم — نحاس معتق",
+              "price": 1827
+            },
+            {
+              "id": "v2",
+              "label": "ارتفاع 50 سم — نحاس لامع",
+              "price": 2457
+            },
+            {
+              "id": "v3",
+              "label": "طقم 3 فوانيس",
+              "price": 4788
+            }
+          ]
         },
         {
           "id": "store-cairo-perfume-prod-3",
@@ -2520,7 +3530,32 @@
             "مقاس مخصص"
           ],
           "stock": 3,
-          "ordersCount": 89
+          "ordersCount": 89,
+          "workshopStyle": "الفضة والمجوهرات",
+          "craftSubcategory": "صياغة فضة إسترليني",
+          "itemType": "خواتم فضة",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس 7",
+              "price": 2268
+            },
+            {
+              "id": "v2",
+              "label": "مقاس 8",
+              "price": 2331
+            },
+            {
+              "id": "v3",
+              "label": "مقاس 9",
+              "price": 2457
+            },
+            {
+              "id": "v4",
+              "label": "مقاس مخصص (حسب الاختيار)",
+              "price": 2646
+            }
+          ]
         },
         {
           "id": "store-cairo-perfume-prod-4",
@@ -2539,7 +3574,36 @@
             "أوف وايت سادة"
           ],
           "stock": 9,
-          "ordersCount": 164
+          "ordersCount": 164,
+          "workshopStyle": "الحبال والنسيج اليدوي",
+          "craftSubcategory": "مكرمية",
+          "itemType": "مفرش طاولة (رنر)",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "كوشن 45×45 سم",
+              "dimensions": "45×45 سم",
+              "price": 1197
+            },
+            {
+              "id": "v2",
+              "label": "رنر 40×180 سم",
+              "dimensions": "40×180 سم",
+              "price": 1701
+            },
+            {
+              "id": "v3",
+              "label": "كاربت 120×180 سم",
+              "dimensions": "120×180 سم",
+              "price": 3654
+            },
+            {
+              "id": "v4",
+              "label": "مقاس حسب الاختيار",
+              "dimensions": "تنفيذ خاص حسب الطلب",
+              "price": 1890
+            }
+          ]
         },
         {
           "id": "store-cairo-perfume-prod-5",
@@ -2563,7 +3627,27 @@
             "أسود فحمي"
           ],
           "stock": 5,
-          "ordersCount": 112
+          "ordersCount": 112,
+          "workshopStyle": "الجلود الطبيعية",
+          "craftSubcategory": "خياطة يدوية وغرزة السرج",
+          "itemType": "حقائب يد وسفر",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "مقاس يومي (28 سم)",
+              "price": 2898
+            },
+            {
+              "id": "v2",
+              "label": "مقاس لابتوب (38 سم)",
+              "price": 3465
+            },
+            {
+              "id": "v3",
+              "label": "حقيبة سفر (48 سم)",
+              "price": 4284
+            }
+          ]
         },
         {
           "id": "store-cairo-perfume-prod-6",
@@ -2583,7 +3667,27 @@
             "طقم 5 قطع"
           ],
           "stock": 4,
-          "ordersCount": 131
+          "ordersCount": 131,
+          "workshopStyle": "الريزن والكونكريت والمواد التشكيلية",
+          "craftSubcategory": "ريزن إيبوكسي",
+          "itemType": "صواني تقديم ريزن",
+          "variantOptions": [
+            {
+              "id": "v1",
+              "label": "قطر 30 سم",
+              "price": 1764
+            },
+            {
+              "id": "v2",
+              "label": "قطر 40 سم",
+              "price": 2331
+            },
+            {
+              "id": "v3",
+              "label": "طقم صينيتين + 4 كوسترات",
+              "price": 3339
+            }
+          ]
         }
       ],
       "promoOffers": [

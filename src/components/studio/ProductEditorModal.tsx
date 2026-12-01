@@ -1,8 +1,27 @@
-import React, { useEffect, useState } from 'react';
-import { X, Upload, Plus, Trash2, Video, Link2 } from 'lucide-react';
-import { ProductBadge, ProductItem } from '../../types/platform';
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  X,
+  Upload,
+  Plus,
+  Trash2,
+  Video,
+  Link2,
+  Layers,
+  Ruler,
+  Share2,
+} from 'lucide-react';
+import {
+  ProductBadge,
+  ProductItem,
+  ProductVariantOption,
+} from '../../types/platform';
 import { parseInteractiveMedia } from '../../utils/mediaParser';
 import { GENERATED_ASSETS } from '../../data/themes';
+import {
+  WORKSHOP_TAXONOMY,
+  getItemTypesForSubcategory,
+  getSubcategoriesForWorkshop,
+} from '../../data/craftTaxonomy';
 
 interface ProductEditorModalProps {
   product: ProductItem | null;
@@ -10,6 +29,7 @@ interface ProductEditorModalProps {
   onClose: () => void;
   onSave: (product: ProductItem) => void;
   onDelete?: (productId: string) => void;
+  onShareProduct?: (product: ProductItem) => void;
 }
 
 export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
@@ -18,19 +38,109 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
   onClose,
   onSave,
   onDelete,
+  onShareProduct,
 }) => {
   const [form, setForm] = useState<ProductItem | null>(product);
   const [newImageUrl, setNewImageUrl] = useState('');
-  const [variantsText, setVariantsText] = useState('');
+  const [variantRows, setVariantRows] = useState<ProductVariantOption[]>([]);
+  const [customItemTypeMode, setCustomItemTypeMode] = useState(false);
 
   useEffect(() => {
-    setForm(product ? { ...product, images: [...product.images] } : null);
-    setVariantsText(product?.variants?.join('، ') || '');
+    if (!product) {
+      setForm(null);
+      setVariantRows([]);
+      return;
+    }
+
+    const defaultWorkshop = product.workshopStyle || WORKSHOP_TAXONOMY[0].name;
+    const subs = getSubcategoriesForWorkshop(defaultWorkshop);
+    const defaultSub = product.craftSubcategory || subs[0]?.name || '';
+    const types = getItemTypesForSubcategory(defaultWorkshop, defaultSub);
+    const defaultItem = product.itemType || product.category || types[0] || '';
+
+    setForm({
+      ...product,
+      images: [...product.images],
+      workshopStyle: product.workshopStyle || defaultWorkshop,
+      craftSubcategory: product.craftSubcategory || defaultSub,
+      itemType: defaultItem,
+      category: defaultItem || product.category,
+    });
+
+    if (product.variantOptions && product.variantOptions.length > 0) {
+      setVariantRows(product.variantOptions.map((v) => ({ ...v })));
+    } else if (product.variants && product.variants.length > 0) {
+      setVariantRows(
+        product.variants.map((label, idx) => ({
+          id: `v-${idx + 1}`,
+          label,
+          price: product.price,
+          compareAtPrice: product.compareAtPrice,
+        }))
+      );
+    } else {
+      setVariantRows([
+        {
+          id: 'v-1',
+          label: 'مقاس قياسي',
+          price: product.price,
+          compareAtPrice: product.compareAtPrice,
+        },
+      ]);
+    }
+    setCustomItemTypeMode(
+      Boolean(defaultItem && types.length > 0 && !types.includes(defaultItem))
+    );
   }, [product]);
+
+  const subcategories = useMemo(
+    () => getSubcategoriesForWorkshop(form?.workshopStyle),
+    [form?.workshopStyle]
+  );
+
+  const itemTypes = useMemo(
+    () => getItemTypesForSubcategory(form?.workshopStyle, form?.craftSubcategory),
+    [form?.workshopStyle, form?.craftSubcategory]
+  );
 
   if (!form) return null;
 
   const mediaDetection = parseInteractiveMedia(form.videoUrl);
+
+  const handleWorkshopChange = (nextWorkshop: string) => {
+    const nextSubs = getSubcategoriesForWorkshop(nextWorkshop);
+    const firstSub = nextSubs[0]?.name || '';
+    const nextTypes = getItemTypesForSubcategory(nextWorkshop, firstSub);
+    const firstType = nextTypes[0] || nextWorkshop;
+    setCustomItemTypeMode(false);
+    setForm((prev) =>
+      prev
+        ? {
+            ...prev,
+            workshopStyle: nextWorkshop,
+            craftSubcategory: firstSub,
+            itemType: firstType,
+            category: firstType,
+          }
+        : prev
+    );
+  };
+
+  const handleSubcategoryChange = (nextSub: string) => {
+    const nextTypes = getItemTypesForSubcategory(form.workshopStyle, nextSub);
+    const firstType = nextTypes[0] || nextSub;
+    setCustomItemTypeMode(false);
+    setForm((prev) =>
+      prev
+        ? {
+            ...prev,
+            craftSubcategory: nextSub,
+            itemType: firstType,
+            category: firstType,
+          }
+        : prev
+    );
+  };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -46,17 +156,55 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
     reader.readAsDataURL(file);
   };
 
+  const handleAddVariantRow = (presetLabel?: string) => {
+    const nextIdx = variantRows.length + 1;
+    setVariantRows((prev) => [
+      ...prev,
+      {
+        id: `v-${Date.now()}-${nextIdx}`,
+        label: presetLabel || `مقاس ${nextIdx}`,
+        dimensions: '',
+        price: form.price || 500,
+      },
+    ]);
+  };
+
+  const handleUpdateVariantRow = (
+    id: string,
+    patch: Partial<ProductVariantOption>
+  ) => {
+    setVariantRows((prev) =>
+      prev.map((row) => (row.id === id ? { ...row, ...patch } : row))
+    );
+  };
+
+  const handleRemoveVariantRow = (id: string) => {
+    setVariantRows((prev) => prev.filter((row) => row.id !== id));
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const parsedVariants = variantsText
-      .split(/[,،]/)
-      .map((s) => s.trim())
-      .filter(Boolean);
+    const cleanedVariants = variantRows
+      .map((v) => ({ ...v, label: v.label.trim() }))
+      .filter((v) => v.label.length > 0);
+
+    const primaryPrice =
+      cleanedVariants.length > 0 ? cleanedVariants[0].price : form.price;
+    const primaryCompare =
+      cleanedVariants.length > 0 && cleanedVariants[0].compareAtPrice
+        ? cleanedVariants[0].compareAtPrice
+        : form.compareAtPrice;
+
+    const finalCategory = (form.itemType || form.category || form.workshopStyle || 'أعمال يدوية').trim();
 
     onSave({
       ...form,
+      category: finalCategory,
+      price: primaryPrice,
+      compareAtPrice: primaryCompare,
       images: form.images.length > 0 ? form.images : [GENERATED_ASSETS.ceramicVase],
-      variants: parsedVariants,
+      variants: cleanedVariants.map((v) => v.label),
+      variantOptions: cleanedVariants,
     });
     onClose();
   };
@@ -72,26 +220,129 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
       <div
         dir="rtl"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-xl bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 border border-stone-200 dark:border-stone-700 shadow-2xl"
+        className="w-full max-w-3xl max-h-[92dvh] overflow-y-auto rounded-xl bg-white dark:bg-stone-900 text-stone-900 dark:text-stone-100 border border-stone-200 dark:border-stone-700 shadow-2xl"
       >
-        <div className="px-5 py-4 border-b border-stone-200 dark:border-stone-700 flex items-center justify-between sticky top-0 bg-white dark:bg-stone-900 z-10">
+        <div className="px-5 py-4 border-b border-stone-200 dark:border-stone-700 flex items-center justify-between gap-2 sticky top-0 bg-white dark:bg-stone-900 z-10">
           <h3 className="text-base font-bold">
-            {isNew ? 'إضافة صنف / معروض جديد' : 'تعديل وإعادة كتابة الصنف'}
+            {isNew ? 'إضافة صنف / معروض جديد' : 'تعديل الصنف والمقاسات والتصنيف'}
           </h3>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-2">
+            {!isNew && onShareProduct && (
+              <button
+                type="button"
+                onClick={() => onShareProduct(form)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span>مشاركة رابط الصنف</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-5">
+          {/* 1. 3-Tier Workshop Taxonomy */}
+          <div className="p-4 rounded-xl border border-amber-300/70 dark:border-amber-800/70 bg-amber-50/50 dark:bg-amber-950/20 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-bold text-stone-900 dark:text-stone-100">
+              <Layers className="w-4 h-4 text-amber-600" />
+              <span>
+                تصنيف الورشة المتدرج (أسلوب الورشة الرئيسي ← القسم الفرعي ← نوع القطعة)
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {/* Tier 1: Workshop Style */}
+              <div className="space-y-1">
+                <label className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                  1. أسلوب الورشة ({WORKSHOP_TAXONOMY.length} ورشة)
+                </label>
+                <select
+                  value={form.workshopStyle || ''}
+                  onChange={(e) => handleWorkshopChange(e.target.value)}
+                  className={inputCls}
+                >
+                  {WORKSHOP_TAXONOMY.map((w) => (
+                    <option key={w.id} value={w.name}>
+                      {w.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Tier 2: Subcategory */}
+              <div className="space-y-1">
+                <label className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                  2. القسم الفرعي
+                </label>
+                <select
+                  value={form.craftSubcategory || ''}
+                  onChange={(e) => handleSubcategoryChange(e.target.value)}
+                  className={inputCls}
+                >
+                  {subcategories.map((sub) => (
+                    <option key={sub.id} value={sub.name}>
+                      {sub.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Tier 3: Item Type */}
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-1">
+                  <label className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                    3. تصنيف المنتج
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setCustomItemTypeMode((m) => !m)}
+                    className="text-[10px] font-semibold text-amber-700 dark:text-amber-400 hover:underline"
+                  >
+                    {customItemTypeMode ? 'اختر من القائمة' : '+ تصنيف مخصص'}
+                  </button>
+                </div>
+                {customItemTypeMode || itemTypes.length === 0 ? (
+                  <input
+                    type="text"
+                    required
+                    value={form.itemType || ''}
+                    onChange={(e) =>
+                      setForm({ ...form, itemType: e.target.value, category: e.target.value })
+                    }
+                    placeholder="اكتب نوع القطعة (مثال: مراجيح، رنر...)"
+                    className={inputCls}
+                  />
+                ) : (
+                  <select
+                    value={form.itemType || ''}
+                    onChange={(e) =>
+                      setForm({ ...form, itemType: e.target.value, category: e.target.value })
+                    }
+                    className={inputCls}
+                  >
+                    {itemTypes.map((tp) => (
+                      <option key={tp} value={tp}>
+                        {tp}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* 2. Product Name & Description */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
               <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">
-                اسم القطعة / الصنف
+                اسم المنتج / القطعة
               </label>
               <input
                 type="text"
@@ -104,13 +355,12 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
 
             <div className="space-y-1">
               <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">
-                التصنيف
+                وصف مختصر (يظهر في البطاقة)
               </label>
               <input
                 type="text"
-                required
-                value={form.category}
-                onChange={(e) => setForm({ ...form, category: e.target.value })}
+                value={form.subtitle}
+                onChange={(e) => setForm({ ...form, subtitle: e.target.value })}
                 className={inputCls}
               />
             </div>
@@ -118,131 +368,156 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
 
           <div className="space-y-1">
             <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">
-              وصف مختصر (يظهر في البطاقة)
-            </label>
-            <input
-              type="text"
-              value={form.subtitle}
-              onChange={(e) => setForm({ ...form, subtitle: e.target.value })}
-              className={inputCls}
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">
-              الوصف الكامل وتفاصيل الصنعة
+              الوصف الكامل وتفاصيل الصنعة والخامات
             </label>
             <textarea
-              rows={3}
+              rows={2}
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               className={inputCls}
             />
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">
-                السعر
-              </label>
-              <input
-                type="number"
-                required
-                min={0}
-                value={form.price}
-                onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
-                className={`${inputCls} tabular-nums`}
-              />
+          {/* 3. Multi-Size / Variable Pricing Matrix (1, 2, 10+ sizes or custom) */}
+          <div className="p-4 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50/70 dark:bg-stone-800/40 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-stone-900 dark:text-stone-100">
+                <Ruler className="w-4 h-4 text-amber-600" />
+                <span>المقاسات والأسعار المتعددة (أضف مقاساً أو 2 أو 10 أو حسب الاختيار)</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleAddVariantRow('مقاس حسب الاختيار')}
+                  className="px-2.5 py-1.5 text-[11px] font-semibold rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700"
+                >
+                  + حسب الاختيار
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleAddVariantRow()}
+                  className="px-2.5 py-1.5 text-[11px] font-semibold rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 inline-flex items-center gap-1"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>إضافة مقاس بسعر</span>
+                </button>
+              </div>
             </div>
 
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">
-                قبل الخصم
-              </label>
-              <input
-                type="number"
-                min={0}
-                value={form.compareAtPrice || ''}
-                placeholder="اختياري"
-                onChange={(e) =>
-                  setForm({
-                    ...form,
-                    compareAtPrice: e.target.value ? Number(e.target.value) : undefined,
-                  })
-                }
-                className={`${inputCls} tabular-nums`}
-              />
+            <div className="space-y-2">
+              {variantRows.map((row, idx) => (
+                <div
+                  key={row.id}
+                  className="grid grid-cols-12 gap-2 items-center bg-white dark:bg-stone-900 p-2 rounded-lg border border-stone-200 dark:border-stone-700"
+                >
+                  <div className="col-span-12 sm:col-span-5">
+                    <input
+                      type="text"
+                      required
+                      value={row.label}
+                      onChange={(e) =>
+                        handleUpdateVariantRow(row.id, { label: e.target.value })
+                      }
+                      placeholder={`مثال: مقاس ${idx + 1} (60×90 سم)`}
+                      className="w-full px-2.5 py-1.5 text-xs border border-stone-300 dark:border-stone-700 rounded bg-transparent"
+                    />
+                  </div>
+                  <div className="col-span-5 sm:col-span-3">
+                    <input
+                      type="number"
+                      required
+                      min={0}
+                      value={row.price}
+                      onChange={(e) =>
+                        handleUpdateVariantRow(row.id, { price: Number(e.target.value) })
+                      }
+                      placeholder="السعر"
+                      className="w-full px-2.5 py-1.5 text-xs border border-stone-300 dark:border-stone-700 rounded bg-transparent tabular-nums"
+                    />
+                  </div>
+                  <div className="col-span-5 sm:col-span-3">
+                    <input
+                      type="number"
+                      min={0}
+                      value={row.compareAtPrice || ''}
+                      onChange={(e) =>
+                        handleUpdateVariantRow(row.id, {
+                          compareAtPrice: e.target.value ? Number(e.target.value) : undefined,
+                        })
+                      }
+                      placeholder="قبل الخصم"
+                      className="w-full px-2.5 py-1.5 text-xs border border-stone-300 dark:border-stone-700 rounded bg-transparent tabular-nums"
+                    />
+                  </div>
+                  <div className="col-span-2 sm:col-span-1 flex justify-end">
+                    <button
+                      type="button"
+                      disabled={variantRows.length <= 1}
+                      onClick={() => handleRemoveVariantRow(row.id)}
+                      className="p-1.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 rounded disabled:opacity-30"
+                      title="حذف المقاس"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
 
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">
-                العملة
-              </label>
-              <input
-                type="text"
-                value={form.currency}
-                onChange={(e) => setForm({ ...form, currency: e.target.value })}
-                className={inputCls}
-              />
-            </div>
-
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">
-                المخزون
-              </label>
-              <input
-                type="number"
-                min={0}
-                value={form.stock}
-                onChange={(e) => setForm({ ...form, stock: Number(e.target.value) })}
-                className={`${inputCls} tabular-nums`}
-              />
+            <div className="grid grid-cols-3 gap-3 pt-2">
+              <div className="space-y-1">
+                <label className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                  العملة
+                </label>
+                <input
+                  type="text"
+                  value={form.currency}
+                  onChange={(e) => setForm({ ...form, currency: e.target.value })}
+                  className={inputCls}
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                  المخزون المتاح
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={form.stock}
+                  onChange={(e) => setForm({ ...form, stock: Number(e.target.value) })}
+                  className={`${inputCls} tabular-nums`}
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">
+                  تمييز العرض
+                </label>
+                <select
+                  value={form.badge || ''}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      badge: (e.target.value || undefined) as ProductBadge | undefined,
+                    })
+                  }
+                  className={inputCls}
+                >
+                  <option value="">عادي</option>
+                  <option value="bestseller">الأكثر مبيعاً</option>
+                  <option value="most-requested">الأكثر طلباً</option>
+                  <option value="offer">عرض خاص وخصم</option>
+                  <option value="limited">إصدار محدود</option>
+                  <option value="new">جديد الورشة</option>
+                </select>
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">
-                تمييز العرض
-              </label>
-              <select
-                value={form.badge || ''}
-                onChange={(e) =>
-                  setForm({
-                    ...form,
-                    badge: (e.target.value || undefined) as ProductBadge | undefined,
-                  })
-                }
-                className={inputCls}
-              >
-                <option value="">عادي (بدون تمييز)</option>
-                <option value="bestseller">الأكثر مبيعاً</option>
-                <option value="most-requested">الأكثر طلباً</option>
-                <option value="offer">عرض خاص وخصم</option>
-                <option value="limited">إصدار محدود</option>
-                <option value="new">جديد الورشة</option>
-              </select>
-            </div>
-
-            <div className="space-y-1">
-              <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">
-                الخيارات / المقاسات (بفاصلة)
-              </label>
-              <input
-                type="text"
-                value={variantsText}
-                onChange={(e) => setVariantsText(e.target.value)}
-                placeholder="مثال: صغير، وسط، كبير"
-                className={inputCls}
-              />
-            </div>
-          </div>
-
-          {/* Images Manager */}
+          {/* 4. Images Manager (Displayed FIRST on all themes!) */}
           <div className="space-y-2.5 pt-2 border-t border-stone-200 dark:border-stone-700">
             <div className="flex items-center justify-between gap-2">
               <label className="text-xs font-semibold text-stone-800 dark:text-stone-200">
-                صور المنتج
+                صور المنتج (تُعرض الصور دائماً أولاً لسرعة التحميل)
               </label>
               <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 rounded-lg cursor-pointer">
                 <Upload className="w-3.5 h-3.5" />
@@ -308,12 +583,12 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
             </div>
           </div>
 
-          {/* Smart Video & Interactive Link */}
+          {/* 5. Optional Smart Video & Interactive Link (Shown after images on click) */}
           <div className="space-y-3 pt-3 border-t border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/60 p-4 rounded-xl">
             <div className="space-y-1">
               <label className="text-xs font-semibold text-stone-800 dark:text-stone-200 flex items-center gap-1.5">
                 <Video className="w-4 h-4 text-amber-600" />
-                <span>رابط فيديو متكامل (يوتيوب، شورتس، تيك توك، فيسبوك، أو MP4)</span>
+                <span>رابط فيديو اختياري (يوتيوب، شورتس، تيك توك، فيسبوك — يفتح بعد الصور)</span>
               </label>
               <input
                 type="url"
@@ -336,7 +611,7 @@ export const ProductEditorModal: React.FC<ProductEditorModalProps> = ({
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-stone-800 dark:text-stone-200 flex items-center gap-1.5">
                   <Link2 className="w-3.5 h-3.5 text-amber-600" />
-                  <span>رابط تفاعلي يظهر مع الصور والفيديو</span>
+                  <span>رابط تفاعلي يظهر مع الصور</span>
                 </label>
                 <input
                   type="url"

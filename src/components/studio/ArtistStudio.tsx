@@ -17,6 +17,7 @@ import {
   Receipt,
   Redo2,
   Search,
+  Share2,
   Smartphone,
   Store,
   Sun,
@@ -69,6 +70,8 @@ interface ArtistStudioProps {
   onPreviewLiveStorefront: () => void;
   onNavigateMode?: (mode: AppWorkspaceMode) => void;
   onStartTour?: () => void;
+  onShareStore?: () => void;
+  onShareProduct?: (product: ProductItem) => void;
   savingState: 'saved' | 'saving';
 }
 
@@ -262,6 +265,8 @@ export const ArtistStudio: React.FC<ArtistStudioProps> = ({
   onPreviewLiveStorefront,
   onNavigateMode,
   onStartTour,
+  onShareStore,
+  onShareProduct,
   savingState,
 }) => {
   const [leftTab, setLeftTab] = useState<'blocks' | 'themes' | 'products' | 'offers'>('blocks');
@@ -924,10 +929,17 @@ export const ArtistStudio: React.FC<ArtistStudioProps> = ({
               description: 'أضف تفاصيل الخامات وطريقة الصنع اليدوي هنا.',
               price: 950,
               currency: 'ج.م',
-              category: store.specialty || 'أعمال يدوية',
+              category: 'خدادية (كوشن)',
+              workshopStyle: 'الحبال والنسيج اليدوي',
+              craftSubcategory: 'مكرمية',
+              itemType: 'خدادية (كوشن)',
               badge: 'new',
-              images: [GENERATED_ASSETS.ceramicVase],
-              variants: ['قياسي'],
+              images: [GENERATED_ASSETS.wovenTextile],
+              variants: ['45×45 سم', '60×60 سم'],
+              variantOptions: [
+                { id: 'v1', label: '45×45 سم', price: 950 },
+                { id: 'v2', label: '60×60 سم', price: 1250 },
+              ],
               stock: 5,
               ordersCount: 0,
             });
@@ -958,10 +970,23 @@ export const ArtistStudio: React.FC<ArtistStudioProps> = ({
                 <p className="text-xs font-bold text-stone-900 dark:text-stone-100 truncate">
                   {p.title}
                 </p>
-                <p className="text-[11px] text-stone-500 dark:text-stone-400 tabular-nums">
-                  {p.price.toLocaleString('ar-EG')} {p.currency} · {p.category}
+                <p className="text-[11px] text-stone-500 dark:text-stone-400 tabular-nums truncate">
+                  {p.price.toLocaleString('ar-EG')} {p.currency} · {p.itemType || p.category}
                 </p>
               </div>
+              {onShareProduct && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onShareProduct(p);
+                  }}
+                  className="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-700 text-stone-600 dark:text-stone-300 shrink-0"
+                  title="مشاركة رابط الصنف"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
           ))}
         </div>
@@ -1781,6 +1806,17 @@ export const ArtistStudio: React.FC<ArtistStudioProps> = ({
             <span>{exportCopied ? 'تم التصدير' : 'تصدير JSON'}</span>
           </button>
 
+          {onShareStore && (
+            <button
+              type="button"
+              onClick={onShareStore}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 hover:bg-stone-50 dark:hover:bg-stone-700 rounded-lg whitespace-nowrap shrink-0"
+            >
+              <Share2 className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">مشاركة رابط المتجر</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onPreviewLiveStorefront}
@@ -2062,6 +2098,7 @@ export const ArtistStudio: React.FC<ArtistStudioProps> = ({
         onClose={() => setEditingProduct(null)}
         onSave={handleSaveProduct}
         onDelete={handleDeleteProduct}
+        onShareProduct={onShareProduct}
       />
     </div>
   );

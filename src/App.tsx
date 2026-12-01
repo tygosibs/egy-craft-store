@@ -7,13 +7,16 @@ import {
   MarketplaceConfig,
   OrderRecord,
   ProductItem,
+  ThemePalette,
   ThemePreset,
+  ThemeShape,
 } from './types/platform';
 import {
   DEFAULT_MARKETPLACE_CONFIG,
   INITIAL_SEED_STORES,
   createDefaultWelcomePopup,
 } from './data/seedStores';
+import { getProductPricingForVariant } from './data/craftTaxonomy';
 import { StorefrontRenderer } from './components/storefront/StorefrontRenderer';
 import { CartDrawer, ProductDetailModal } from './components/storefront/StorefrontModals';
 import { ArtistStudio } from './components/studio/ArtistStudio';
@@ -22,6 +25,14 @@ import { MarketplaceDirectoryView } from './components/marketplace/MarketplaceDi
 import { WelcomeOfferModal } from './components/shared/WelcomeOfferModal';
 import { OnboardingTourModal } from './components/shared/OnboardingTourModal';
 import { PlatformGuidePanel } from './components/shared/PlatformGuidePanel';
+import { ShareSheetModal } from './components/shared/ShareSheetModal';
+import {
+  SharePayload,
+  buildMarketplaceSharePayload,
+  buildProductSharePayload,
+  buildStoreSharePayload,
+  syncDocumentSocialMeta,
+} from './utils/shareUtils';
 
 const STORAGE_KEY = 'herfa_studio_stores_v1';
 const MARKETPLACE_KEY = 'herfa_marketplace_config_v1';
@@ -77,8 +88,14 @@ export default function App() {
   const [activePromoCode, setActivePromoCode] = useState<string>('');
   const [cartOpen, setCartOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+  const [shareState, setShareState] = useState<{
+    payload: SharePayload;
+    palette?: ThemePalette;
+    shape?: ThemeShape;
+  } | null>(null);
   const [savingState, setSavingState] = useState<'saved' | 'saving'>('saved');
   const [notice, setNotice] = useState<string | null>(null);
+  const deepLinkAppliedRef = useRef(false);
 
   const saveTimerRef = useRef<number | null>(null);
   const marketSaveTimerRef = useRef<number | null>(null);
@@ -88,6 +105,38 @@ export default function App() {
     window.setTimeout(() => {
       setNotice((prev) => (prev === msg ? null : prev));
     }, 3400);
+  }, []);
+
+  const applyDeepLinkFromUrl = useCallback((loadedStores: ArtisanStore[]) => {
+    if (deepLinkAppliedRef.current || typeof window === 'undefined') return;
+    deepLinkAppliedRef.current = true;
+    const params = new URLSearchParams(window.location.search);
+    const viewParam = params.get('view');
+    const storeParam = params.get('store');
+    const productParam = params.get('product');
+
+    if (storeParam) {
+      const targetStore = loadedStores.find(
+        (s) => s.slug === storeParam || s.id === storeParam
+      );
+      if (targetStore) {
+        setActiveStoreId(targetStore.id);
+        setMode('storefront');
+        setTourOpen(false);
+        if (productParam) {
+          const targetProd = targetStore.products.find((p) => p.id === productParam);
+          if (targetProd) {
+            setSelectedProduct(targetProd);
+          }
+        }
+        return;
+      }
+    }
+
+    if (viewParam === 'marketplace') {
+      setMode('marketplace');
+      setTourOpen(false);
+    }
   }, []);
 
   // Load persisted stores & marketplace config from Express API (or localStorage fallback)
@@ -103,6 +152,7 @@ export default function App() {
               setStores(data.stores);
               setActiveStoreId(data.stores[0].id);
               localStorage.setItem(STORAGE_KEY, JSON.stringify(data.stores));
+              applyDeepLinkFromUrl(data.stores);
             }
             if (data.marketplace) {
               setMarketplace(data.marketplace);
@@ -129,32 +179,73 @@ export default function App() {
           const parsed = JSON.parse(cached) as ArtisanStore[];
           if (Array.isArray(parsed) && parsed.length > 0) {
             const curatedIds = new Set(INITIAL_SEED_STORES.map((s) => s.id));
-            const cleaned = parsed.filter(
-              (st) =>
-                curatedIds.has(st.id) ||
-                (st.orders && st.orders.length > 0) ||
-                /^store-\d+$/.test(st.id)
-            );
+            const cleaned = parsed
+              .filter(
+                (st) =>
+                  curatedIds.has(st.id) ||
+                  (st.orders && st.orders.length > 0) ||
+                  /^store-\d+$/.test(st.id)
+              )
+              .map((st) => {
+                const seedMatch = INITIAL_SEED_STORES.find((s) => s.id === st.id);
+                if (!seedMatch) return st;
+                return {
+                  ...st,
+                  products: st.products.map((p, idx) => {
+                    const seedProd = seedMatch.products[idx];
+                    if (p.workshopStyle && p.variantOptions?.length) return p;
+                    return {
+                      ...p,
+                      workshopStyle: p.workshopStyle || seedProd?.workshopStyle,
+                      craftSubcategory: p.craftSubcategory || seedProd?.craftSubcategory,
+                      itemType: p.itemType || seedProd?.itemType,
+                      variantOptions: p.variantOptions || seedProd?.variantOptions,
+                    };
+                  }),
+                };
+              });
             const existingIds = new Set(cleaned.map((s) => s.id));
             const missingSeeds = INITIAL_SEED_STORES.filter((s) => !existingIds.has(s.id));
             const merged = [...cleaned, ...missingSeeds];
             setStores(merged);
             setActiveStoreId(merged[0].id);
+            applyDeepLinkFromUrl(merged);
+            return;
           }
         }
       } catch {
         // Keep seed stores
       }
+      applyDeepLinkFromUrl(INITIAL_SEED_STORES);
     })();
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [applyDeepLinkFromUrl]);
 
   const activeStore = useMemo(
     () => stores.find((s) => s.id === activeStoreId) || stores[0],
     [stores, activeStoreId]
   );
+
+  // Sync page <title> & OpenGraph tags dynamically with active product / store / marketplace
+  useEffect(() => {
+    if (selectedProduct) {
+      syncDocumentSocialMeta(buildProductSharePayload(activeStore, selectedProduct));
+    } else if (mode === 'marketplace') {
+      const totalProds = stores.reduce((acc, s) => acc + (s.products?.length || 0), 0);
+      syncDocumentSocialMeta(
+        buildMarketplaceSharePayload(
+          marketplace,
+          stores.length,
+          totalProds,
+          stores[0]?.products[0]?.images[0]
+        )
+      );
+    } else if (mode === 'storefront') {
+      syncDocumentSocialMeta(buildStoreSharePayload(activeStore));
+    }
+  }, [selectedProduct, mode, activeStore, marketplace, stores]);
 
   const persistMarketplaceToServer = useCallback((nextMarket: MarketplaceConfig) => {
     if (marketSaveTimerRef.current) window.clearTimeout(marketSaveTimerRef.current);
@@ -336,13 +427,22 @@ export default function App() {
     showNotice(`تم إنشاء متجر "${newStore.brandName}" بنجاح — يمكنك تخصيصه الآن`);
   };
 
-  const handleAddToCart = (product: ProductItem, variant?: string, qty = 1) => {
+  const handleAddToCart = (
+    product: ProductItem,
+    variant?: string,
+    qty = 1,
+    unitPrice?: number
+  ) => {
+    const resolvedPrice =
+      unitPrice ?? getProductPricingForVariant(product, variant).price;
     setCart((prev) => {
       const idx = prev.findIndex((c) => c.product.id === product.id && c.variant === variant);
       if (idx > -1) {
-        return prev.map((c, i) => (i === idx ? { ...c, quantity: c.quantity + qty } : c));
+        return prev.map((c, i) =>
+          i === idx ? { ...c, quantity: c.quantity + qty, unitPrice: resolvedPrice } : c
+        );
       }
-      return [...prev, { product, quantity: qty, variant }];
+      return [...prev, { product, quantity: qty, variant, unitPrice: resolvedPrice }];
     });
     showNotice(`تمت إضافة "${product.title}" إلى السلة`);
   };
@@ -637,6 +737,20 @@ export default function App() {
             }}
             onNavigateMode={(nextMode) => setMode(nextMode)}
             onStartTour={() => setTourOpen(true)}
+            onShareStore={() =>
+              setShareState({
+                payload: buildStoreSharePayload(activeStore),
+                palette: activeStore.palette,
+                shape: activeStore.shape,
+              })
+            }
+            onShareProduct={(prod) =>
+              setShareState({
+                payload: buildProductSharePayload(activeStore, prod),
+                palette: activeStore.palette,
+                shape: activeStore.shape,
+              })
+            }
             savingState={savingState}
           />
         )}
@@ -645,7 +759,7 @@ export default function App() {
           <StorefrontRenderer
             store={activeStore}
             onSelectProduct={(p) => setSelectedProduct(p)}
-            onAddToCart={(p, v) => handleAddToCart(p, v, 1)}
+            onAddToCart={(p, v, price) => handleAddToCart(p, v, 1, price)}
             onUpdateCartQty={handleUpdateCartQty}
             cartQuantities={cartQuantities}
             onApplyPromoCode={(code) => {
@@ -653,6 +767,20 @@ export default function App() {
               setCartOpen(true);
               showNotice(`تم تفعيل كود الخصم ${code}`);
             }}
+            onShareProduct={(prod) =>
+              setShareState({
+                payload: buildProductSharePayload(activeStore, prod),
+                palette: activeStore.palette,
+                shape: activeStore.shape,
+              })
+            }
+            onShareStore={() =>
+              setShareState({
+                payload: buildStoreSharePayload(activeStore),
+                palette: activeStore.palette,
+                shape: activeStore.shape,
+              })
+            }
             cartCount={cartCount}
             onOpenCart={() => setCartOpen(true)}
           />
@@ -695,11 +823,11 @@ export default function App() {
             onCreateStore={handleCreateStore}
             onToggleStoreFeatured={handleToggleStoreFeatured}
             onSwitchStoreTheme={handleSwitchStoreTheme}
-            onAddProductFromMarketplace={(storeId, prod, variant) => {
+            onAddProductFromMarketplace={(storeId, prod, variant, unitPrice) => {
               if (storeId !== activeStoreId) {
                 setActiveStoreId(storeId);
               }
-              handleAddToCart(prod, variant, 1);
+              handleAddToCart(prod, variant, 1, unitPrice);
             }}
             onSelectProductFromMarketplace={(storeId, prod) => {
               if (storeId !== activeStoreId) {
@@ -716,6 +844,36 @@ export default function App() {
               setCartOpen(true);
               showNotice(`تم تفعيل كود الخصم ${code}`);
             }}
+            onShareMarketplace={() => {
+              const totalProds = stores.reduce(
+                (acc, s) => acc + (s.products?.length || 0),
+                0
+              );
+              setShareState({
+                payload: buildMarketplaceSharePayload(
+                  marketplace,
+                  stores.length,
+                  totalProds,
+                  stores[0]?.products[0]?.images[0]
+                ),
+                palette: marketplace.palette,
+                shape: marketplace.shape,
+              });
+            }}
+            onShareStore={(st) =>
+              setShareState({
+                payload: buildStoreSharePayload(st),
+                palette: st.palette,
+                shape: st.shape,
+              })
+            }
+            onShareProduct={(st, prod) =>
+              setShareState({
+                payload: buildProductSharePayload(st, prod),
+                palette: st.palette,
+                shape: st.shape,
+              })
+            }
             registerModalOpen={registerModalOpen}
             onSetRegisterModalOpen={setRegisterModalOpen}
           />
@@ -798,6 +956,20 @@ export default function App() {
         store={activeStore}
         onClose={() => setSelectedProduct(null)}
         onAddToCart={handleAddToCart}
+        onShareProduct={(prod, st) =>
+          setShareState({
+            payload: buildProductSharePayload(st, prod),
+            palette: st.palette,
+            shape: st.shape,
+          })
+        }
+      />
+
+      <ShareSheetModal
+        payload={shareState?.payload || null}
+        palette={shareState?.palette}
+        shape={shareState?.shape}
+        onClose={() => setShareState(null)}
       />
 
       <CartDrawer

@@ -60,6 +60,15 @@ export interface ProductMediaItem {
 
 export type ProductBadge = 'bestseller' | 'most-requested' | 'offer' | 'limited' | 'new';
 
+export interface ProductVariantOption {
+  id: string;
+  label: string;
+  dimensions?: string;
+  price: number;
+  compareAtPrice?: number;
+  stock?: number;
+}
+
 export interface ProductItem {
   id: string;
   title: string;
@@ -69,6 +78,9 @@ export interface ProductItem {
   compareAtPrice?: number;
   currency: string;
   category: string;
+  workshopStyle?: string;
+  craftSubcategory?: string;
+  itemType?: string;
   badge?: ProductBadge;
   images: string[];
   media?: ProductMediaItem[];
@@ -76,6 +88,7 @@ export interface ProductItem {
   interactiveLink?: string;
   interactiveLabel?: string;
   variants?: string[];
+  variantOptions?: ProductVariantOption[];
   stock: number;
   ordersCount: number;
   craftNotes?: string;
@@ -226,6 +239,7 @@ export interface CartEntry {
   product: ProductItem;
   quantity: number;
   variant?: string;
+  unitPrice?: number;
 }
 
 export type AppWorkspaceMode = 'storefront' | 'studio' | 'themes' | 'marketplace';

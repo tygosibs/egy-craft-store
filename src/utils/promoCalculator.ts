@@ -58,7 +58,10 @@ export function calculateCartWithPromo(
   baseShippingFee = 65,
   freeShippingThreshold = 2500
 ): CartCalculationResult {
-  const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const subtotal = cart.reduce(
+    (sum, item) => sum + (item.unitPrice ?? item.product.price) * item.quantity,
+    0
+  );
   const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   let shippingFee = subtotal >= freeShippingThreshold || subtotal === 0 ? 0 : baseShippingFee;
@@ -90,8 +93,9 @@ export function calculateCartWithPromo(
         // Expand unit prices sorted ascending so cheapest eligible units become free gifts
         const unitPrices: number[] = [];
         for (const entry of cart) {
+          const itemPrice = entry.unitPrice ?? entry.product.price;
           for (let q = 0; q < entry.quantity; q++) {
-            unitPrices.push(entry.product.price);
+            unitPrices.push(itemPrice);
           }
         }
         unitPrices.sort((a, b) => a - b);

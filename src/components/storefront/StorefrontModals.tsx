@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { X, Plus, Minus, CheckCircle2, Trash2, Tag, Gift, Truck } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { X, Plus, Minus, CheckCircle2, Trash2, Tag, Gift, Truck, Share2 } from 'lucide-react';
 import {
   ArtisanStore,
   CartEntry,
@@ -12,12 +12,23 @@ import {
   DEFAULT_STORE_OFFERS,
   calculateCartWithPromo,
 } from '../../utils/promoCalculator';
+import {
+  getProductPricingForVariant,
+  getProductTaxonomyBreadcrumbs,
+  getProductVariantLabels,
+} from '../../data/craftTaxonomy';
 
 interface ProductDetailModalProps {
   product: ProductItem | null;
   store: ArtisanStore;
   onClose: () => void;
-  onAddToCart: (product: ProductItem, variant?: string, quantity?: number) => void;
+  onAddToCart: (
+    product: ProductItem,
+    variant?: string,
+    quantity?: number,
+    unitPrice?: number
+  ) => void;
+  onShareProduct?: (product: ProductItem, store: ArtisanStore) => void;
 }
 
 export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
@@ -25,15 +36,25 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   store,
   onClose,
   onAddToCart,
+  onShareProduct,
 }) => {
-  const [selectedVariant, setSelectedVariant] = useState<string | undefined>(
-    product?.variants?.[0]
+  const variantLabels = useMemo(
+    () => (product ? getProductVariantLabels(product) : []),
+    [product]
   );
+  const [selectedVariant, setSelectedVariant] = useState<string | undefined>(variantLabels[0]);
   const [qty, setQty] = useState(1);
+
+  useEffect(() => {
+    setSelectedVariant(variantLabels[0]);
+    setQty(1);
+  }, [product?.id, variantLabels]);
 
   if (!product) return null;
 
   const { palette, typography, shape } = store;
+  const pricing = getProductPricingForVariant(product, selectedVariant);
+  const breadcrumbs = getProductTaxonomyBreadcrumbs(product);
 
   return (
     <div
@@ -69,19 +90,32 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         >
           <div className="space-y-4">
             <div className="flex items-start justify-between gap-3">
-              <div className="text-xs flex items-center gap-2" style={{ color: palette.mutedText }}>
-                <span>{product.category}</span>
+              <div className="text-xs flex flex-wrap items-center gap-1.5" style={{ color: palette.mutedText }}>
+                <span>{breadcrumbs.join(' ← ') || product.category}</span>
                 <span aria-hidden="true">·</span>
                 <span className="tabular-nums">متوفر: {product.stock}</span>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="p-2 rounded-md hover:bg-black/10 transition-colors"
-                aria-label="إغلاق"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-1 shrink-0">
+                {onShareProduct && (
+                  <button
+                    type="button"
+                    onClick={() => onShareProduct(product, store)}
+                    className="p-2 rounded-md hover:bg-black/10 transition-colors"
+                    aria-label="مشاركة رابط الصنف"
+                    title="مشاركة رابط الصنف بالصورة"
+                  >
+                    <Share2 className="w-4 h-4" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="p-2 rounded-md hover:bg-black/10 transition-colors"
+                  aria-label="إغلاق"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             <h2
@@ -93,11 +127,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
             <div className="flex items-baseline gap-3 tabular-nums">
               <span className="text-2xl font-bold" style={{ color: palette.accent }}>
-                {product.price.toLocaleString('ar-EG')} {product.currency}
+                {pricing.price.toLocaleString('ar-EG')} {product.currency}
               </span>
-              {product.compareAtPrice && product.compareAtPrice > product.price && (
+              {pricing.compareAtPrice && pricing.compareAtPrice > pricing.price && (
                 <span className="text-sm line-through opacity-60">
-                  {product.compareAtPrice.toLocaleString('ar-EG')} {product.currency}
+                  {pricing.compareAtPrice.toLocaleString('ar-EG')} {product.currency}
                 </span>
               )}
             </div>
@@ -119,18 +153,19 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               />
             )}
 
-            {product.variants && product.variants.length > 0 && (
+            {variantLabels.length > 0 && (
               <div className="space-y-2 pt-2">
-                <span className="text-xs font-semibold block">الخيارات المتاحة</span>
+                <span className="text-xs font-semibold block">اختر المقاس / الخيار</span>
                 <div className="flex flex-wrap gap-2">
-                  {product.variants.map((v) => {
-                    const active = (selectedVariant || product.variants?.[0]) === v;
+                  {variantLabels.map((v) => {
+                    const active = (selectedVariant || variantLabels[0]) === v;
+                    const vPricing = getProductPricingForVariant(product, v);
                     return (
                       <button
                         key={v}
                         type="button"
                         onClick={() => setSelectedVariant(v)}
-                        className="px-3 py-1.5 text-xs font-medium transition-colors"
+                        className="px-3 py-1.5 text-xs font-medium transition-colors flex items-center gap-1.5"
                         style={{
                           backgroundColor: active ? palette.accent : palette.surfaceAlt,
                           color: active ? palette.accentText : palette.text,
@@ -138,11 +173,21 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                           border: `1px solid ${active ? palette.accent : palette.border}`,
                         }}
                       >
-                        {v}
+                        <span>{v}</span>
+                        {product.variantOptions && product.variantOptions.length > 1 && (
+                          <span className="text-[10px] opacity-85 tabular-nums">
+                            ({vPricing.price.toLocaleString('ar-EG')} {product.currency})
+                          </span>
+                        )}
                       </button>
                     );
                   })}
                 </div>
+                {pricing.activeOption?.dimensions && (
+                  <p className="text-[11px]" style={{ color: palette.mutedText }}>
+                    الأبعاد: {pricing.activeOption.dimensions}
+                  </p>
+                )}
               </div>
             )}
           </div>
@@ -176,7 +221,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  onAddToCart(product, selectedVariant || product.variants?.[0], qty);
+                  onAddToCart(
+                    product,
+                    selectedVariant || variantLabels[0],
+                    qty,
+                    pricing.price
+                  );
                   onClose();
                 }}
                 className="flex-1 py-3 px-5 text-sm font-semibold transition-opacity hover:opacity-90"
@@ -186,7 +236,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   borderRadius: `${shape.buttonRadius}px`,
                 }}
               >
-                إضافة إلى السلة · {(product.price * qty).toLocaleString('ar-EG')} {product.currency}
+                إضافة إلى السلة · {(pricing.price * qty).toLocaleString('ar-EG')}{' '}
+                {product.currency}
               </button>
             </div>
           </div>
@@ -281,7 +332,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         items: cart.map((c) => ({
           productId: c.product.id,
           title: c.product.title,
-          price: c.product.price,
+          price: c.unitPrice ?? c.product.price,
           quantity: c.quantity,
           variant: c.variant,
           image: c.product.images[0],
@@ -315,7 +366,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         items: cart.map((c) => ({
           productId: c.product.id,
           title: c.product.title,
-          price: c.product.price,
+          price: c.unitPrice ?? c.product.price,
           quantity: c.quantity,
           variant: c.variant,
         })),
@@ -454,7 +505,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         </p>
                       )}
                       <p className="text-xs font-bold tabular-nums mt-1">
-                        {(entry.product.price * entry.quantity).toLocaleString('ar-EG')}{' '}
+                        {((entry.unitPrice ?? entry.product.price) * entry.quantity).toLocaleString(
+                          'ar-EG'
+                        )}{' '}
                         {entry.product.currency}
                       </p>
                     </div>

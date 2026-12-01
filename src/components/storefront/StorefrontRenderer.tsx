@@ -17,6 +17,7 @@ import {
   Plus,
   Minus,
   Tag,
+  Share2,
 } from 'lucide-react';
 import {
   ArtisanStore,
@@ -27,6 +28,11 @@ import {
 import { SmartMediaViewer } from '../shared/SmartMediaViewer';
 import { InlineVideoDropdown } from '../shared/InlineVideoDropdown';
 import { DEFAULT_STORE_OFFERS } from '../../utils/promoCalculator';
+import {
+  getProductPricingForVariant,
+  getProductTaxonomyBreadcrumbs,
+  getProductVariantLabels,
+} from '../../data/craftTaxonomy';
 import {
   AnimatedMetric,
   CraftMarquee,
@@ -45,10 +51,12 @@ interface StorefrontRendererProps {
   onDropNewBlock?: (blockType: SectionType, targetIndex: number) => void;
   onSelectProduct?: (product: ProductItem) => void;
   onEditProduct?: (product: ProductItem) => void;
-  onAddToCart?: (product: ProductItem, variant?: string) => void;
+  onAddToCart?: (product: ProductItem, variant?: string, unitPrice?: number) => void;
   onUpdateCartQty?: (productId: string, variant: string | undefined, delta: number) => void;
   cartQuantities?: Record<string, number>;
   onApplyPromoCode?: (code: string) => void;
+  onShareProduct?: (product: ProductItem) => void;
+  onShareStore?: () => void;
   cartCount?: number;
   onOpenCart?: () => void;
   previewViewport?: 'desktop' | 'tablet' | 'mobile';
@@ -78,6 +86,8 @@ export const StorefrontRenderer: React.FC<StorefrontRendererProps> = ({
   onUpdateCartQty,
   cartQuantities = {},
   onApplyPromoCode,
+  onShareProduct,
+  onShareStore,
   cartCount = 0,
   onOpenCart,
   previewViewport = 'desktop',
@@ -89,6 +99,7 @@ export const StorefrontRenderer: React.FC<StorefrontRendererProps> = ({
   ).filter((o) => o.active);
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedWorkshop, setSelectedWorkshop] = useState('الكل');
   const [selectedCategory, setSelectedCategory] = useState('الكل');
   const [sortBy, setSortBy] = useState<'popular' | 'price-asc' | 'price-desc' | 'newest'>('popular');
   const [cardVariants, setCardVariants] = useState<Record<string, string>>({});
@@ -100,28 +111,47 @@ export const StorefrontRenderer: React.FC<StorefrontRendererProps> = ({
   const isMobilePreview = previewViewport === 'mobile';
   const isTabletPreview = previewViewport === 'tablet';
 
-  const categories = useMemo(() => {
-    const cats = Array.from(new Set(products.map((p) => p.category).filter(Boolean)));
-    return ['الكل', ...cats];
+  const workshops = useMemo(() => {
+    const ws = Array.from(new Set(products.map((p) => p.workshopStyle).filter(Boolean) as string[]));
+    return ['الكل', ...ws];
   }, [products]);
+
+  const categories = useMemo(() => {
+    const scoped =
+      selectedWorkshop === 'الكل'
+        ? products
+        : products.filter((p) => p.workshopStyle === selectedWorkshop);
+    const cats = Array.from(
+      new Set(scoped.map((p) => p.itemType || p.category).filter(Boolean))
+    );
+    return ['الكل', ...cats];
+  }, [products, selectedWorkshop]);
 
   const filteredCatalog = useMemo(() => {
     const base = products.filter((p) => {
-      const catOk = selectedCategory === 'الكل' || p.category === selectedCategory;
+      const wsOk = selectedWorkshop === 'الكل' || p.workshopStyle === selectedWorkshop;
+      const catOk =
+        selectedCategory === 'الكل' ||
+        p.category === selectedCategory ||
+        p.itemType === selectedCategory ||
+        p.craftSubcategory === selectedCategory;
       const q = searchQuery.trim().toLowerCase();
       const searchOk =
         !q ||
         p.title.toLowerCase().includes(q) ||
         p.subtitle.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q);
-      return catOk && searchOk;
+        p.category.toLowerCase().includes(q) ||
+        (p.workshopStyle || '').toLowerCase().includes(q) ||
+        (p.craftSubcategory || '').toLowerCase().includes(q) ||
+        (p.itemType || '').toLowerCase().includes(q);
+      return wsOk && catOk && searchOk;
     });
 
     if (sortBy === 'price-asc') return [...base].sort((a, b) => a.price - b.price);
     if (sortBy === 'price-desc') return [...base].sort((a, b) => b.price - a.price);
     if (sortBy === 'popular') return [...base].sort((a, b) => b.ordersCount - a.ordersCount);
     return base;
-  }, [products, selectedCategory, searchQuery, sortBy]);
+  }, [products, selectedWorkshop, selectedCategory, searchQuery, sortBy]);
 
   const bestsellers = useMemo(() => {
     const tagged = products.filter((p) => p.badge === 'bestseller');
@@ -194,11 +224,6 @@ export const StorefrontRenderer: React.FC<StorefrontRendererProps> = ({
     index: number,
     variantArch = architecture
   ) => {
-    const discountPct =
-      product.compareAtPrice && product.compareAtPrice > product.price
-        ? Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)
-        : 0;
-
     const isBentoFeature =
       variantArch === 'bento-showcase' && index === 0 && !isMobilePreview && !isTabletPreview;
     const isMasonry = variantArch === 'gallery-masonry';
@@ -209,7 +234,15 @@ export const StorefrontRenderer: React.FC<StorefrontRendererProps> = ({
       : aspectClassMap[shape.imageAspect] || 'aspect-[4/3]';
 
     const wished = Boolean(wishlist[product.id]);
-    const activeVariant = cardVariants[product.id] || product.variants?.[0];
+    const variantLabels = getProductVariantLabels(product);
+    const activeVariant = cardVariants[product.id] || variantLabels[0];
+    const pricing = getProductPricingForVariant(product, activeVariant);
+    const breadcrumbs = getProductTaxonomyBreadcrumbs(product);
+
+    const discountPct =
+      pricing.compareAtPrice && pricing.compareAtPrice > pricing.price
+        ? Math.round(((pricing.compareAtPrice - pricing.price) / pricing.compareAtPrice) * 100)
+        : 0;
 
     return (
       <StaggeredReveal
@@ -221,226 +254,258 @@ export const StorefrontRenderer: React.FC<StorefrontRendererProps> = ({
       >
         <article
           className="group h-full flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
-        style={{
-          backgroundColor:
-            variantArch === 'editorial-split' || shape.cardStyle === 'editorial'
-              ? 'transparent'
-              : palette.surface,
-          border: cardBorder,
-          borderRadius: `${shape.cardRadius}px`,
-          boxShadow: cardShadow,
-          padding: shape.cardStyle === 'editorial' ? '0px' : '14px',
-        }}
-      >
-        <div>
-          <div className="relative">
-            {variantArch === 'museum-strip' && (
-              <span
-                className="block text-[11px] font-mono tabular-nums mb-2 opacity-65"
-                style={{ color: palette.mutedText }}
-              >
-                {String(index + 1).padStart(2, '0')} / {product.category}
-              </span>
-            )}
-            <SmartMediaViewer
-              images={product.images}
-              videoUrl={product.videoUrl}
-              interactiveLink={product.interactiveLink}
-              interactiveLabel={product.interactiveLabel}
-              title={product.title}
-              palette={palette}
-              borderRadius={Math.max(2, shape.cardRadius - 4)}
-              aspectOverride={isBentoFeature ? 'aspect-video' : masonryAspect}
-              compactCardMode
-              onImageClick={() => onSelectProduct?.(product)}
-            />
-
-            {/* Clean Wishlist Button */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setWishlist((prev) => ({ ...prev, [product.id]: !prev[product.id] }));
-              }}
-              aria-label="إضافة للمفضلة"
-              className="absolute top-2.5 left-2.5 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-transform hover:scale-105"
-              style={{
-                backgroundColor: wished ? palette.accent : 'rgba(20, 20, 20, 0.55)',
-                color: wished ? palette.accentText : '#FFFFFF',
-              }}
-            >
-              <Heart className={`w-4 h-4 ${wished ? 'fill-current' : ''}`} />
-            </button>
-          </div>
-
-          <div className="mt-3.5 space-y-1.5">
-            <div
-              className="flex items-center justify-between gap-2 text-xs"
-              style={{ color: palette.mutedText }}
-            >
-              <div className="flex items-center gap-1.5 truncate">
-                <span>{product.category}</span>
-                {product.badge && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span style={{ color: palette.accent }} className="font-semibold">
-                      {BADGE_LABEL[product.badge]}
-                    </span>
-                  </>
-                )}
-              </div>
-              {discountPct > 0 ? (
-                <span className="tabular-nums font-semibold shrink-0" style={{ color: palette.accent }}>
-                  خصم {discountPct}%
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 tabular-nums text-[11px] shrink-0">
-                  <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                  <span>4.9</span>
+          style={{
+            backgroundColor:
+              variantArch === 'editorial-split' || shape.cardStyle === 'editorial'
+                ? 'transparent'
+                : palette.surface,
+            border: cardBorder,
+            borderRadius: `${shape.cardRadius}px`,
+            boxShadow: cardShadow,
+            padding: shape.cardStyle === 'editorial' ? '0px' : '14px',
+          }}
+        >
+          <div>
+            <div className="relative">
+              {variantArch === 'museum-strip' && (
+                <span
+                  className="block text-[11px] font-mono tabular-nums mb-2 opacity-65"
+                  style={{ color: palette.mutedText }}
+                >
+                  {String(index + 1).padStart(2, '0')} / {product.category}
                 </span>
               )}
-            </div>
+              <SmartMediaViewer
+                images={product.images}
+                videoUrl={product.videoUrl}
+                interactiveLink={product.interactiveLink}
+                interactiveLabel={product.interactiveLabel}
+                title={product.title}
+                palette={palette}
+                borderRadius={Math.max(2, shape.cardRadius - 4)}
+                aspectOverride={isBentoFeature ? 'aspect-video' : masonryAspect}
+                compactCardMode
+                onImageClick={() => onSelectProduct?.(product)}
+              />
 
-            <div className="flex items-start justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => onSelectProduct?.(product)}
-                className="text-right font-semibold text-base leading-snug hover:underline min-w-0"
-                style={{
-                  color: palette.text,
-                  fontFamily: `'${typography.displayFont}', 'Cairo', sans-serif`,
-                }}
-              >
-                {product.title}
-              </button>
-              {editMode && onEditProduct && (
+              {/* Wishlist & Share Quick Actions on Media Corner */}
+              <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                {onShareProduct && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onShareProduct(product);
+                    }}
+                    aria-label="مشاركة رابط الصنف"
+                    title="مشاركة رابط الصنف"
+                    className="w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-transform hover:scale-105"
+                    style={{
+                      backgroundColor: 'rgba(20, 20, 20, 0.58)',
+                      color: '#FFFFFF',
+                    }}
+                  >
+                    <Share2 className="w-4 h-4" />
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    onEditProduct(product);
+                    setWishlist((prev) => ({ ...prev, [product.id]: !prev[product.id] }));
                   }}
-                  className="shrink-0 p-2 rounded border border-amber-400/50 bg-amber-50 text-amber-800 hover:bg-amber-100"
-                  title="تعديل الصنف"
+                  aria-label="إضافة للمفضلة"
+                  className="w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-transform hover:scale-105"
+                  style={{
+                    backgroundColor: wished ? palette.accent : 'rgba(20, 20, 20, 0.58)',
+                    color: wished ? palette.accentText : '#FFFFFF',
+                  }}
                 >
-                  <Pencil className="w-3.5 h-3.5" />
+                  <Heart className={`w-4 h-4 ${wished ? 'fill-current' : ''}`} />
                 </button>
+              </div>
+            </div>
+
+            <div className="mt-3.5 space-y-1.5">
+              <div
+                className="flex items-center justify-between gap-2 text-xs"
+                style={{ color: palette.mutedText }}
+              >
+                <div className="flex items-center gap-1.5 truncate min-w-0">
+                  <span className="truncate">{breadcrumbs.slice(-2).join(' · ') || product.category}</span>
+                  {product.badge && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span style={{ color: palette.accent }} className="font-semibold shrink-0">
+                        {BADGE_LABEL[product.badge]}
+                      </span>
+                    </>
+                  )}
+                </div>
+                {discountPct > 0 ? (
+                  <span className="tabular-nums font-semibold shrink-0" style={{ color: palette.accent }}>
+                    خصم {discountPct}%
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 tabular-nums text-[11px] shrink-0">
+                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                    <span>4.9</span>
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-start justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => onSelectProduct?.(product)}
+                  className="text-right font-semibold text-base leading-snug hover:underline min-w-0"
+                  style={{
+                    color: palette.text,
+                    fontFamily: `'${typography.displayFont}', 'Cairo', sans-serif`,
+                  }}
+                >
+                  {product.title}
+                </button>
+                {editMode && onEditProduct && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onEditProduct(product);
+                    }}
+                    className="shrink-0 p-2 rounded border border-amber-400/50 bg-amber-50 text-amber-800 hover:bg-amber-100"
+                    title="تعديل الصنف"
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <p className="text-xs line-clamp-2 leading-relaxed" style={{ color: palette.mutedText }}>
+                {product.subtitle}
+              </p>
+
+              {/* Multi-Size / Variant Selector (updates price live on selection) */}
+              {variantLabels.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
+                  {variantLabels.slice(0, 4).map((v) => {
+                    const selected = activeVariant === v;
+                    const optPrice = getProductPricingForVariant(product, v).price;
+                    return (
+                      <button
+                        key={v}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setCardVariants((prev) => ({ ...prev, [product.id]: v }));
+                        }}
+                        className="px-2 py-0.5 text-[11px] font-medium transition-colors whitespace-nowrap"
+                        style={{
+                          backgroundColor: selected ? palette.accent : palette.surfaceAlt,
+                          color: selected ? palette.accentText : palette.mutedText,
+                          borderRadius: `${Math.min(shape.buttonRadius, 6)}px`,
+                          border: `1px solid ${selected ? palette.accent : palette.border}`,
+                        }}
+                        title={`${v} — ${optPrice.toLocaleString('ar-EG')} ${product.currency}`}
+                      >
+                        {v}
+                      </button>
+                    );
+                  })}
+                  {variantLabels.length > 4 && (
+                    <button
+                      type="button"
+                      onClick={() => onSelectProduct?.(product)}
+                      className="text-[10px] font-semibold underline"
+                      style={{ color: palette.accent }}
+                    >
+                      +{variantLabels.length - 4} مقاسات
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div
+            className="mt-4 pt-3 flex flex-wrap items-center justify-between gap-2.5"
+            style={{ borderTop: `1px solid ${palette.border}` }}
+          >
+            <div className="flex items-baseline gap-2 tabular-nums">
+              <span className="text-base font-bold" style={{ color: palette.text }}>
+                {pricing.price.toLocaleString('ar-EG')} {product.currency}
+              </span>
+              {pricing.compareAtPrice && pricing.compareAtPrice > pricing.price && (
+                <span
+                  className="text-xs line-through opacity-65"
+                  style={{ color: palette.mutedText }}
+                >
+                  {pricing.compareAtPrice.toLocaleString('ar-EG')}
+                </span>
               )}
             </div>
 
-            <p className="text-xs line-clamp-2 leading-relaxed" style={{ color: palette.mutedText }}>
-              {product.subtitle}
-            </p>
-
-            {/* StackZero / Medusa Quick Variant Selector directly on card */}
-            {product.variants && product.variants.length > 1 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
-                {product.variants.slice(0, 3).map((v) => {
-                  const selected = activeVariant === v;
-                  return (
-                    <button
-                      key={v}
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setCardVariants((prev) => ({ ...prev, [product.id]: v }));
-                      }}
-                      className="px-2 py-0.5 text-[11px] font-medium transition-colors whitespace-nowrap"
-                      style={{
-                        backgroundColor: selected ? palette.accent : palette.surfaceAlt,
-                        color: selected ? palette.accentText : palette.mutedText,
-                        borderRadius: `${Math.min(shape.buttonRadius, 6)}px`,
-                        border: `1px solid ${selected ? palette.accent : palette.border}`,
-                      }}
-                    >
-                      {v}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div
-          className="mt-4 pt-3 flex flex-wrap items-center justify-between gap-2.5"
-          style={{ borderTop: `1px solid ${palette.border}` }}
-        >
-          <div className="flex items-baseline gap-2 tabular-nums">
-            <span className="text-base font-bold" style={{ color: palette.text }}>
-              {product.price.toLocaleString('ar-EG')} {product.currency}
-            </span>
-            {product.compareAtPrice && product.compareAtPrice > product.price && (
-              <span
-                className="text-xs line-through opacity-65"
-                style={{ color: palette.mutedText }}
-              >
-                {product.compareAtPrice.toLocaleString('ar-EG')}
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onSelectProduct?.(product)}
-              className="px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[38px]"
-              style={{
-                color: palette.text,
-                border: `1px solid ${palette.border}`,
-                borderRadius: `${shape.buttonRadius}px`,
-              }}
-            >
-              التفاصيل
-            </button>
-
-            {(cartQuantities[`${product.id}::${activeVariant || ''}`] || 0) > 0 &&
-            onUpdateCartQty ? (
-              <div
-                className="flex items-center gap-1 px-1.5 py-1 min-h-[38px]"
-                style={{
-                  backgroundColor: palette.accent,
-                  color: palette.accentText,
-                  borderRadius: `${shape.buttonRadius}px`,
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => onUpdateCartQty(product.id, activeVariant, -1)}
-                  className="p-1 rounded hover:bg-black/15"
-                  aria-label="إنقاص الكمية"
-                >
-                  <Minus className="w-3.5 h-3.5" />
-                </button>
-                <span className="text-xs font-bold tabular-nums px-1.5">
-                  {cartQuantities[`${product.id}::${activeVariant || ''}`]}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onUpdateCartQty(product.id, activeVariant, 1)}
-                  className="p-1 rounded hover:bg-black/15"
-                  aria-label="زيادة الكمية"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            ) : (
+            <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => onAddToCart?.(product, activeVariant)}
-                className="px-3.5 py-2 text-xs font-semibold transition-opacity hover:opacity-90 whitespace-nowrap shrink-0 min-h-[38px]"
+                onClick={() => onSelectProduct?.(product)}
+                className="px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[38px]"
                 style={{
-                  backgroundColor: palette.accent,
-                  color: palette.accentText,
+                  color: palette.text,
+                  border: `1px solid ${palette.border}`,
                   borderRadius: `${shape.buttonRadius}px`,
                 }}
               >
-                أضف للسلة
+                التفاصيل
               </button>
-            )}
+
+              {(cartQuantities[`${product.id}::${activeVariant || ''}`] || 0) > 0 &&
+              onUpdateCartQty ? (
+                <div
+                  className="flex items-center gap-1 px-1.5 py-1 min-h-[38px]"
+                  style={{
+                    backgroundColor: palette.accent,
+                    color: palette.accentText,
+                    borderRadius: `${shape.buttonRadius}px`,
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => onUpdateCartQty(product.id, activeVariant, -1)}
+                    className="p-1 rounded hover:bg-black/15"
+                    aria-label="إنقاص الكمية"
+                  >
+                    <Minus className="w-3.5 h-3.5" />
+                  </button>
+                  <span className="text-xs font-bold tabular-nums px-1.5">
+                    {cartQuantities[`${product.id}::${activeVariant || ''}`]}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onUpdateCartQty(product.id, activeVariant, 1)}
+                    className="p-1 rounded hover:bg-black/15"
+                    aria-label="زيادة الكمية"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onAddToCart?.(product, activeVariant, pricing.price)}
+                  className="px-3.5 py-2 text-xs font-semibold transition-opacity hover:opacity-90 whitespace-nowrap shrink-0 min-h-[38px]"
+                  style={{
+                    backgroundColor: palette.accent,
+                    color: palette.accentText,
+                    borderRadius: `${shape.buttonRadius}px`,
+                  }}
+                >
+                  أضف للسلة
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
       </StaggeredReveal>
     );
   };
@@ -944,7 +1009,34 @@ export const StorefrontRenderer: React.FC<StorefrontRendererProps> = ({
               </div>
             </div>
 
-            {/* Category Filter */}
+            {/* Workshop Style + Item Type Filter Strips */}
+            {workshops.length > 2 && (
+              <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-2 max-w-full">
+                {workshops.map((ws) => {
+                  const active = selectedWorkshop === ws;
+                  return (
+                    <button
+                      key={ws}
+                      type="button"
+                      onClick={() => {
+                        setSelectedWorkshop(ws);
+                        setSelectedCategory('الكل');
+                      }}
+                      className="px-3 py-1.5 text-[11px] font-bold whitespace-nowrap shrink-0 transition-colors"
+                      style={{
+                        backgroundColor: active ? palette.text : 'transparent',
+                        color: active ? palette.canvas : palette.mutedText,
+                        borderRadius: `${shape.buttonRadius}px`,
+                        border: `1px solid ${active ? palette.text : palette.border}`,
+                      }}
+                    >
+                      {ws === 'الكل' ? 'كل أساليب الورش' : ws}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 max-w-full">
               {categories.map((cat) => {
                 const active = selectedCategory === cat;
@@ -1240,8 +1332,25 @@ export const StorefrontRenderer: React.FC<StorefrontRendererProps> = ({
             </nav>
           )}
 
-          {/* Zone 3: Single Primary Action */}
-          <div className="shrink-0">
+          {/* Zone 3: Share Store + Cart Actions */}
+          <div className="shrink-0 flex items-center gap-2">
+            {onShareStore && (
+              <button
+                type="button"
+                onClick={onShareStore}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold whitespace-nowrap shrink-0 min-h-[38px] transition-opacity hover:opacity-85"
+                style={{
+                  backgroundColor: palette.surfaceAlt,
+                  color: palette.text,
+                  border: `1px solid ${palette.border}`,
+                  borderRadius: `${shape.buttonRadius}px`,
+                }}
+                title="مشاركة رابط المتجر"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">مشاركة المتجر</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={onOpenCart}

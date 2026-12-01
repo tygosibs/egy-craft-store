@@ -43,7 +43,9 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
   const parsed = useMemo(() => parseInteractiveMedia(effectiveVideoUrl), [effectiveVideoUrl]);
   const hasVideo = Boolean(effectiveVideoUrl && parsed.kind !== 'image');
 
-  const [showVideo, setShowVideo] = useState<boolean>(hasVideo && parsed.kind === 'tiktok');
+  // Always show IMAGES FIRST across all themes for fast loading and clean presentation.
+  // Videos open inline only when the visitor explicitly clicks to watch.
+  const [showVideo, setShowVideo] = useState<boolean>(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [isEngaged, setIsEngaged] = useState(false);
@@ -51,29 +53,9 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
   const [imgFailed, setImgFailed] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
-    setShowVideo(hasVideo && (parsed.kind === 'tiktok' || !compactCardMode));
-  }, [hasVideo, parsed.kind, compactCardMode]);
-
-  // IntersectionObserver for auto-playing when scrolled into view
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || !hasVideo) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
-            setIsEngaged(true);
-            setShowVideo(true);
-          }
-        }
-      },
-      { threshold: [0.45] }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [hasVideo]);
+    setShowVideo(false);
+    setActiveImageIdx(0);
+  }, [effectiveVideoUrl, title]);
 
   // Auto-close video mode / dropdown when YouTube video finishes
   useEffect(() => {
@@ -89,7 +71,7 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
           (data.event === 'onStateChange' && data.info === 0)
         ) {
           setDropdownOpen(false);
-          if (compactCardMode) setShowVideo(false);
+          setShowVideo(false);
         }
       } catch {
         // Ignore cross-frame non-JSON messages
@@ -108,7 +90,7 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
       window.removeEventListener('message', handleMessage);
       window.clearInterval(timer);
     };
-  }, [showVideo, dropdownOpen, parsed.kind, parsed.videoId, compactCardMode]);
+  }, [showVideo, dropdownOpen, parsed.kind, parsed.videoId]);
 
   useEffect(() => {
     if (videoRef.current && parsed.kind === 'video-file') {
@@ -122,9 +104,6 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
 
   const handleMouseEnter = () => {
     setIsEngaged(true);
-    if (hasVideo) {
-      setShowVideo(true);
-    }
   };
 
   const primaryImage = images[activeImageIdx] || images[0] || '';
@@ -387,28 +366,9 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
         </div>
       )}
 
-      {/* Quiet Thumbnail Strip for multi-image / TikTok-plus-photos without horizontal side arrows */}
+      {/* Quiet Thumbnail Strip: Images ALWAYS appear first, followed by optional Video */}
       {!compactCardMode && (hasMultipleImages || (hasVideo && images.length > 0)) && (
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
-          {hasVideo && (
-            <button
-              type="button"
-              onClick={() => {
-                setShowVideo(true);
-                setIsEngaged(true);
-              }}
-              className="shrink-0 px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 transition-colors"
-              style={{
-                backgroundColor: showVideo ? palette.accent : palette.surfaceAlt,
-                color: showVideo ? palette.accentText : palette.text,
-                borderRadius: '6px',
-                border: `1px solid ${palette.border}`,
-              }}
-            >
-              <Play className="w-3 h-3" />
-              <span>{parsed.platformLabel}</span>
-            </button>
-          )}
           {images.map((img, idx) => (
             <button
               key={`${img}-${idx}`}
@@ -434,6 +394,25 @@ export const SmartMediaViewer: React.FC<SmartMediaViewerProps> = ({
               />
             </button>
           ))}
+          {hasVideo && (
+            <button
+              type="button"
+              onClick={() => {
+                setShowVideo(true);
+                setIsEngaged(true);
+              }}
+              className="shrink-0 px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 transition-colors"
+              style={{
+                backgroundColor: showVideo ? palette.accent : palette.surfaceAlt,
+                color: showVideo ? palette.accentText : palette.text,
+                borderRadius: '6px',
+                border: `1px solid ${palette.border}`,
+              }}
+            >
+              <Play className="w-3 h-3" />
+              <span>فيديو · {parsed.platformLabel}</span>
+            </button>
+          )}
         </div>
       )}
     </div>
